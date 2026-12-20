@@ -27,6 +27,7 @@ Pick the package for where your code runs:
 | [`@mariosakka/newsprinter-core`](https://www.npmjs.com/package/@mariosakka/newsprinter-core) | rendering, pagination, `<np-edition>` and the CSS in a browser or bundler (Vite, webpack, Angular) | no dependencies |
 | [`@mariosakka/newsprinter-react`](https://www.npmjs.com/package/@mariosakka/newsprinter-react) | React components | core + React |
 | [`@mariosakka/newsprinter-vue`](https://www.npmjs.com/package/@mariosakka/newsprinter-vue) | Vue 3 components | core + Vue |
+| [`@mariosakka/newsprinter-angular`](https://www.npmjs.com/package/@mariosakka/newsprinter-angular) | Angular standalone components | core + Angular |
 
 ```sh
 npm install @mariosakka/newsprinter                       # Node: CLI, converters, everything in core

@@ -17,6 +17,7 @@ test("pre-push hook runs verify and gitleaks, and the installer exists", () => {
   assert.ok(existsSync(new URL("../scripts/install-hooks.js", import.meta.url)));
 });
 
+const built = ["angular"]; // compiled by ng-packagr into dist/, so no source exports
 const packages = ["core", "cli", "react", "vue"];
 
 test("every package export points to an existing file", () => {
@@ -45,7 +46,7 @@ test("workspace packages share one version and release-please bumps them all", (
   const root = JSON.parse(read("package.json")).version;
   const cfg = JSON.parse(read("release-please-config.json"));
   const bumped = cfg.packages["."]["extra-files"].map((e) => e.path);
-  for (const p of packages) {
+  for (const p of [...packages, ...built]) {
     assert.equal(JSON.parse(read(`packages/${p}/package.json`)).version, root, p);
     assert.ok(bumped.includes(`packages/${p}/package.json`), `release-please misses ${p}`);
   }

@@ -39,7 +39,15 @@ import "@mariosakka/newsprinter-core/style.css";
 
 ## Angular
 
-There is no native Angular package. Use the custom element.
+```ts
+import { Component } from "@angular/core";
+import { Newsprinter } from "@mariosakka/newsprinter-angular";
+
+@Component({ selector: "app-root", imports: [Newsprinter], template: `<np-newsprinter [edition]="edition" />` })
+export class App { edition = { /* ... */ }; }
+```
+
+`@mariosakka/newsprinter-angular` (standalone components `Newsprinter`, `NpMasthead`, `NpArticle`, `NpSidebar`, Angular 17+) is built with ng-packagr and has only been compiled, not run in an Angular app. The custom element also works without it:
 
 ```ts
 import "@mariosakka/newsprinter-core/element";
