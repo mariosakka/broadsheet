@@ -21,7 +21,7 @@ npm install @mariosakka/broadsheet
 npm install playwright && npx playwright install chromium
 ```
 
-Requires Node 20 or newer.
+Requires Node 22.22+ or 24.15+ (Node 20 is end-of-life).
 
 ## Quick start
 

@@ -5,7 +5,7 @@ edition from structured data, or convert a web page or PDF into one.
 
 ## Commands
 
-- `npm ci` — install dependencies (Node >=20).
+- `npm ci` — install dependencies (Node 22.22+ or 24.15+).
 - `npm test` — run `node --test`.
 - `npm run verify` — full gate: tests plus the agent-instruction check. Run before every push.
 - `node bin/broadsheet.js` — CLI entrypoint.
