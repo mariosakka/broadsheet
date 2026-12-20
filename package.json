@@ -1,6 +1,6 @@
 {
   "name": "newsprinter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF, with React, Vue and web-component wrappers.",
   "license": "MIT",
   "type": "module",
