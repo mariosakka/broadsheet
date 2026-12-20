@@ -1,4 +1,4 @@
-// Regenerates docs/images/*.png from the runnable examples. Needs Playwright + a browser.
+// Regenerates docs/images/*.png at fixed viewport sizes (no full-page captures, so every image has a predictable size) from the runnable examples. Needs Playwright + a browser.
 // Run: node examples/api.mjs && NEWSPRINTER_CHROME_CHANNEL=chrome node scripts/make-screenshots.mjs
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -21,7 +21,7 @@ const server = createServer(async (req, res) => {
 const base = `http://localhost:${server.address().port}`;
 
 const shots = [
-  ["article-before", "examples/article.html", { width: 1100, height: 900 }],
+  ["article-before", "examples/article.html", { width: 1200, height: 900 }],
   ["article-after", "out/api-page.html", { width: 1200, height: 900 }],
   ["build", "out/api-build.html", { width: 1200, height: 900 }],
   ["docx", "out/api-docx.html", { width: 1200, height: 900 }],
@@ -29,15 +29,15 @@ const shots = [
   ["night", "out/api-night.html", { width: 1200, height: 900 }],
   ["mobile", "out/api-build.html", { width: 390, height: 844 }],
   ["web-component", "examples/web-component.html", { width: 1200, height: 900 }],
-  ["print-a3", "out/api-build.html", { width: 1123, height: 1588, print: true, full: false }],
+  ["print-a3", "out/api-build.html", { width: 1123, height: 1588, print: true }],
 ];
 
 const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
-for (const [name, path, { print, full = true, ...viewport }] of shots) {
+for (const [name, path, { print, ...viewport }] of shots) {
   const page = await browser.newPage({ viewport });
   if (print) await page.emulateMedia({ media: "print" });
   await page.goto(`${base}/${path}`, { waitUntil: "networkidle" });
-  await page.screenshot({ path: `docs/images/${name}.png`, fullPage: full });
+  await page.screenshot({ path: `docs/images/${name}.png`, fullPage: false });
   await page.close();
   console.log("docs/images/" + name + ".png");
 }

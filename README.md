@@ -71,42 +71,94 @@ import "newsprinter/style.css";
 
 More examples in [docs/frameworks.md](docs/frameworks.md).
 
-## Gallery
+## Examples
 
-| Before: a web page | After: `newsprinter convert` |
+Every example below is runnable from [examples/](examples); the pictures are generated from the same code.
+
+### Build an edition from JSON
+
+```js
+import { readFileSync, writeFileSync } from "node:fs";
+import { render } from "newsprinter";
+
+const edition = JSON.parse(readFileSync("examples/edition.json", "utf8"));
+writeFileSync("paper.html", render(edition));
+```
+
+<img src="docs/images/build.png" alt="An edition built from JSON" width="720">
+
+### Convert a web page
+
+```js
+import { fromHtml } from "newsprinter/convert";
+
+const page = fromHtml(readFileSync("examples/article.html", "utf8"), "https://railnotes.example/night-train");
+writeFileSync("page.html", render(page));
+```
+
+| Before: the web page | After: `newsprinter convert` |
 |---|---|
-| ![A blog article with navigation and ads](docs/images/article-before.png) | ![The same article as a newspaper page](docs/images/article-after.png) |
+| <img src="docs/images/article-before.png" alt="A blog article with navigation and ads" width="420"> | <img src="docs/images/article-after.png" alt="The same article as a newspaper page" width="420"> |
 
-| Built from JSON | Mobile (one column) |
-|---|---|
-| ![An edition built from JSON](docs/images/build.png) | ![The same edition on a phone](docs/images/mobile.png) |
+### Convert a Word document
 
-| Word document | Several sources, one front page |
-|---|---|
-| ![A Word report as a newspaper page](docs/images/docx.png) | ![A front page combining a web page, a document and an edition](docs/images/front-page.png) |
+```js
+import { fromDocx } from "newsprinter/docx";
 
-| Themed with CSS variables | A3 print layout | `<np-edition>` element |
-|---|---|---|
-| ![A dark themed edition](docs/images/night.png) | ![The print layout](docs/images/print-a3.png) | ![The web component](docs/images/web-component.png) |
+const doc = await fromDocx(readFileSync("examples/report.docx"));
+writeFileSync("report.html", render(doc));
+```
 
-Every image is generated from the runnable code in [examples/](examples) by `node examples/api.mjs && node scripts/make-screenshots.mjs`.
+<img src="docs/images/docx.png" alt="A Word report as a newspaper page" width="720">
 
-### Examples
+### Combine sources into one front page
 
-| File | Shows |
-|---|---|
-| [examples/edition.json](examples/edition.json) | the edition data model, ready for `newsprinter build` |
-| [examples/api.mjs](examples/api.mjs) | build, convert a page, convert a `.docx`, compose a front page, theme it |
-| [examples/article.html](examples/article.html) | a sample web page to convert |
-| [examples/report.docx](examples/report.docx), [report.pdf](examples/report.pdf) | sample documents to convert |
-| [examples/web-component.html](examples/web-component.html) | the `<np-edition>` element with no framework |
+```js
+import { compose } from "newsprinter/compose";
 
-Theming is variables only:
+const front = compose([page, doc, edition], { name: "The Weekly", tagline: "Everything we read this week" });
+writeFileSync("front.html", render(front));
+```
+
+<img src="docs/images/front-page.png" alt="A front page combining a web page, a document and an edition" width="720">
+
+### Theme it with CSS variables
 
 ```js
 const night = render(edition).replace("</head>",
   "<style>:root{--np-paper:#14171c;--np-ink:#ece7da;--np-rule:#ece7da}</style></head>");
 ```
+
+<img src="docs/images/night.png" alt="A dark themed edition" width="720">
+
+### Use the web component
+
+```html
+<script type="module">import "newsprinter/element";</script>
+<np-edition src="edition.json"></np-edition>
+```
+
+<img src="docs/images/web-component.png" alt="The web component" width="720">
+
+### Phone and print
+
+The same edition adapts: one column on a phone, an A3 layout when printed.
+
+| Mobile (one column) | A3 print layout |
+|---|---|
+| <img src="docs/images/mobile.png" alt="The same edition on a phone" height="480"> | <img src="docs/images/print-a3.png" alt="The print layout" height="480"> |
+
+Regenerate all pictures with `node examples/api.mjs && node scripts/make-screenshots.mjs`.
+
+### Files
+
+| File | Shows |
+|---|---|
+| [examples/edition.json](examples/edition.json) | the edition data model, ready for `newsprinter build` |
+| [examples/api.mjs](examples/api.mjs) | all of the code samples above in one runnable script |
+| [examples/article.html](examples/article.html) | a sample web page to convert |
+| [examples/report.docx](examples/report.docx), [report.pdf](examples/report.pdf) | sample documents to convert |
+| [examples/web-component.html](examples/web-component.html) | the `<np-edition>` element with no framework |
 
 ## Theming
 
