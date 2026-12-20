@@ -12,7 +12,7 @@
 - **Readable by design:** CSS columns, hairline rules, a clear type hierarchy, responsive down to one column, A3 print layout.
 - **Themeable:** override a handful of `--np-*` CSS variables. No JavaScript runs in the browser.
 - **Typed:** TypeScript declarations for every entry point.
-- **Agent-friendly:** ships [skills](skills) so AI agents can drive the tools.
+- **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/skills) so AI agents can drive the tools.
 
 ## Install
 
@@ -52,7 +52,7 @@ import { compose } from "newsprinter/compose";
 const html = render(edition); // pure function: edition in, HTML out
 ```
 
-The data shape is documented in [docs/edition-model.md](docs/edition-model.md).
+The data shape is documented in [docs/edition-model.md](https://github.com/mariosakka/newsprinter/blob/main/docs/edition-model.md).
 
 ### Frameworks
 
@@ -69,11 +69,11 @@ import "newsprinter/style.css";
 <np-edition id="paper"></np-edition>
 ```
 
-More examples in [docs/frameworks.md](docs/frameworks.md).
+More examples in [docs/frameworks.md](https://github.com/mariosakka/newsprinter/blob/main/docs/frameworks.md).
 
 ## Examples
 
-Every example below is runnable from [examples/](examples); the pictures are generated from the same code.
+Every example below is runnable from [examples/](https://github.com/mariosakka/newsprinter/tree/main/examples); the pictures are generated from the same code.
 
 ### Build an edition from JSON
 
@@ -154,11 +154,11 @@ Regenerate all pictures with `node examples/api.mjs && node scripts/make-screens
 
 | File | Shows |
 |---|---|
-| [examples/edition.json](examples/edition.json) | the edition data model, ready for `newsprinter build` |
-| [examples/api.mjs](examples/api.mjs) | all of the code samples above in one runnable script |
-| [examples/article.html](examples/article.html) | a sample web page to convert |
-| [examples/report.docx](examples/report.docx), [report.pdf](examples/report.pdf) | sample documents to convert |
-| [examples/web-component.html](examples/web-component.html) | the `<np-edition>` element with no framework |
+| [examples/edition.json](https://github.com/mariosakka/newsprinter/blob/main/examples/edition.json) | the edition data model, ready for `newsprinter build` |
+| [examples/api.mjs](https://github.com/mariosakka/newsprinter/blob/main/examples/api.mjs) | all of the code samples above in one runnable script |
+| [examples/article.html](https://github.com/mariosakka/newsprinter/blob/main/examples/article.html) | a sample web page to convert |
+| [examples/report.docx](https://github.com/mariosakka/newsprinter/blob/main/examples/report.docx), [report.pdf](https://github.com/mariosakka/newsprinter/blob/main/examples/report.pdf) | sample documents to convert |
+| [examples/web-component.html](https://github.com/mariosakka/newsprinter/blob/main/examples/web-component.html) | the `<np-edition>` element with no framework |
 
 ## Theming
 
@@ -171,25 +171,25 @@ Regenerate all pictures with `node examples/api.mjs && node scripts/make-screens
 }
 ```
 
-The full variable list is at the top of [src/style.css](src/style.css).
+The full variable list is at the top of [src/style.css](https://github.com/mariosakka/newsprinter/blob/main/src/style.css).
 
 ## For AI agents
 
 | Skill | Use it to |
 |---|---|
-| [newsprinter](skills/newsprinter/SKILL.md) | build and convert editions with the CLI |
-| [newsprinter-pdf](skills/newsprinter-pdf/SKILL.md) | turn PDFs into newspaper pages |
-| [newsprinter-docx](skills/newsprinter-docx/SKILL.md) | turn Word documents into newspaper pages |
-| [newsprinter-website](skills/newsprinter-website/SKILL.md) | restyle websites and combine pages |
-| [newsprinter-app-ui](skills/newsprinter-app-ui/SKILL.md) | present app interfaces as newspaper content |
+| [newsprinter](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter/SKILL.md) | build and convert editions with the CLI |
+| [newsprinter-pdf](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-pdf/SKILL.md) | turn PDFs into newspaper pages |
+| [newsprinter-docx](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-docx/SKILL.md) | turn Word documents into newspaper pages |
+| [newsprinter-website](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-website/SKILL.md) | restyle websites and combine pages |
+| [newsprinter-app-ui](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-app-ui/SKILL.md) | present app interfaces as newspaper content |
 
 ## Status
 
-Early (0.x). Conversion is heuristic: PDF paragraph and column detection work best on text PDFs, web conversion keeps the main article, and `.doc` files must be re-saved as `.docx`. See the [changelog](CHANGELOG.md) for what changed.
+Early (0.x). Conversion is heuristic: PDF paragraph and column detection work best on text PDFs, web conversion keeps the main article, and `.doc` files must be re-saved as `.docx`. See the [changelog](https://github.com/mariosakka/newsprinter/blob/main/CHANGELOG.md) for what changed.
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md); run `npm run verify` before pushing. Security reports: [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](https://github.com/mariosakka/newsprinter/blob/main/CONTRIBUTING.md) and [AGENTS.md](https://github.com/mariosakka/newsprinter/blob/main/AGENTS.md); run `npm run verify` before pushing. Security reports: [SECURITY.md](https://github.com/mariosakka/newsprinter/blob/main/SECURITY.md).
 
 ## Acknowledgements
 
@@ -197,4 +197,4 @@ Built on [Mozilla Readability](https://github.com/mozilla/readability), [pdf.js]
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mariosakka/newsprinter/blob/main/LICENSE)
