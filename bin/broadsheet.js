@@ -4,7 +4,7 @@ import { extname } from "node:path";
 import { render } from "../src/index.js";
 
 const USAGE = `broadsheet build <edition.json> -o <out.html|out.pdf>
-broadsheet convert <url|page.html|doc.pdf> -o <out.html|out.pdf>`;
+broadsheet convert <url|page.html|doc.pdf|doc.docx> -o <out.html|out.pdf>`;
 
 async function load(cmd, src) {
   if (cmd === "build") return JSON.parse(readFileSync(src, "utf8"));
@@ -14,9 +14,10 @@ async function load(cmd, src) {
     if (!res.ok) throw new Error(`fetch ${src}: ${res.status}`);
     return fromHtml(await res.text(), src);
   }
-  return extname(src).toLowerCase() === ".pdf"
-    ? fromPdf(new Uint8Array(readFileSync(src)))
-    : fromHtml(readFileSync(src, "utf8"));
+  const ext = extname(src).toLowerCase();
+  if (ext === ".pdf") return fromPdf(new Uint8Array(readFileSync(src)));
+  if (ext === ".docx") return (await import("../src/docx.js")).fromDocx(readFileSync(src));
+  return fromHtml(readFileSync(src, "utf8"));
 }
 
 async function main([cmd, src, flag, out]) {

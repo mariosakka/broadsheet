@@ -7,7 +7,8 @@ description: Turn a web page or PDF into a newspaper-style edition, or build a n
 
 1. Build: write an edition JSON (shape in `docs/edition-model.md`), then
    `npx broadsheet build edition.json -o out.html` (or `out.pdf`).
-2. Convert: `npx broadsheet convert <url|page.html|doc.pdf> -o out.html` (or `.pdf`).
+2. Convert: `npx broadsheet convert <url|page.html|doc.pdf|doc.docx> -o out.html` (or `.pdf`).
 3. PDF output needs `npm i playwright` and a browser (`npx playwright install chromium`,
    or set `BROADSHEET_CHROME_CHANNEL=chrome`).
 4. Restyle by overriding `--bs-*` CSS variables from `broadsheet/style.css`; never edit text into HTML by hand: all fields are plain text and escaped.
+5. Source-specific guidance: `broadsheet-pdf`, `broadsheet-docx`, `broadsheet-website`, `broadsheet-app-ui`.
