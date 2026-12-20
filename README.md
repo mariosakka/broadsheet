@@ -85,7 +85,7 @@ const edition = JSON.parse(readFileSync("examples/edition.json", "utf8"));
 writeFileSync("paper.html", render(edition));
 ```
 
-<img src="docs/images/build.png" alt="An edition built from JSON" width="720">
+<img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/build.png" alt="An edition built from JSON" width="720">
 
 ### Convert a web page
 
@@ -98,7 +98,7 @@ writeFileSync("page.html", render(page));
 
 | Before: the web page | After: `newsprinter convert` |
 |---|---|
-| <img src="docs/images/article-before.png" alt="A blog article with navigation and ads" width="420"> | <img src="docs/images/article-after.png" alt="The same article as a newspaper page" width="420"> |
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/article-before.png" alt="A blog article with navigation and ads" width="420"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/article-after.png" alt="The same article as a newspaper page" width="420"> |
 
 ### Convert a Word document
 
@@ -109,7 +109,7 @@ const doc = await fromDocx(readFileSync("examples/report.docx"));
 writeFileSync("report.html", render(doc));
 ```
 
-<img src="docs/images/docx.png" alt="A Word report as a newspaper page" width="720">
+<img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/docx.png" alt="A Word report as a newspaper page" width="720">
 
 ### Combine sources into one front page
 
@@ -120,7 +120,7 @@ const front = compose([page, doc, edition], { name: "The Weekly", tagline: "Ever
 writeFileSync("front.html", render(front));
 ```
 
-<img src="docs/images/front-page.png" alt="A front page combining a web page, a document and an edition" width="720">
+<img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/front-page.png" alt="A front page combining a web page, a document and an edition" width="720">
 
 ### Theme it with CSS variables
 
@@ -129,7 +129,7 @@ const night = render(edition).replace("</head>",
   "<style>:root{--np-paper:#14171c;--np-ink:#ece7da;--np-rule:#ece7da}</style></head>");
 ```
 
-<img src="docs/images/night.png" alt="A dark themed edition" width="720">
+<img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/night.png" alt="A dark themed edition" width="720">
 
 ### Use the web component
 
@@ -138,7 +138,7 @@ const night = render(edition).replace("</head>",
 <np-edition src="edition.json"></np-edition>
 ```
 
-<img src="docs/images/web-component.png" alt="The web component" width="720">
+<img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/web-component.png" alt="The web component" width="720">
 
 ### Phone and print
 
@@ -146,7 +146,7 @@ The same edition adapts: one column on a phone, an A3 layout when printed.
 
 | Mobile (one column) | A3 print layout |
 |---|---|
-| <img src="docs/images/mobile.png" alt="The same edition on a phone" height="480"> | <img src="docs/images/print-a3.png" alt="The print layout" height="480"> |
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/mobile.png" alt="The same edition on a phone" height="480"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/print-a3.png" alt="The print layout" height="480"> |
 
 Regenerate all pictures with `node examples/api.mjs && node scripts/make-screenshots.mjs`.
 
