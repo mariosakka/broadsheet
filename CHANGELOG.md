@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.3.0](https://github.com/mariosakka/newsprinter/compare/v0.2.0...v0.3.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* package is now `newsprinter`; CLI is `newsprinter`; CSS classes and variables use the `np-` prefix; React/Vue component is `Newsprinter`; the custom element is `<np-edition>`.
+
+### Features
+
+* rename to newsprinter (unscoped package, CLI, np- CSS prefix, Newsprinter components) ([337692e](https://github.com/mariosakka/newsprinter/commit/337692e9c89d902ef09158bfc5ec5927cf1396ad))
+
 ## [0.2.0](https://github.com/mariosakka/broadsheet/compare/v0.1.0...v0.2.0) (2026-12-20)
 
 
