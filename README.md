@@ -12,7 +12,7 @@
 - **Build** editions from JSON with reusable blocks: masthead, lead story, decks, bylines, drop caps, pull quotes, figures, sidebars.
 - **Deterministic:** the same input always produces byte-identical output. No clock, network or randomness in the renderer, so results diff cleanly and snapshot-test well.
 - **Readable by design:** CSS columns, hairline rules, a clear type hierarchy, responsive down to one column, A3 print layout.
-- **Paginated:** six page transitions (turn, fade, fold, flip, slide, press) with changing light, no JavaScript.
+- **Paginated:** six page transitions (turn, fade, fold, flip, slide, press) with changing light, no JavaScript. Optional paper sounds.
 - **Themeable:** override a handful of `--np-*` CSS variables. No JavaScript runs in the browser.
 - **Typed:** TypeScript declarations for every entry point.
 - **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
@@ -182,6 +182,14 @@ Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-b
 | Chromium | Firefox | WebKit |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-chromium.png" alt="Page 2 in chromium" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-firefox.png" alt="Page 2 in firefox" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-webkit.png" alt="Page 2 in webkit" width="280"> |
+
+#### Paper sounds
+
+Add `sound: true` (CLI: `--sound`) and the page gets a "Sound off" button. Once a reader turns it on, each page change plays a synthesized sound that matches the transition: a rustle for `turn`, a crinkle for `fold`, a dull thump for `press`, and so on. Sounds are generated in the browser with the Web Audio API, so there are no audio files and no network requests, and the same transition always sounds the same. Sound is off by default, the output then contains no script, and it stays silent under `prefers-reduced-motion`. Browsers without Web Audio hide the button.
+
+```js
+renderPaged(edition, { transition: "fold", sound: true });
+```
 
 ### Phone and print
 

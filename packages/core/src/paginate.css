@@ -48,8 +48,10 @@
 .np-pager a { color: inherit; }
 .np-pager a:hover, .np-pager a:focus-visible { text-decoration: underline; }
 .np-pages-nums { display: flex; gap: 1rem; }
+.np-sound { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; padding: .35rem .7rem; border: 1px solid var(--np-rule); border-radius: 2px; background: var(--np-paper, #f3efe4); color: inherit; font: 600 .75rem var(--np-sans); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+.np-sound[aria-pressed="true"] { background: var(--np-ink, #1a1a1a); color: var(--np-paper, #f3efe4); }
 @media (prefers-reduced-motion: reduce) { .np-sheet, .np-sheet::before, .np-sheet::after { animation: none; } }
 @media print {
   .np-sheet { display: block !important; min-height: 0; animation: none; break-after: page; }
-  .np-sheet::before, .np-sheet::after, .np-pager { display: none; }
+  .np-sheet::before, .np-sheet::after, .np-pager, .np-sound { display: none; }
 }

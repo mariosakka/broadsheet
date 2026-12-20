@@ -32,6 +32,16 @@ test("every listed transition renders and has its own keyframes", () => {
   }
 });
 
+test("sound is opt-in: default output has no script or button, sound:true adds both", () => {
+  const off = renderPaged(ed);
+  assert.doesNotMatch(off, /<script|np-sound"/);
+  const on = renderPaged(ed, { sound: true, transition: "fold" });
+  assert.match(on, /<button class="np-sound"[^>]*>Sound off<\/button>/);
+  assert.equal((on.match(/<script>/g) ?? []).length, 1);
+  assert.equal(on, renderPaged(ed, { sound: true, transition: "fold" }));
+  assert.doesNotMatch(on.slice(on.indexOf("<script>")), /https?:\/\//, "no network access in the sound script");
+});
+
 test("transition option is reflected; bad options throw", () => {
   assert.match(renderPaged(ed, { transition: "fade" }), /data-transition="fade"/);
   assert.throws(() => renderPaged(ed, { transition: "spin" }), /transition/);

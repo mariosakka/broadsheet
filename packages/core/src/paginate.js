@@ -1,6 +1,7 @@
 import { article, esc, masthead, sidebar } from "./blocks.js";
 import { css, fontsHref } from "./index.js";
 import { pagedCss } from "./css.js";
+import { soundScript } from "./sound.js";
 
 export { pagedCss };
 export const transitions = ["turn", "fade", "fold", "flip", "slide", "press"];
@@ -16,8 +17,10 @@ const tone = (i, n) => {
  * Pure and deterministic like render(): one HTML document, one sheet per page, navigated with
  * links and :target (no JavaScript). Each page change plays a CSS transition with a light sweep
  * and a per-page lighting tint. Honors prefers-reduced-motion; prints as one page per sheet.
+ * sound: true adds a "Sound off" button and one small inline script that plays synthesized paper sounds
+ * once the reader turns it on. Off by default, so default output contains no script.
  */
-export function renderPaged(edition, { perPage = 3, transition = "turn", fonts = false } = {}) {
+export function renderPaged(edition, { perPage = 3, transition = "turn", fonts = false, sound = false } = {}) {
   const { masthead: m, lead, articles = [], sidebar: side } = edition;
   if (!m?.name || !lead?.headline) throw new Error("edition needs masthead.name and lead.headline");
   if (!Number.isInteger(perPage) || perPage < 1) throw new Error("perPage must be a positive integer");
@@ -47,6 +50,6 @@ export function renderPaged(edition, { perPage = 3, transition = "turn", fonts =
 <title>${esc(m.name)}</title>${font}<style>${css}${pagedCss}</style></head>
 <body class="np-page"><div class="np-paper"><div class="np-pages" data-transition="${transition}">
 ${sheets.join("\n")}
-</div></div></body></html>
+</div>${sound ? '<button class="np-sound" type="button" aria-pressed="false">Sound off</button>' : ""}</div>${sound ? `<script>${soundScript}</script>` : ""}</body></html>
 `;
 }

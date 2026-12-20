@@ -25,9 +25,10 @@ test("--paginate and --transition write a paged edition", () => {
   const ed = join(dir, "e.json");
   const a = { headline: "A", body: ["x"] };
   writeFileSync(ed, JSON.stringify({ masthead: { name: "Paper" }, lead: a, articles: [a, a, a] }));
-  run("build", ed, "-o", join(dir, "p.html"), "--paginate", "1", "--transition", "fade");
+  run("build", ed, "-o", join(dir, "p.html"), "--paginate", "1", "--transition", "fade", "--sound");
   const html = readFileSync(join(dir, "p.html"), "utf8");
   assert.match(html, /data-transition="fade"/);
+  assert.match(html, /class="np-sound"/);
   assert.match(html, /id="np-p3"/);
   assert.equal(spawnSync(process.execPath, [bin, "build", ed, "-o", join(dir, "x.html"), "--paginate", "0"]).status, 1);
 });
