@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.2.0](https://github.com/mariosakka/broadsheet/compare/v0.1.0...v0.2.0) (2026-12-20)
+
+
+### Features
+
+* broadsheet, deterministic newspaper sites and PDFs ([259e0f6](https://github.com/mariosakka/broadsheet/commit/259e0f6e71476171aa6a9c9d5ab81c6a5a92edaa))
+* React, Vue and custom-element wrappers, docx converter, conversion skills ([f4917ae](https://github.com/mariosakka/broadsheet/commit/f4917ae5a9411f1ffadc1150434d677d6624c42f))
+* scoped package name, release-please publishing, examples and screenshots ([5ad54c8](https://github.com/mariosakka/broadsheet/commit/5ad54c8ce6e20d0910ccdc68ebb6c35205d2fca7))
+* types, compose, multi-column PDF, richer docx, --render, fonts, release and CI hardening ([7a69e0c](https://github.com/mariosakka/broadsheet/commit/7a69e0c968bd4e15ebe9ea52e89d274cbb04d0f0))
+
+
+### Bug Fixes
+
+* Node 20 compatible test script; keep type checks out of the test runner ([e9ec41d](https://github.com/mariosakka/broadsheet/commit/e9ec41d19bdf099c917c9598bde6561c1ae42fc8))
+
 ## [Unreleased]
 
 ### Added
