@@ -51,7 +51,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test",
     "verify": "npm test && npm run typecheck && npm run check:pack && python scripts/check_agent_instructions.py .",
     "typecheck": "tsc -p tsconfig.json",
     "check:pack": "node scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css",

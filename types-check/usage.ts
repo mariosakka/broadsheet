@@ -1,11 +1,11 @@
-import { render, css, blocks, type Edition } from "../../src/index.js";
-import { fromHtml, fromPdf } from "../../src/convert.js";
-import { fromDocx } from "../../src/docx.js";
-import { htmlToPdf } from "../../src/pdf.js";
-import { compose } from "../../src/compose.js";
-import { Broadsheet, Article, Masthead, Sidebar } from "../../src/react.js";
-import * as V from "../../src/vue.js";
-import { defineBroadsheet, type BsEdition } from "../../src/element.js";
+import { render, css, blocks, type Edition } from "../src/index.js";
+import { fromHtml, fromPdf } from "../src/convert.js";
+import { fromDocx } from "../src/docx.js";
+import { htmlToPdf } from "../src/pdf.js";
+import { compose } from "../src/compose.js";
+import { Broadsheet, Article, Masthead, Sidebar } from "../src/react.js";
+import * as V from "../src/vue.js";
+import { defineBroadsheet, type BsEdition } from "../src/element.js";
 
 const ed: Edition = { masthead: { name: "N" }, lead: { headline: "H", body: ["p"] }, sidebar: { title: "t", items: [] } };
 const html: string = render(ed, { inlineCss: false }) + css + blocks.esc(1) + blocks.masthead(ed.masthead)

@@ -6,7 +6,7 @@ edition from structured data, or convert a web page or PDF into one.
 ## Commands
 
 - `npm ci` — install dependencies (Node >=20).
-- `npm test` — run `node --test "test/*.test.js"`.
+- `npm test` — run `node --test`.
 - `npm run verify` — full gate: tests plus the agent-instruction check. Run before every push.
 - `node bin/broadsheet.js` — CLI entrypoint.
 - `node scripts/install-hooks.js` — install the pre-push hook (needs `gitleaks`).
