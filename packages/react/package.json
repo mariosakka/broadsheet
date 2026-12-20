@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter-react",
   "description": "React components for newsprinter editions.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",

@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter",
   "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF. CLI and converters; the browser-safe core is @mariosakka/newsprinter-core.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",

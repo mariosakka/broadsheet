@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.6.0](https://github.com/mariosakka/newsprinter/compare/v0.5.0...v0.6.0) (2026-12-20)
+
+
+### Features
+
+* add @mariosakka/newsprinter-angular standalone components ([#20](https://github.com/mariosakka/newsprinter/issues/20)) ([9d0f5df](https://github.com/mariosakka/newsprinter/commit/9d0f5dffa2ab47c5345fdb62485628b1c1cc84d3))
+* realistic paged transitions with paper texture, shadows and a visible outgoing sheet ([#19](https://github.com/mariosakka/newsprinter/issues/19)) ([5583b21](https://github.com/mariosakka/newsprinter/commit/5583b211ce001642b9c6b2060d052a50729beb47))
+
 ## [0.5.0](https://github.com/mariosakka/newsprinter/compare/v0.4.1...v0.5.0) (2026-12-20)
 
 
