@@ -12,11 +12,11 @@ An `edition` is the object described in [edition-model.md](edition-model.md).
 
 ```html
 <link rel="stylesheet" href="node_modules/broadsheet/src/style.css">
-<script type="module">import "broadsheet/element";</script>
+<script type="module" src="node_modules/broadsheet/src/element.js"></script>
 <bs-edition src="edition.json"></bs-edition>
 ```
 
-Or set the property: `document.querySelector("bs-edition").edition = edition;`
+A bare `import "broadsheet/element"` needs a bundler or import map; the script tag above does not. Or set the property: `document.querySelector("bs-edition").edition = edition;`
 
 ## React
 
@@ -46,15 +46,14 @@ import "broadsheet/element";
 import { CUSTOM_ELEMENTS_SCHEMA, Component } from "@angular/core";
 
 @Component({
-  selector: "app-paper",
-  standalone: true,
+  selector: "app-root",
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `<bs-edition [edition]="edition"></bs-edition>`,
 })
-export class PaperComponent { edition = { /* ... */ }; }
+export class App { edition = { /* ... */ }; }
 ```
 
-Add `"broadsheet/src/style.css"` to the `styles` array in `angular.json`.
+Add `"broadsheet/style.css"` to the `styles` array in `angular.json` (or `@import "broadsheet/style.css";` in `src/styles.css`). `"broadsheet/src/style.css"` fails to resolve.
 
 ## Svelte
 
@@ -62,12 +61,16 @@ Add `"broadsheet/src/style.css"` to the `styles` array in `angular.json`.
 <script>
   import "broadsheet/element";
   import "broadsheet/style.css";
-  export let edition;
+  let { edition } = $props();
 </script>
 <bs-edition {edition}></bs-edition>
 ```
 
-Svelte sets `edition` as a property on custom elements when one exists.
+Svelte sets `edition` as a property on custom elements when one exists. Svelte 4 / legacy mode: use `export let edition;` instead of `$props()`.
+
+## Verified
+
+Production builds loaded in headless Chrome, masthead text found in the DOM: Angular 22.3 (`ng build`, esbuild), Svelte 5.62 + Vite 8.4 (both `$props()` and `export let`), React 18.3.1 and 19.3.1 (`broadsheet/react`, Vite 8.4), plain HTML. Vue was not retested here.
 
 ## Notes
 

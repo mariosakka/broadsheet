@@ -1,20 +1,46 @@
 {
   "name": "broadsheet",
   "version": "0.1.0",
-  "description": "Deterministic newspaper-style sites and PDFs: build editions from scratch or convert any web page or PDF.",
+  "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF, with React, Vue and web-component wrappers.",
   "license": "MIT",
   "type": "module",
   "bin": {
     "broadsheet": "bin/broadsheet.js"
   },
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
     "./style.css": "./src/style.css",
-    "./convert": "./src/convert.js",
-    "./react": "./src/react.js",
-    "./vue": "./src/vue.js",
-    "./element": "./src/element.js",
-    "./docx": "./src/docx.js"
+    "./convert": {
+      "types": "./src/convert.d.ts",
+      "default": "./src/convert.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
+    "./vue": {
+      "types": "./src/vue.d.ts",
+      "default": "./src/vue.js"
+    },
+    "./element": {
+      "types": "./src/element.d.ts",
+      "default": "./src/element.js"
+    },
+    "./docx": {
+      "types": "./src/docx.d.ts",
+      "default": "./src/docx.js"
+    },
+    "./pdf": {
+      "types": "./src/pdf.d.ts",
+      "default": "./src/pdf.js"
+    },
+    "./compose": {
+      "types": "./src/compose.d.ts",
+      "default": "./src/compose.js"
+    }
   },
   "files": [
     "src",
@@ -26,7 +52,10 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
-    "verify": "npm test && python scripts/check_agent_instructions.py ."
+    "verify": "npm test && npm run typecheck && npm run check:pack && python scripts/check_agent_instructions.py .",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:pack": "node scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css",
+    "prepublishOnly": "npm test && npm run typecheck && npm run check:pack"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
@@ -51,11 +80,40 @@
     }
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@vue/server-renderer": "^3.5.48",
-    "jszip": "^3.10.2",
     "playwright": "^1.66.1",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
     "vue": "^3.5.48"
-  }
+  },
+  "types": "./src/index.d.ts",
+  "keywords": [
+    "newspaper",
+    "broadsheet",
+    "layout",
+    "pdf",
+    "css-columns",
+    "react",
+    "vue",
+    "web-component",
+    "reader",
+    "typography"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariosakka/broadsheet.git"
+  },
+  "homepage": "https://github.com/mariosakka/broadsheet#readme",
+  "bugs": {
+    "url": "https://github.com/mariosakka/broadsheet/issues"
+  },
+  "sideEffects": [
+    "./src/element.js",
+    "**/*.css"
+  ]
 }

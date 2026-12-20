@@ -1,0 +1,7 @@
+import type { FunctionComponent, ReactElement } from "react";
+import type { Edition, Masthead as M, Article as A, Sidebar as S } from "./index.js";
+export const Broadsheet: FunctionComponent<{ edition: Edition }>;
+export const Masthead: FunctionComponent<{ masthead: M }>;
+export const Article: FunctionComponent<{ article: A; lead?: boolean }>;
+export const Sidebar: FunctionComponent<{ sidebar: S }>;
+export type { ReactElement };

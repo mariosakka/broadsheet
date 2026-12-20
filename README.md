@@ -1,39 +1,110 @@
 # broadsheet
 
-Deterministic newspaper-style sites and PDFs. Two jobs:
+[![CI](https://github.com/mariosakka/broadsheet/actions/workflows/ci.yml/badge.svg)](https://github.com/mariosakka/broadsheet/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-1. **Convert** a web page, PDF or Word document into a newspaper edition.
-2. **Build** an edition from scratch from plain JSON.
+**Newspaper-style layouts for the web and print.** Turn web pages, PDFs and Word documents into readable broadsheet editions, or build one from scratch from plain JSON. Output is clean HTML and print-ready PDF, with first-class React, Vue and web-component wrappers.
 
-Output is plain HTML + one CSS file (CSS columns, drop caps, rules, A3 print layout), so it works in any stack (React, Vue, Angular, static sites). The same input always produces byte-identical output.
+- **Convert** a URL, saved page, PDF or `.docx` into an edition, or combine several sources into one front page.
+- **Build** editions from JSON with reusable blocks: masthead, lead story, decks, bylines, drop caps, pull quotes, figures, sidebars.
+- **Deterministic:** the same input always produces byte-identical output. No clock, network or randomness in the renderer, so results diff cleanly and snapshot-test well.
+- **Readable by design:** CSS columns, hairline rules, a clear type hierarchy, responsive down to one column, A3 print layout.
+- **Themeable:** override a handful of `--bs-*` CSS variables. No JavaScript runs in the browser.
+- **Typed:** TypeScript declarations for every entry point.
+- **Agent-friendly:** ships [skills](skills) so AI agents can drive the tools.
+
+## Install
 
 ```sh
-npm i broadsheet
+npm install broadsheet
+# optional, for PDF output and JavaScript-rendered pages
+npm install playwright && npx playwright install chromium
+```
+
+Requires Node 20 or newer.
+
+## Quick start
+
+```sh
+# build from JSON
 npx broadsheet build examples/edition.json -o paper.html
+
+# convert existing content
 npx broadsheet convert https://example.com/some-article -o paper.html
 npx broadsheet convert report.docx -o paper.html
-npx broadsheet convert report.pdf -o paper.pdf     # PDF output needs: npm i playwright
+npx broadsheet convert report.pdf -o paper.pdf
+
+# one front page from several sources
+npx broadsheet convert story1.html story2.pdf notes.docx --name "The Weekly" -o front.html
 ```
+
+Useful flags: `--render` loads URLs in a browser first (single-page apps), `--fonts` adds Playfair Display, Source Serif 4 and Libre Franklin from Google Fonts (off by default so builds need no network).
+
+## Use it in code
 
 ```js
-import { render, blocks } from "broadsheet";
-import { fromHtml, fromPdf } from "broadsheet/convert"; // see src/convert.js
-const html = render(edition);                      // pure function
+import { render } from "broadsheet";
+import { fromHtml, fromPdf } from "broadsheet/convert";
+import { fromDocx } from "broadsheet/docx";
+import { compose } from "broadsheet/compose";
+
+const html = render(edition); // pure function: edition in, HTML out
 ```
 
-Frameworks: `broadsheet/react`, `broadsheet/vue`, and a `<bs-edition>` custom element (`broadsheet/element`) for Angular, Svelte and plain HTML. See [docs/frameworks.md](docs/frameworks.md).
+The data shape is documented in [docs/edition-model.md](docs/edition-model.md).
 
-Data shape: [docs/edition-model.md](docs/edition-model.md). Restyle by overriding the `--bs-*` variables in `src/style.css`. Agent skills in [skills/](skills): `broadsheet`, plus `broadsheet-pdf`, `-docx`, `-website` and `-app-ui` (app interfaces are composed by the agent; there is no automatic converter).
+### Frameworks
 
-## Limits
+```jsx
+import { Broadsheet } from "broadsheet/react"; // or "broadsheet/vue"
+import "broadsheet/style.css";
 
-- Multi-column source PDFs are read as one column; paragraph detection is heuristic.
-- Web conversion keeps the main article only (Mozilla Readability), not the whole site UI.
-- Angular has no native package: use the custom element. The Angular and Svelte snippets are untested in a real app.
-- `.docx` only (not `.doc`); tables, footnotes and h3+ headings are flattened; one lead image.
+<Broadsheet edition={edition} />
+```
 
-## Prior art
+```html
+<!-- any framework, including Angular and Svelte -->
+<script type="module">import "broadsheet/element";</script>
+<bs-edition id="paper"></bs-edition>
+```
 
-No existing tool converts arbitrary pages or PDFs into newspaper layouts. Building blocks used: [Mozilla Readability](https://github.com/mozilla/readability), [pdf.js](https://github.com/mozilla/pdf.js).
+More examples in [docs/frameworks.md](docs/frameworks.md).
 
-MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Theming
+
+```css
+:root {
+  --bs-paper: #fbf8f1;
+  --bs-ink: #111;
+  --bs-cols: 4;
+  --bs-serif: "Source Serif 4", Georgia, serif;
+}
+```
+
+The full variable list is at the top of [src/style.css](src/style.css).
+
+## For AI agents
+
+| Skill | Use it to |
+|---|---|
+| [broadsheet](skills/broadsheet/SKILL.md) | build and convert editions with the CLI |
+| [broadsheet-pdf](skills/broadsheet-pdf/SKILL.md) | turn PDFs into newspaper pages |
+| [broadsheet-docx](skills/broadsheet-docx/SKILL.md) | turn Word documents into newspaper pages |
+| [broadsheet-website](skills/broadsheet-website/SKILL.md) | restyle websites and combine pages |
+| [broadsheet-app-ui](skills/broadsheet-app-ui/SKILL.md) | present app interfaces as newspaper content |
+
+## Status
+
+Early (0.x). Conversion is heuristic: PDF paragraph and column detection work best on text PDFs, web conversion keeps the main article, and `.doc` files must be re-saved as `.docx`. See the [changelog](CHANGELOG.md) for what changed.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md); run `npm run verify` before pushing. Security reports: [SECURITY.md](SECURITY.md).
+
+## Acknowledgements
+
+Built on [Mozilla Readability](https://github.com/mozilla/readability), [pdf.js](https://github.com/mozilla/pdf.js), [mammoth](https://github.com/mwilliamson/mammoth.js) and [Playwright](https://playwright.dev).
+
+## License
+
+[MIT](LICENSE)

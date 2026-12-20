@@ -9,6 +9,8 @@ export function fromHtml(html, url) {
   const doc = dom.window.document;
   const meta = (sel) => doc.querySelector(sel)?.getAttribute('content')?.trim() || '';
   const date = meta('meta[property="article:published_time"]');
+  const desc = meta('meta[name="description"]') || meta('meta[property="og:description"]');
+  const tagline = desc.length > 120 ? desc.slice(0, 119).trimEnd() + '…' : desc;
   const img = doc.querySelector('img[src]'); // read before Readability mutates the doc
   const article = new Readability(doc).parse();
   if (!article) throw new Error('No article found in HTML');
@@ -21,51 +23,121 @@ export function fromHtml(html, url) {
   const lead = { headline: article.title, body };
   if (article.byline) lead.byline = article.byline.trim();
   if (img) lead.image = { src: abs(img.getAttribute('src')), alt: img.getAttribute('alt') || '' };
-  return { masthead: { name: article.siteName || meta('meta[property="og:site_name"]') || host || DEFAULT_NAME, date }, lead };
+  const masthead = { name: article.siteName || meta('meta[property="og:site_name"]') || host || DEFAULT_NAME, date };
+  if (tagline) masthead.tagline = tagline;
+  return { masthead, lead };
 }
 
-// shortcut: multi-column PDF pages are read as single-column (lines merge across columns), upgrade by clustering items into x-bands.
+const median = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+const BULLET = /^(?:[•*–-]|\d{1,2}[.)])\s/;
+
 export async function fromPdf(data) {
   const pdf = await pdfjs.getDocument({ data: new Uint8Array(data), verbosity: 0 }).promise;
-  const pages = [];
+  const raw = [];
   for (let n = 1; n <= pdf.numPages; n++) {
     const items = (await (await pdf.getPage(n)).getTextContent()).items.filter((i) => i.str.trim());
-    const lines = [];
+    raw.push(items.map((it) => ({ x: it.transform[4], y: it.transform[5], w: it.width, size: Math.abs(it.transform[3]), s: it.str })));
+  }
+  const sizes = raw.flat().map((i) => i.size);
+  if (!sizes.length) throw new Error('No text found in PDF');
+  const body = median(sizes);
+  const gutter = body * 1.2;
+
+  const pages = raw.map((items, pi) => {
+    // chain items into text runs: same baseline, gap below the gutter width
+    items.sort((a, b) => b.y - a.y || a.x - b.x);
+    const runs = [];
     for (const it of items) {
-      const [, , , d, x, y] = it.transform;
-      const size = Math.abs(d);
-      const line = lines.find((l) => Math.abs(l.y - y) < size * 0.3);
-      if (line) line.parts.push({ x, s: it.str }); else lines.push({ y, size, parts: [{ x, s: it.str }] });
+      const r = runs.find((q) => Math.abs(q.y - it.y) < it.size * 0.3 && it.x - q.end <= gutter && it.x >= q.x);
+      if (r) { r.text += ' ' + it.s; r.end = Math.max(r.end, it.x + it.w); r.size = Math.max(r.size, it.size); }
+      else runs.push({ x: it.x, end: it.x + it.w, y: it.y, size: it.size, text: it.s });
     }
-    lines.sort((a, b) => b.y - a.y);
-    for (const l of lines) {
-      l.text = l.parts.sort((a, b) => a.x - b.x).map((p) => p.s).join(' ').replace(/\s+/g, ' ').trim();
-      l.size = Math.max(l.size, 0);
+    const isHead = (r) => r.size > body * 1.15;
+    // column cuts: gaps in the x-coverage of body runs, kept only if every band has several lines
+    const iv = runs.filter((r) => !isHead(r)).sort((a, b) => a.x - b.x);
+    const cuts = [];
+    let end = iv[0]?.end;
+    for (const r of iv.slice(1)) { if (r.x - end > gutter) cuts.push((r.x + end) / 2); end = Math.max(end, r.end); }
+    const band = (r) => cuts.filter((c) => c <= r.x).length;
+    const lines = new Set();
+    iv.forEach((r) => lines.add(band(r) + ':' + Math.round(r.y / 3)));
+    const ok = cuts.length && [...Array(cuts.length + 1).keys()].every((b) => [...lines].filter((l) => l.startsWith(b + ':')).length >= 3);
+    if (!ok) cuts.length = 0;
+    const wide = runs.filter((r) => isHead(r) && cuts.some((c) => c > r.x && c < r.end));
+    for (const r of runs) {
+      const above = wide.filter((h) => h.y > r.y).length;
+      if (wide.includes(r)) { r.zone = above + 0.5; r.band = -1; } else { r.zone = above; r.band = band(r); }
     }
-    pages.push(lines);
-  }
-  const first = pages[0] ?? [];
+    runs.sort((a, b) => a.zone - b.zone || a.band - b.band || b.y - a.y || a.x - b.x);
+    const lns = [];
+    for (const r of runs) {
+      const l = lns.at(-1);
+      if (l && l.zone === r.zone && l.band === r.band && Math.abs(l.y - r.y) < r.size * 0.3) { l.text += ' ' + r.text; l.size = Math.max(l.size, r.size); }
+      else lns.push({ ...r, page: pi, g: `${pi}:${r.zone}:${r.band}` });
+    }
+    return lns;
+  });
+
+  const all = pages.flat();
+  const first = pages[0];
   if (!first.length) throw new Error('No text found in PDF');
-  const head = first.reduce((m, l) => (l.size > m.size ? l : m), first[0]);
-  const paras = [];
-  for (const lines of pages) {
-    const rest = lines.filter((l) => l !== head);
-    const gaps = rest.slice(1).map((l, i) => rest[i].y - l.y).sort((a, b) => a - b);
-    const limit = (gaps[gaps.length >> 1] ?? 0) * 1.5;
-    let cur = '';
-    rest.forEach((l, i) => {
-      if (i && rest[i - 1].y - l.y > limit && cur) { paras.push(cur); cur = ''; }
-      cur = /\w-$/.test(cur) ? cur.slice(0, -1) + l.text : cur ? `${cur} ${l.text}` : l.text;
-    });
-    if (cur) paras.push(cur);
+  const lead = first.reduce((m, l) => (l.size > m.size ? l : m), first[0]);
+  for (const l of all) l.head = l === lead || l.size > body * 1.15;
+  const minX = {};
+  const gaps = [];
+  all.forEach((l, i) => {
+    if (l.head) return;
+    minX[l.g] = Math.min(minX[l.g] ?? Infinity, l.x);
+    const p = all[i - 1];
+    if (p && !p.head && p.g === l.g) gaps.push(p.y - l.y);
+  });
+  const limit = gaps.length ? median(gaps) * 1.5 : Infinity;
+
+  const toks = [];
+  let cur = '', prev = null, prevBullet = false;
+  const flush = () => { if (cur) toks.push({ p: cur }); cur = ''; };
+  for (const l of all) {
+    if (l.head) {
+      flush();
+      const t = toks.at(-1);
+      if (t?.h && t.g === l.g && !l.lead) { t.text += ' ' + l.text; t.size = Math.max(t.size, l.size); }
+      else toks.push({ h: true, text: l.text, size: l.size, g: l.g, lead: l === lead });
+      prev = l; prevBullet = false;
+      continue;
+    }
+    const same = prev && !prev.head && prev.g === l.g;
+    const ind = (x) => x - minX[l.g] > l.size * 0.8;
+    const bullet = BULLET.test(l.text);
+    const brk = cur && (
+      l.page !== prev.page ||
+      (!same && /[.!?:"”')]$/.test(cur)) ||
+      (same && prev.y - l.y > limit) ||
+      bullet ||
+      (ind(l.x) && !(same && ind(prev.x)) && !prevBullet));
+    if (brk) flush();
+    cur = /\w-$/.test(cur) ? cur.slice(0, -1) + l.text : cur ? `${cur} ${l.text}` : l.text;
+    prev = l; prevBullet = bullet;
   }
+  flush();
+
+  const secs = [{ body: [] }];
+  for (const t of toks) { if (t.h) secs.push({ h: t.text, lead: t.lead, body: [] }); else secs.at(-1).body.push(t.p); }
+  const others = secs.filter((s) => s.h && !s.lead && s.body.length);
+  const leadSec = secs.find((s) => s.lead);
+  const masthead = { name: DEFAULT_NAME, date: '' };
+  if (others.length) {
+    const edition = { masthead, lead: { headline: leadSec.h, body: [...secs[0].body, ...leadSec.body] } };
+    edition.articles = others.map((s) => ({ headline: s.h, body: s.body }));
+    return edition;
+  }
+  const paras = secs.flatMap((s) => s.body);
   const headline = (s) => { const t = s.split(/(?<=[.!?])\s/)[0]; return t.length > 60 ? t.slice(0, 59).trimEnd() + '…' : t; };
   const articles = [];
   for (let i = 3; i < paras.length; i += 3) {
-    const body = paras.slice(i, i + 3);
-    articles.push({ headline: headline(body[0]), body });
+    const b = paras.slice(i, i + 3);
+    articles.push({ headline: headline(b[0]), body: b });
   }
-  const edition = { masthead: { name: DEFAULT_NAME, date: '' }, lead: { headline: head.text, body: paras.slice(0, 3) } };
+  const edition = { masthead, lead: { headline: leadSec.h, body: paras.slice(0, 3) } };
   if (articles.length) edition.articles = articles;
   return edition;
 }

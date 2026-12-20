@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from "node:fs";
 import { extname } from "node:path";
+import { parseArgs } from "node:util";
 import { render } from "../src/index.js";
 
-const USAGE = `broadsheet build <edition.json> -o <out.html|out.pdf>
-broadsheet convert <url|page.html|doc.pdf|doc.docx> -o <out.html|out.pdf>`;
+const USAGE = `broadsheet build <edition.json> -o <out.html|out.pdf> [--fonts]
+broadsheet convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts]
 
-async function load(cmd, src) {
-  if (cmd === "build") return JSON.parse(readFileSync(src, "utf8"));
+  several sources become one front page (first source leads); --render loads URLs in a browser first (JavaScript pages)`;
+
+async function load(src, renderJs) {
   const { fromHtml, fromPdf } = await import("../src/convert.js");
   if (/^https?:\/\//i.test(src)) {
+    if (renderJs) return fromHtml(await (await import("../src/pdf.js")).renderedHtml(src), src);
     const res = await fetch(src);
     if (!res.ok) throw new Error(`fetch ${src}: ${res.status}`);
     return fromHtml(await res.text(), src);
@@ -20,22 +23,32 @@ async function load(cmd, src) {
   return fromHtml(readFileSync(src, "utf8"));
 }
 
-async function main([cmd, src, flag, out]) {
-  if (!["build", "convert"].includes(cmd) || !src || flag !== "-o" || !out) {
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { o: { type: "string", short: "o" }, name: { type: "string" }, render: { type: "boolean" }, fonts: { type: "boolean" } },
+  });
+  const [cmd, ...srcs] = positionals;
+  if (!["build", "convert"].includes(cmd) || !srcs.length || !values.o || (cmd === "build" && srcs.length > 1)) {
     console.error(USAGE);
     process.exit(2);
   }
-  const html = render(await load(cmd, src));
-  if (extname(out).toLowerCase() === ".pdf") {
-    const { htmlToPdf } = await import("../src/pdf.js");
-    await htmlToPdf(html, out);
-  } else {
-    writeFileSync(out, html);
+  let edition;
+  if (cmd === "build") edition = JSON.parse(readFileSync(srcs[0], "utf8"));
+  else {
+    const editions = [];
+    for (const s of srcs) editions.push(await load(s, values.render));
+    edition = editions.length === 1 && !values.name
+      ? editions[0]
+      : (await import("../src/compose.js")).compose(editions, { ...editions[0].masthead, name: values.name ?? editions[0].masthead.name });
   }
-  console.log(`wrote ${out}`);
+  const html = render(edition, { fonts: values.fonts });
+  if (extname(values.o).toLowerCase() === ".pdf") await (await import("../src/pdf.js")).htmlToPdf(html, values.o);
+  else writeFileSync(values.o, html);
+  console.log(`wrote ${values.o}`);
 }
 
-main(process.argv.slice(2)).catch((e) => {
+main().catch((e) => {
   console.error(e.message);
   process.exit(1);
 });
