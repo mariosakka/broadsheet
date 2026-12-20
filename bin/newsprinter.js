@@ -4,8 +4,8 @@ import { extname } from "node:path";
 import { parseArgs } from "node:util";
 import { render } from "../src/index.js";
 
-const USAGE = `broadsheet build <edition.json> -o <out.html|out.pdf> [--fonts]
-broadsheet convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts]
+const USAGE = `newsprinter build <edition.json> -o <out.html|out.pdf> [--fonts]
+newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts]
 
   several sources become one front page (first source leads); --render loads URLs in a browser first (JavaScript pages)`;
 

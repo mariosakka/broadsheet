@@ -26,7 +26,7 @@ test("escapes text and blocks script URLs", () => {
 
 test("structure: masthead, lead, drop-cap body, pullquote, sidebar", () => {
   const html = render(edition);
-  for (const c of ["bs-masthead", "bs-lead", "bs-body", "bs-pullquote", "bs-sidebar", "bs-dateline"]) assert.match(html, new RegExp(c));
+  for (const c of ["np-masthead", "np-lead", "np-body", "np-pullquote", "np-sidebar", "np-dateline"]) assert.match(html, new RegExp(c));
 });
 
 test("requires masthead and lead", () => assert.throws(() => render({}), /masthead/));

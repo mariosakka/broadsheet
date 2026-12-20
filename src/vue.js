@@ -6,15 +6,15 @@ export const Masthead = defineComponent({ name: "Masthead", props: { masthead: O
 export const Article = defineComponent({ name: "Article", props: { article: Object, lead: Boolean }, setup: (p) => () => raw(article(p.article, { lead: p.lead })) });
 export const Sidebar = defineComponent({ name: "Sidebar", props: { sidebar: Object }, setup: (p) => () => raw(sidebar(p.sidebar)) });
 
-export const Broadsheet = defineComponent({
-  name: "Broadsheet",
+export const Newsprinter = defineComponent({
+  name: "Newsprinter",
   props: { edition: { type: Object, required: true } },
   setup: (p) => () => {
     const { masthead: m, lead, articles = [], sidebar: side } = p.edition;
     if (!m?.name || !lead?.headline) throw new Error("edition needs masthead.name and lead.headline");
     const inner = masthead(m) + article(lead, { lead: true })
-      + (articles.length ? `<section class="bs-articles">${articles.map((a) => article(a)).join("")}</section>` : "")
+      + (articles.length ? `<section class="np-articles">${articles.map((a) => article(a)).join("")}</section>` : "")
       + (side ? sidebar(side) : "");
-    return h("div", { class: "bs-page" }, [h("div", { class: "bs-paper", innerHTML: inner })]);
+    return h("div", { class: "np-page" }, [h("div", { class: "np-paper", innerHTML: inner })]);
   },
 });

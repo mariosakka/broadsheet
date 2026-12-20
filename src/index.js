@@ -16,10 +16,10 @@ export function render(edition, { inlineCss = true, fonts = false } = {}) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(m.name)}</title>${head}</head>
-<body class="bs-page"><div class="bs-paper">
+<body class="np-page"><div class="np-paper">
 ${masthead(m)}
 ${article(lead, { lead: true })}
-${articles.length ? `<section class="bs-articles">${articles.map((a) => article(a)).join("")}</section>` : ""}
+${articles.length ? `<section class="np-articles">${articles.map((a) => article(a)).join("")}</section>` : ""}
 ${side ? sidebar(side) : ""}
 </div></body></html>
 `;

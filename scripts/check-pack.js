@@ -6,7 +6,7 @@ const out = execSync("npm pack --dry-run --json", { encoding: "utf8" });
 const files = new Set(JSON.parse(out)[0].files.map((f) => f.path));
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
-const wanted = [pkg.bin?.broadsheet, ...Object.values(pkg.exports).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v)))]
+const wanted = [pkg.bin?.newsprinter, ...Object.values(pkg.exports).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v)))]
   .filter(Boolean)
   .map((f) => f.replace(/^\.\//, ""));
 const missing = wanted.filter((f) => !files.has(f));

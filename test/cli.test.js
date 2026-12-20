@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const bin = new URL("../bin/broadsheet.js", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const bin = new URL("../bin/newsprinter.js", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
 const run = (...a) => execFileSync(process.execPath, [bin, ...a], { encoding: "utf8" });
 
 test("build writes HTML; --fonts adds the font link", () => {
-  const dir = mkdtempSync(join(tmpdir(), "bs-"));
+  const dir = mkdtempSync(join(tmpdir(), "np-"));
   const ed = join(dir, "e.json");
   writeFileSync(ed, JSON.stringify({ masthead: { name: "Paper" }, lead: { headline: "Hi", body: ["x"] } }));
   run("build", ed, "-o", join(dir, "o.html"));

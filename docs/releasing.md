@@ -11,7 +11,7 @@ Releases follow the same model as the author's other packages (Sprouts): convent
 
 ## One-time npm setup
 
-- The package is `@mariosakka/broadsheet` (unscoped `broadsheet` belongs to someone else).
+- The package is `newsprinter` (unscoped, so `npx newsprinter` works).
 - The first version must exist on npm before a trusted publisher can be attached. Publish `0.1.0` once from a logged-in machine (`npm publish --access public`).
-- On npmjs.com open the package, Settings, Trusted Publisher, GitHub Actions: owner `mariosakka`, repository `broadsheet`, workflow `publish.yml`.
+- On npmjs.com open the package, Settings, Trusted Publisher, GitHub Actions: owner `mariosakka`, repository `newsprinter`, workflow `publish.yml`.
 - After that no token is needed. Do not add an `NPM_TOKEN` secret.

@@ -3,9 +3,9 @@ import { fromHtml, fromPdf } from "../src/convert.js";
 import { fromDocx } from "../src/docx.js";
 import { htmlToPdf } from "../src/pdf.js";
 import { compose } from "../src/compose.js";
-import { Broadsheet, Article, Masthead, Sidebar } from "../src/react.js";
+import { Newsprinter, Article, Masthead, Sidebar } from "../src/react.js";
 import * as V from "../src/vue.js";
-import { defineBroadsheet, type BsEdition } from "../src/element.js";
+import { defineNewsprinter, type NpEdition } from "../src/element.js";
 
 const ed: Edition = { masthead: { name: "N" }, lead: { headline: "H", body: ["p"] }, sidebar: { title: "t", items: [] } };
 const html: string = render(ed, { inlineCss: false }) + css + blocks.esc(1) + blocks.masthead(ed.masthead)
@@ -15,11 +15,11 @@ const e2: Promise<Edition> = fromPdf(new Uint8Array());
 const e3: Promise<Edition> = fromDocx(new Uint8Array());
 const p: Promise<void> = htmlToPdf(html, "out.pdf");
 const e4: Edition = compose([e1, ed], ed.masthead);
-Broadsheet({ edition: e4 }); Masthead({ masthead: ed.masthead }); Article({ article: ed.lead, lead: true }); Sidebar({ sidebar: ed.sidebar! });
-void [e2, e3, p, V.Broadsheet, V.Masthead, V.Article, V.Sidebar];
-defineBroadsheet("x-ed");
-const el = document.createElement("bs-edition") as BsEdition; el.edition = ed;
-const same: BsEdition = document.createElement("bs-edition");
+Newsprinter({ edition: e4 }); Masthead({ masthead: ed.masthead }); Article({ article: ed.lead, lead: true }); Sidebar({ sidebar: ed.sidebar! });
+void [e2, e3, p, V.Newsprinter, V.Masthead, V.Article, V.Sidebar];
+defineNewsprinter("x-ed");
+const el = document.createElement("np-edition") as NpEdition; el.edition = ed;
+const same: NpEdition = document.createElement("np-edition");
 void same;
 
 // @ts-expect-error missing lead

@@ -1,5 +1,5 @@
 // Regenerates docs/images/*.png from the runnable examples. Needs Playwright + a browser.
-// Run: node examples/api.mjs && BROADSHEET_CHROME_CHANNEL=chrome node scripts/make-screenshots.mjs
+// Run: node examples/api.mjs && NEWSPRINTER_CHROME_CHANNEL=chrome node scripts/make-screenshots.mjs
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -32,7 +32,7 @@ const shots = [
   ["print-a3", "out/api-build.html", { width: 1123, height: 1588, print: true, full: false }],
 ];
 
-const browser = await chromium.launch({ channel: process.env.BROADSHEET_CHROME_CHANNEL || undefined });
+const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
 for (const [name, path, { print, full = true, ...viewport }] of shots) {
   const page = await browser.newPage({ viewport });
   if (print) await page.emulateMedia({ media: "print" });

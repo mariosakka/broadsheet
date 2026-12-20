@@ -1,5 +1,5 @@
 {
-  "masthead": { "name": "The Daily Broadsheet", "tagline": "All the layout that's fit to print", "date": "Sunday, 20 December 2026", "edition": "Vol. I · No. 1" },
+  "masthead": { "name": "The Daily Newsprinter", "tagline": "All the layout that's fit to print", "date": "Sunday, 20 December 2026", "edition": "Vol. I · No. 1" },
   "lead": {
     "headline": "Columns Return To The Web, Deterministically",
     "deck": "A tiny toolkit turns structured data, web pages and PDFs into readable newspaper editions.",

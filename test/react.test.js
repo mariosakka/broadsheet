@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { render } from "../src/index.js";
-import { Broadsheet, Masthead, Article, Sidebar } from "../src/react.js";
+import { Newsprinter, Masthead, Article, Sidebar } from "../src/react.js";
 
 const edition = {
   masthead: { name: "Daily", date: "Today" },
@@ -12,16 +12,16 @@ const edition = {
   sidebar: { title: "S", items: ["i"] },
 };
 const norm = (s) => s.replace(/\s+/g, "");
-const paper = (s) => s.slice(s.indexOf(`<div class="bs-paper">`) + 22, s.lastIndexOf("</div>"));
-const paperOut = (s) => s.slice(s.indexOf(`<div class="bs-paper">`) + 22, s.length - 12);
+const paper = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.lastIndexOf("</div>"));
+const paperOut = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.length - 12);
 
 test("react parity with render()", () => {
-  const out = renderToStaticMarkup(h(Broadsheet, { edition }));
-  assert.match(out, /^<div class="bs-page"><div class="bs-paper">/);
+  const out = renderToStaticMarkup(h(Newsprinter, { edition }));
+  assert.match(out, /^<div class="np-page"><div class="np-paper">/);
   assert.equal(norm(paperOut(out)), norm(paper(render(edition).replace(/<\/body>[\s\S]*/, ""))));
 });
 test("react escapes and wraps blocks", () => {
-  assert.match(renderToStaticMarkup(h(Article, { article: edition.lead, lead: true })), /bs-lead[\s\S]*&lt;b&gt;x&lt;\/b&gt;/);
-  assert.match(renderToStaticMarkup(h(Masthead, { masthead: edition.masthead })), /bs-masthead/);
-  assert.match(renderToStaticMarkup(h(Sidebar, { sidebar: edition.sidebar })), /bs-sidebar/);
+  assert.match(renderToStaticMarkup(h(Article, { article: edition.lead, lead: true })), /np-lead[\s\S]*&lt;b&gt;x&lt;\/b&gt;/);
+  assert.match(renderToStaticMarkup(h(Masthead, { masthead: edition.masthead })), /np-masthead/);
+  assert.match(renderToStaticMarkup(h(Sidebar, { sidebar: edition.sidebar })), /np-sidebar/);
 });

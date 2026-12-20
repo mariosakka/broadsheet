@@ -24,6 +24,6 @@ const front = compose([page, doc, edition], { name: "The Weekly", tagline: "Ever
 writeFileSync("out/api-front.html", render(front));
 
 // 5. Theme it: override CSS variables, no other changes
-const night = render(edition).replace("</head>", "<style>:root{--bs-paper:#14171c;--bs-ink:#ece7da;--bs-muted:#a8a293;--bs-rule:#ece7da}</style></head>");
+const night = render(edition).replace("</head>", "<style>:root{--np-paper:#14171c;--np-ink:#ece7da;--np-muted:#a8a293;--np-rule:#ece7da}</style></head>");
 writeFileSync("out/api-night.html", night);
 console.log("wrote out/api-*.html");

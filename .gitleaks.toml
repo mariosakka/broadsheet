@@ -1,4 +1,4 @@
-title = "broadsheet"
+title = "newsprinter"
 
 [extend]
 useDefault = true

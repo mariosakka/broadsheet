@@ -20,7 +20,7 @@ zip.file("word/document.xml", `<?xml version="1.0"?><w:document xmlns:w="http://
 zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", streamFiles: false, platform: "UNIX" }).then((b) => writeFileSync(new URL("../examples/report.docx", import.meta.url), b));
 
 const { chromium } = await import("playwright");
-const browser = await chromium.launch({ channel: process.env.BROADSHEET_CHROME_CHANNEL || undefined });
+const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
 const page = await browser.newPage();
 await page.setContent(`<html><body style="font:12pt Georgia;max-width:40em;margin:2em auto"><h1>Annual Water Quality Report</h1><p><em>Prepared by the Environmental Services Department</em></p>${body.replace(/<w:p><w:pPr><w:pStyle w:val="Heading1"\/><\/w:pPr><w:r><w:t>(.*?)<\/w:t><\/w:r><\/w:p>/g, "<h2>$1</h2>").replace(/<w:p><w:r><w:t>(.*?)<\/w:t><\/w:r><\/w:p>/g, "<p>$1</p>").replace("<h2>Annual Water Quality Report</h2>", "")}</body></html>`);
 await page.pdf({ path: new URL("../examples/report.pdf", import.meta.url).pathname.replace(/^\/(\w:)/, "$1") });

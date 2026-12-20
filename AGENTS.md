@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`broadsheet` builds deterministic newspaper-style sites and PDFs: compose an
+`newsprinter` builds deterministic newspaper-style sites and PDFs: compose an
 edition from structured data, or convert a web page or PDF into one.
 
 ## Commands
@@ -8,16 +8,16 @@ edition from structured data, or convert a web page or PDF into one.
 - `npm ci` — install dependencies (Node 22.22+ or 24.15+).
 - `npm test` — run `node --test`.
 - `npm run verify` — full gate: tests plus the agent-instruction check. Run before every push.
-- `node bin/broadsheet.js` — CLI entrypoint.
+- `node bin/newsprinter.js` — CLI entrypoint.
 - `node scripts/install-hooks.js` — install the pre-push hook (needs `gitleaks`).
 
 ## Layout
 
 - `src/index.js` — public API; `src/blocks.js` — block renderers, `src/pdf.js` — HTML-to-PDF; `src/style.css` — stylesheet; `src/convert.js` — page/PDF conversion.
-- `bin/broadsheet.js` — CLI.
+- `bin/newsprinter.js` — CLI.
 - `test/` — `node:test` suites.
 - `docs/edition-model.md` — the edition data model (see [edition model](docs/edition-model.md)).
-- `skills/broadsheet/SKILL.md` — agent skill shipped with the package.
+- `skills/newsprinter/SKILL.md` — agent skill shipped with the package.
 - `scripts/` — repo tooling and git hooks. `out/` is generated and git-ignored.
 
 ## Rules

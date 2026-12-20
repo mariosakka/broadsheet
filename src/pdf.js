@@ -1,4 +1,4 @@
-/** Browser helpers (Playwright is an optional peer dep). Set BROADSHEET_CHROME_CHANNEL=chrome to use installed Chrome. */
+/** Browser helpers (Playwright is an optional peer dep). Set NEWSPRINTER_CHROME_CHANNEL=chrome to use installed Chrome. */
 async function launch() {
   let chromium;
   try {
@@ -6,11 +6,11 @@ async function launch() {
   } catch {
     throw new Error("This needs Playwright: npm i playwright && npx playwright install chromium");
   }
-  const channel = process.env.BROADSHEET_CHROME_CHANNEL || undefined;
+  const channel = process.env.NEWSPRINTER_CHROME_CHANNEL || undefined;
   try {
     return await chromium.launch({ channel });
   } catch (e) {
-    throw new Error(`Could not start a browser (${e.message.split("\n")[0]}). Run: npx playwright install chromium, or set BROADSHEET_CHROME_CHANNEL=chrome`);
+    throw new Error(`Could not start a browser (${e.message.split("\n")[0]}). Run: npx playwright install chromium, or set NEWSPRINTER_CHROME_CHANNEL=chrome`);
   }
 }
 
