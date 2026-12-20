@@ -161,6 +161,12 @@ One sheet per page, linked with `#np-p1`, `#np-p2`, and so on. There is no JavaS
 |---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-turn.gif" alt="Pages turning with a light sweep" width="420"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-fade.gif" alt="Pages fading with changing light" width="420"> |
 
+Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-browser-shots.mjs`). Page 2 in each:
+
+| Chromium | Firefox | WebKit |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-chromium.png" alt="Page 2 in chromium" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-firefox.png" alt="Page 2 in firefox" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-webkit.png" alt="Page 2 in webkit" width="280"> |
+
 ### Phone and print
 
 The same edition adapts: one column on a phone, an A3 layout when printed.
