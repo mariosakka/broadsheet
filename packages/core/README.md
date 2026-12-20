@@ -19,6 +19,6 @@ const paged = renderPaged(edition, { perPage: 3, transition: "turn" });
 
 Also exports `compose`, the `<np-edition>` web component (`/element`, works in Angular with `CUSTOM_ELEMENTS_SCHEMA`) and the stylesheets (`/style.css`, `/paginate.css`).
 
-Converting web pages, PDFs and Word files, and the CLI, live in the [`newsprinter`](https://www.npmjs.com/package/newsprinter) package. React and Vue components: `@mariosakka/newsprinter-react`, `@mariosakka/newsprinter-vue`.
+Converting web pages, PDFs and Word files, and the CLI, live in the [`@mariosakka/newsprinter`](https://www.npmjs.com/package/@mariosakka/newsprinter) package. React and Vue components: `@mariosakka/newsprinter-react`, `@mariosakka/newsprinter-vue`.
 
 Full docs: https://github.com/mariosakka/newsprinter. MIT.

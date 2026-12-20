@@ -12,10 +12,11 @@ Releases follow the same model as the author's other packages (Sprouts): convent
 
 ## One-time npm setup (once per package)
 
-Packages: `newsprinter` (CLI, done), `@mariosakka/newsprinter-core`, `@mariosakka/newsprinter-react`,
-`@mariosakka/newsprinter-vue` (new: each needs the steps below). The scope is the author's own, so no npm organisation is needed.
+Packages: `@mariosakka/newsprinter` (CLI), `@mariosakka/newsprinter-core`, `@mariosakka/newsprinter-react`,
+`@mariosakka/newsprinter-vue`. Each needs the steps below. The scope is the author's own, so no npm organisation is needed.
+The unscoped `newsprinter` (0.3.0 to 0.4.1) is superseded: deprecate it with a pointer to `@mariosakka/newsprinter`.
 
-- `newsprinter` is unscoped so `npx newsprinter` works.
+- The CLI's bin is still called `newsprinter`, so `npx @mariosakka/newsprinter build ...` works.
 - A trusted publisher can only be attached to a package that already exists, so the first version is published by hand
   from a real terminal (not an agent shell, which cannot wait for the security-key prompt): `npm publish --access public`.
   Accounts with staged publishing first create a `0.0.0-stage` placeholder; the real version follows after you approve it.

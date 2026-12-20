@@ -6,8 +6,8 @@ description: Turn a web page or PDF into a newspaper-style edition, or build a n
 # newsprinter
 
 1. Build: write an edition JSON (shape in `docs/edition-model.md`), then
-   `npx newsprinter build edition.json -o out.html` (or `out.pdf`).
-2. Convert: `npx newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o out.html` (or `.pdf`). Several sources make one front page (`--name`); `--render` loads URLs in a browser first; `--fonts` adds web fonts.
+   `npx @mariosakka/newsprinter build edition.json -o out.html` (or `out.pdf`).
+2. Convert: `npx @mariosakka/newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o out.html` (or `.pdf`). Several sources make one front page (`--name`); `--render` loads URLs in a browser first; `--fonts` adds web fonts.
 3. PDF output needs `npm i playwright` and a browser (`npx playwright install chromium`,
    or set `NEWSPRINTER_CHROME_CHANNEL=chrome`).
 4. Paged HTML with page-turn or fade transitions and changing light: add `--paginate <articles-per-page>` and optionally `--transition turn|fade` to `build` or `convert`.
