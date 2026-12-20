@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.4.1](https://github.com/mariosakka/newsprinter/compare/v0.4.0...v0.4.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **docs:** add a hero GIF to the README and make the license badge link absolute ([7658082](https://github.com/mariosakka/newsprinter/commit/7658082aff3268805434ba0f76792f4d0d2b338f))
+
 ## [0.4.0](https://github.com/mariosakka/newsprinter/compare/v0.3.3...v0.4.0) (2026-12-20)
 
 
