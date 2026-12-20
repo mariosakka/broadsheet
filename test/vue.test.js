@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "@vue/server-renderer";
-import { render } from "../src/index.js";
-import { Newsprinter, Masthead, Article, Sidebar } from "../src/vue.js";
+import { render } from "../packages/core/src/index.js";
+import { Newsprinter, Masthead, Article, Sidebar } from "../packages/vue/src/index.js";
 
 const edition = {
   masthead: { name: "Daily", date: "Today" },

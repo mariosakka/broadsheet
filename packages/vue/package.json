@@ -1,0 +1,47 @@
+{
+  "name": "@mariosakka/newsprinter-vue",
+  "description": "Vue 3 components for newsprinter editions.",
+  "version": "0.4.1",
+  "license": "MIT",
+  "type": "module",
+  "author": "Mario Sakka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariosakka/newsprinter.git"
+  },
+  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "bugs": {
+    "url": "https://github.com/mariosakka/newsprinter/issues"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@mariosakka/newsprinter-core": "*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "keywords": [
+    "newspaper",
+    "vue",
+    "newsprinter"
+  ]
+}

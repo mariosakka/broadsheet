@@ -1,0 +1,61 @@
+{
+  "name": "@mariosakka/newsprinter-core",
+  "description": "Browser-safe core of newsprinter: deterministic newspaper-style HTML from structured data, paginated editions, and a web component. No dependencies.",
+  "version": "0.4.1",
+  "license": "MIT",
+  "type": "module",
+  "author": "Mario Sakka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariosakka/newsprinter.git"
+  },
+  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "bugs": {
+    "url": "https://github.com/mariosakka/newsprinter/issues"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./paginate": {
+      "types": "./src/paginate.d.ts",
+      "default": "./src/paginate.js"
+    },
+    "./compose": {
+      "types": "./src/compose.d.ts",
+      "default": "./src/compose.js"
+    },
+    "./element": {
+      "types": "./src/element.d.ts",
+      "default": "./src/element.js"
+    },
+    "./style.css": "./src/style.css",
+    "./paginate.css": "./src/paginate.css"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "./src/element.js",
+    "**/*.css"
+  ],
+  "scripts": {
+    "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css"
+  },
+  "keywords": [
+    "newspaper",
+    "layout",
+    "css-columns",
+    "web-component",
+    "typography",
+    "pagination"
+  ]
+}

@@ -1,87 +1,20 @@
 {
-  "name": "newsprinter",
+  "name": "newsprinter-workspace",
+  "private": true,
   "version": "0.4.1",
-  "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF, with React, Vue and web-component wrappers.",
-  "license": "MIT",
   "type": "module",
-  "bin": {
-    "newsprinter": "bin/newsprinter.js"
-  },
-  "exports": {
-    ".": {
-      "types": "./src/index.d.ts",
-      "default": "./src/index.js"
-    },
-    "./style.css": "./src/style.css",
-    "./convert": {
-      "types": "./src/convert.d.ts",
-      "default": "./src/convert.js"
-    },
-    "./react": {
-      "types": "./src/react.d.ts",
-      "default": "./src/react.js"
-    },
-    "./vue": {
-      "types": "./src/vue.d.ts",
-      "default": "./src/vue.js"
-    },
-    "./element": {
-      "types": "./src/element.d.ts",
-      "default": "./src/element.js"
-    },
-    "./docx": {
-      "types": "./src/docx.d.ts",
-      "default": "./src/docx.js"
-    },
-    "./pdf": {
-      "types": "./src/pdf.d.ts",
-      "default": "./src/pdf.js"
-    },
-    "./compose": {
-      "types": "./src/compose.d.ts",
-      "default": "./src/compose.js"
-    },
-    "./paginate": {
-      "types": "./src/paginate.d.ts",
-      "default": "./src/paginate.js"
-    }
-  },
-  "files": [
-    "src",
-    "bin",
-    "skills"
+  "workspaces": [
+    "packages/*"
   ],
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "test": "node --test",
-    "verify": "npm test && npm run typecheck && npm run check:pack && python scripts/check_agent_instructions.py .",
+    "verify": "npm run sync-css -- --check && npm test && npm run typecheck && npm run check:pack && python scripts/check_agent_instructions.py .",
+    "sync-css": "node scripts/sync-css.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "check:pack": "node scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css",
-    "prepublishOnly": "npm test && npm run typecheck && npm run check:pack"
-  },
-  "dependencies": {
-    "@mozilla/readability": "^0.6.0",
-    "jsdom": "^31.3.0",
-    "mammoth": "^1.13.1",
-    "pdfjs-dist": "^6.5.438"
-  },
-  "peerDependencies": {
-    "playwright": ">=1.40",
-    "react": ">=18",
-    "vue": ">=3.3"
-  },
-  "peerDependenciesMeta": {
-    "playwright": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    },
-    "vue": {
-      "optional": true
-    }
+    "check:pack": "npm run check:pack --workspaces"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
@@ -96,34 +29,5 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
     "vue": "^3.5.48"
-  },
-  "types": "./src/index.d.ts",
-  "keywords": [
-    "newspaper",
-    "newsprinter",
-    "layout",
-    "pdf",
-    "css-columns",
-    "react",
-    "vue",
-    "web-component",
-    "reader",
-    "typography"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mariosakka/newsprinter.git"
-  },
-  "homepage": "https://github.com/mariosakka/newsprinter#readme",
-  "bugs": {
-    "url": "https://github.com/mariosakka/newsprinter/issues"
-  },
-  "sideEffects": [
-    "./src/element.js",
-    "**/*.css"
-  ],
-  "author": "Mario Sakka",
-  "publishConfig": {
-    "access": "public"
   }
 }

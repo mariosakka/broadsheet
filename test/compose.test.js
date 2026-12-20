@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compose } from '../src/compose.js';
+import { compose } from '../packages/core/src/compose.js';
 
 const a = (h) => ({ headline: h, body: ['x'] });
 const mast = { name: 'Combined' };

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -16,15 +17,36 @@ test("pre-push hook runs verify and gitleaks, and the installer exists", () => {
   assert.ok(existsSync(new URL("../scripts/install-hooks.js", import.meta.url)));
 });
 
+const packages = ["core", "cli", "react", "vue"];
+
 test("every package export points to an existing file", () => {
-  const { exports: ex } = JSON.parse(read("package.json"));
-  for (const v of Object.values(ex)) {
-    for (const f of typeof v === "string" ? [v] : Object.values(v)) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
+  for (const p of packages) {
+    const { exports: ex } = JSON.parse(read(`packages/${p}/package.json`));
+    for (const v of Object.values(ex)) {
+      for (const f of typeof v === "string" ? [v] : Object.values(v)) assert.ok(existsSync(new URL(`../packages/${p}/${f}`, import.meta.url)), `${p}: ${f}`);
+    }
   }
 });
 
-test("core modules do not import optional peers", () => {
-  for (const f of ["src/index.js", "src/blocks.js", "src/convert.js", "src/docx.js", "src/compose.js", "src/element.js"]) {
-    assert.doesNotMatch(read(f), /from ["'](react|vue|playwright)["']/, f);
+test("core is browser-safe: no node: imports, no optional peers, no heavy dependencies", () => {
+  const dir = new URL("../packages/core/src/", import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".js"))) {
+    const src = readFileSync(new URL(f, dir), "utf8");
+    assert.doesNotMatch(src, /from ["'](node:|react|vue|playwright|jsdom|mammoth|pdfjs-dist)/, f);
+  }
+  assert.deepEqual(JSON.parse(read("packages/core/package.json")).dependencies ?? {}, {});
+});
+
+test("css.js is in step with style.css and paginate.css", () => {
+  execFileSync(process.execPath, ["scripts/sync-css.mjs", "--check"], { cwd: new URL("..", import.meta.url) });
+});
+
+test("workspace packages share one version and release-please bumps them all", () => {
+  const root = JSON.parse(read("package.json")).version;
+  const cfg = JSON.parse(read("release-please-config.json"));
+  const bumped = cfg.packages["."]["extra-files"].map((e) => e.path);
+  for (const p of packages) {
+    assert.equal(JSON.parse(read(`packages/${p}/package.json`)).version, root, p);
+    assert.ok(bumped.includes(`packages/${p}/package.json`), `release-please misses ${p}`);
   }
 });

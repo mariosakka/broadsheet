@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { render } from "../src/index.js";
-import { Newsprinter, Masthead, Article, Sidebar } from "../src/react.js";
+import { render } from "../packages/core/src/index.js";
+import { Newsprinter, Masthead, Article, Sidebar } from "../packages/react/src/index.js";
 
 const edition = {
   masthead: { name: "Daily", date: "Today" },

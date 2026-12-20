@@ -1,6 +1,6 @@
 # newsprinter
 
-[![npm](https://img.shields.io/npm/v/newsprinter.svg)](https://www.npmjs.com/package/newsprinter)
+[![npm](https://img.shields.io/npm/v/@mariosakka/newsprinter.svg)](https://www.npmjs.com/package/@mariosakka/newsprinter)
 [![CI](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml/badge.svg)](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/mariosakka/newsprinter/blob/main/LICENSE)
 
@@ -15,15 +15,27 @@
 - **Paginated:** page-turn or fade transitions with changing light, no JavaScript.
 - **Themeable:** override a handful of `--np-*` CSS variables. No JavaScript runs in the browser.
 - **Typed:** TypeScript declarations for every entry point.
-- **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/skills) so AI agents can drive the tools.
+- **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
 
 ## Install
 
+Pick the package for where your code runs:
+
+| Package | Use it for | Weight |
+|---|---|---|
+| [`@mariosakka/newsprinter`](https://www.npmjs.com/package/@mariosakka/newsprinter) | the CLI and converters (web page, PDF, Word to edition) on Node | pulls in jsdom, mammoth, pdfjs |
+| [`@mariosakka/newsprinter-core`](https://www.npmjs.com/package/@mariosakka/newsprinter-core) | rendering, pagination, `<np-edition>` and the CSS in a browser or bundler (Vite, webpack, Angular) | no dependencies |
+| [`@mariosakka/newsprinter-react`](https://www.npmjs.com/package/@mariosakka/newsprinter-react) | React components | core + React |
+| [`@mariosakka/newsprinter-vue`](https://www.npmjs.com/package/@mariosakka/newsprinter-vue) | Vue 3 components | core + Vue |
+
 ```sh
-npm install newsprinter
+npm install @mariosakka/newsprinter                       # Node: CLI, converters, everything in core
+npm install @mariosakka/newsprinter-core      # front end: render and paginate, nothing heavy
 # optional, for PDF output and JavaScript-rendered pages
 npm install playwright && npx playwright install chromium
 ```
+
+All packages are released together with the same version.
 
 Requires Node 22.22+ or 24.15+ (Node 20 is end-of-life).
 
@@ -31,15 +43,15 @@ Requires Node 22.22+ or 24.15+ (Node 20 is end-of-life).
 
 ```sh
 # build from JSON
-npx newsprinter build examples/edition.json -o paper.html
+npx @mariosakka/newsprinter build examples/edition.json -o paper.html
 
 # convert existing content
-npx newsprinter convert https://example.com/some-article -o paper.html
-npx newsprinter convert report.docx -o paper.html
-npx newsprinter convert report.pdf -o paper.pdf
+npx @mariosakka/newsprinter convert https://example.com/some-article -o paper.html
+npx @mariosakka/newsprinter convert report.docx -o paper.html
+npx @mariosakka/newsprinter convert report.pdf -o paper.pdf
 
 # one front page from several sources
-npx newsprinter convert story1.html story2.pdf notes.docx --name "The Weekly" -o front.html
+npx @mariosakka/newsprinter convert story1.html story2.pdf notes.docx --name "The Weekly" -o front.html
 ```
 
 Useful flags: `--render` loads URLs in a browser first (single-page apps), `--fonts` adds Playfair Display, Source Serif 4 and Libre Franklin from Google Fonts (off by default so builds need no network).
@@ -47,10 +59,10 @@ Useful flags: `--render` loads URLs in a browser first (single-page apps), `--fo
 ## Use it in code
 
 ```js
-import { render } from "newsprinter";
-import { fromHtml, fromPdf } from "newsprinter/convert";
-import { fromDocx } from "newsprinter/docx";
-import { compose } from "newsprinter/compose";
+import { render } from "@mariosakka/newsprinter";
+import { fromHtml, fromPdf } from "@mariosakka/newsprinter/convert";
+import { fromDocx } from "@mariosakka/newsprinter/docx";
+import { compose } from "@mariosakka/newsprinter/compose";
 
 const html = render(edition); // pure function: edition in, HTML out
 ```
@@ -60,15 +72,15 @@ The data shape is documented in [docs/edition-model.md](https://github.com/mario
 ### Frameworks
 
 ```jsx
-import { Newsprinter } from "newsprinter/react"; // or "newsprinter/vue"
-import "newsprinter/style.css";
+import { Newsprinter } from "@mariosakka/newsprinter-react"; // or "@mariosakka/newsprinter-vue"
+import "@mariosakka/newsprinter-core/style.css";
 
 <Newsprinter edition={edition} />
 ```
 
 ```html
 <!-- any framework, including Angular and Svelte -->
-<script type="module">import "newsprinter/element";</script>
+<script type="module">import "@mariosakka/newsprinter-core/element";</script>
 <np-edition id="paper"></np-edition>
 ```
 
@@ -82,7 +94,7 @@ Every example below is runnable from [examples/](https://github.com/mariosakka/n
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import { render } from "newsprinter";
+import { render } from "@mariosakka/newsprinter";
 
 const edition = JSON.parse(readFileSync("examples/edition.json", "utf8"));
 writeFileSync("paper.html", render(edition));
@@ -93,7 +105,7 @@ writeFileSync("paper.html", render(edition));
 ### Convert a web page
 
 ```js
-import { fromHtml } from "newsprinter/convert";
+import { fromHtml } from "@mariosakka/newsprinter/convert";
 
 const page = fromHtml(readFileSync("examples/article.html", "utf8"), "https://railnotes.example/night-train");
 writeFileSync("page.html", render(page));
@@ -106,7 +118,7 @@ writeFileSync("page.html", render(page));
 ### Convert a Word document
 
 ```js
-import { fromDocx } from "newsprinter/docx";
+import { fromDocx } from "@mariosakka/newsprinter/docx";
 
 const doc = await fromDocx(readFileSync("examples/report.docx"));
 writeFileSync("report.html", render(doc));
@@ -117,7 +129,7 @@ writeFileSync("report.html", render(doc));
 ### Combine sources into one front page
 
 ```js
-import { compose } from "newsprinter/compose";
+import { compose } from "@mariosakka/newsprinter/compose";
 
 const front = compose([page, doc, edition], { name: "The Weekly", tagline: "Everything we read this week" });
 writeFileSync("front.html", render(front));
@@ -137,7 +149,7 @@ const night = render(edition).replace("</head>",
 ### Use the web component
 
 ```html
-<script type="module">import "newsprinter/element";</script>
+<script type="module">import "@mariosakka/newsprinter-core/element";</script>
 <np-edition src="edition.json"></np-edition>
 ```
 
@@ -146,13 +158,13 @@ const night = render(edition).replace("</head>",
 ### Paginate with page-turn transitions
 
 ```js
-import { renderPaged } from "newsprinter/paginate";
+import { renderPaged } from "@mariosakka/newsprinter/paginate";
 
 writeFileSync("paged.html", renderPaged(edition, { perPage: 2, transition: "turn" })); // or "fade"
 ```
 
 ```sh
-npx newsprinter build edition.json -o paged.html --paginate 2 --transition fade
+npx @mariosakka/newsprinter build edition.json -o paged.html --paginate 2 --transition fade
 ```
 
 One sheet per page, linked with `#np-p1`, `#np-p2`, and so on. There is no JavaScript: navigation uses links and `:target`, so pages can be bookmarked. Each page change plays a CSS transition with a sweep of light, and the lighting drifts from warm morning light to cool evening light across the pages. It honors `prefers-reduced-motion`, and prints one sheet per page.
@@ -198,17 +210,17 @@ Regenerate the pictures with `node examples/api.mjs && node scripts/make-screens
 }
 ```
 
-The full variable list is at the top of [src/style.css](https://github.com/mariosakka/newsprinter/blob/main/src/style.css).
+The full variable list is at the top of [style.css](https://github.com/mariosakka/newsprinter/blob/main/packages/core/src/style.css).
 
 ## For AI agents
 
 | Skill | Use it to |
 |---|---|
-| [newsprinter](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter/SKILL.md) | build and convert editions with the CLI |
-| [newsprinter-pdf](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-pdf/SKILL.md) | turn PDFs into newspaper pages |
-| [newsprinter-docx](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-docx/SKILL.md) | turn Word documents into newspaper pages |
-| [newsprinter-website](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-website/SKILL.md) | restyle websites and combine pages |
-| [newsprinter-app-ui](https://github.com/mariosakka/newsprinter/blob/main/skills/newsprinter-app-ui/SKILL.md) | present app interfaces as newspaper content |
+| [newsprinter](https://github.com/mariosakka/newsprinter/blob/main/packages/cli/skills/newsprinter/SKILL.md) | build and convert editions with the CLI |
+| [newsprinter-pdf](https://github.com/mariosakka/newsprinter/blob/main/packages/cli/skills/newsprinter-pdf/SKILL.md) | turn PDFs into newspaper pages |
+| [newsprinter-docx](https://github.com/mariosakka/newsprinter/blob/main/packages/cli/skills/newsprinter-docx/SKILL.md) | turn Word documents into newspaper pages |
+| [newsprinter-website](https://github.com/mariosakka/newsprinter/blob/main/packages/cli/skills/newsprinter-website/SKILL.md) | restyle websites and combine pages |
+| [newsprinter-app-ui](https://github.com/mariosakka/newsprinter/blob/main/packages/cli/skills/newsprinter-app-ui/SKILL.md) | present app interfaces as newspaper content |
 
 ## Status
 
