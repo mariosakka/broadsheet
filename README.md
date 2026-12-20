@@ -12,7 +12,7 @@
 - **Build** editions from JSON with reusable blocks: masthead, lead story, decks, bylines, drop caps, pull quotes, figures, sidebars.
 - **Deterministic:** the same input always produces byte-identical output. No clock, network or randomness in the renderer, so results diff cleanly and snapshot-test well.
 - **Readable by design:** CSS columns, hairline rules, a clear type hierarchy, responsive down to one column, A3 print layout.
-- **Paginated:** six page transitions (turn, fade, fold, flip, slide, press) with changing light, no JavaScript.
+- **Paginated:** six realistic page transitions (turn, fade, fold, flip, slide, press) where the old sheet visibly turns away, with changing light and no JavaScript.
 - **Themeable:** override a handful of `--np-*` CSS variables. No JavaScript runs in the browser.
 - **Typed:** TypeScript declarations for every entry point.
 - **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
@@ -182,6 +182,8 @@ Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-b
 | Chromium | Firefox | WebKit |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-chromium.png" alt="Page 2 in chromium" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-firefox.png" alt="Page 2 in firefox" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/browser-webkit.png" alt="Page 2 in webkit" width="280"> |
+
+Sheets look like real paper by default: newsprint grain, a soft edge, a shadow that deepens as a sheet lifts, and the horizontal crease of a folded broadsheet, laid on a desk. The sheet you leave stays on screen while it turns, folds or slides away, and the next one waits underneath. Pass `realistic: false` (CLI: `--flat`) for the plain look.
 
 ### Phone and print
 

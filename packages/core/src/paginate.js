@@ -17,7 +17,7 @@ const tone = (i, n) => {
  * links and :target (no JavaScript). Each page change plays a CSS transition with a light sweep
  * and a per-page lighting tint. Honors prefers-reduced-motion; prints as one page per sheet.
  */
-export function renderPaged(edition, { perPage = 3, transition = "turn", fonts = false } = {}) {
+export function renderPaged(edition, { perPage = 3, transition = "turn", fonts = false, realistic = true } = {}) {
   const { masthead: m, lead, articles = [], sidebar: side } = edition;
   if (!m?.name || !lead?.headline) throw new Error("edition needs masthead.name and lead.headline");
   if (!Number.isInteger(perPage) || perPage < 1) throw new Error("perPage must be a positive integer");
@@ -45,7 +45,7 @@ export function renderPaged(edition, { perPage = 3, transition = "turn", fonts =
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(m.name)}</title>${font}<style>${css}${pagedCss}</style></head>
-<body class="np-page"><div class="np-paper"><div class="np-pages" data-transition="${transition}">
+<body class="np-page${realistic ? " np-desk" : ""}"><div class="np-paper"><div class="np-pages" data-transition="${transition}">
 ${sheets.join("\n")}
 </div></div></body></html>
 `;
