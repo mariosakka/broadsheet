@@ -59,7 +59,7 @@
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.3.0",
     "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438"
   },
