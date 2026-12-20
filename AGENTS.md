@@ -7,7 +7,7 @@ edition from structured data, or convert a web page or PDF into one.
 
 - `npm ci` — install dependencies (Node 22.22+ or 24.15+).
 - `npm test` — run `node --test`.
-- `npm run verify` — full gate: tests plus the agent-instruction check. Run before every push.
+- `npm run verify` — full gate: tests, typecheck, package checks and the agent-instruction check. Run before every push.
 - `node bin/newsprinter.js` — CLI entrypoint.
 - `node scripts/install-hooks.js` — install the pre-push hook (needs `gitleaks`).
 
