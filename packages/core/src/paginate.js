@@ -3,7 +3,7 @@ import { css, fontsHref } from "./index.js";
 import { pagedCss } from "./css.js";
 
 export { pagedCss };
-export const transitions = ["turn", "fade"];
+export const transitions = ["turn", "fade", "fold", "flip", "slide", "press"];
 
 // Morning light (warm amber) drifts to evening light (cool blue) across the pages. Integer maths only, so output is stable.
 const WARM = [255, 214, 140], COOL = [150, 185, 235];

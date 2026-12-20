@@ -4,7 +4,7 @@ import { render } from "../packages/core/src/index.js";
 import { fromHtml } from "../packages/cli/src/convert.js";
 import { fromDocx } from "../packages/cli/src/docx.js";
 import { compose } from "../packages/core/src/compose.js";
-import { renderPaged } from "../packages/core/src/paginate.js";
+import { renderPaged, transitions } from "../packages/core/src/paginate.js";
 
 mkdirSync("out", { recursive: true });
 
@@ -29,5 +29,5 @@ const night = render(edition).replace("</head>", "<style>:root{--np-paper:#14171
 writeFileSync("out/api-night.html", night);
 // 6. Paginate: one sheet per page, page-turn or fade transitions with changing light, no JavaScript
 writeFileSync("out/api-paged.html", renderPaged(edition, { perPage: 1, transition: "turn" }));
-writeFileSync("out/api-paged-fade.html", renderPaged(edition, { perPage: 1, transition: "fade" }));
+for (const t of transitions.filter((t) => t !== "turn")) writeFileSync(`out/api-paged-${t}.html`, renderPaged(edition, { perPage: 1, transition: t }));
 console.log("wrote out/api-*.html");

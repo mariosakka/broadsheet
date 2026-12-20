@@ -27,7 +27,7 @@ void same;
 render({ masthead: { name: "N" } });
 
 const paged: string = renderPaged(ed, { perPage: 2, transition: "fade" });
-const t: readonly ("turn" | "fade")[] = transitions;
+const t: readonly ("turn" | "fade" | "fold" | "flip" | "slide" | "press")[] = transitions;
 // @ts-expect-error unknown transition
 renderPaged(ed, { transition: "spin" });
 void paged; void t;

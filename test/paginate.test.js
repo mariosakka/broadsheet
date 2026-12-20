@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { renderPaged } from "../packages/core/src/paginate.js";
+import { pagedCss, renderPaged, transitions } from "../packages/core/src/paginate.js";
 
 const ed = JSON.parse(readFileSync(new URL("../examples/edition.json", import.meta.url), "utf8"));
 const count = (s, re) => (s.match(re) ?? []).length;
@@ -23,6 +23,13 @@ test("deterministic, with lighting that changes per page and no script", () => {
   const tones = [...a.matchAll(/--np-light:(rgb\([^)]*\))/g)].map((m) => m[1]);
   assert.equal(new Set(tones).size, 3);
   assert.doesNotMatch(a, /<script/);
+});
+
+test("every listed transition renders and has its own keyframes", () => {
+  for (const t of transitions) {
+    assert.match(renderPaged(ed, { transition: t }), new RegExp(`data-transition="${t}"`));
+    assert.match(pagedCss, new RegExp(`@keyframes np-${t === "turn" ? "turn" : t}\\b`), t);
+  }
 });
 
 test("transition option is reflected; bad options throw", () => {
