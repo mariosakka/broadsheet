@@ -176,7 +176,7 @@ Regenerate the pictures with `node examples/api.mjs && node scripts/make-screens
 | [examples/edition.json](https://github.com/mariosakka/newsprinter/blob/main/examples/edition.json) | the edition data model, ready for `newsprinter build` |
 | [examples/api.mjs](https://github.com/mariosakka/newsprinter/blob/main/examples/api.mjs) | all of the code samples above in one runnable script |
 | [examples/article.html](https://github.com/mariosakka/newsprinter/blob/main/examples/article.html) | a sample web page to convert |
-| [examples/report.docx](https://github.com/mariosakka/newsprinter/blob/main/examples/report.docx), [report.pdf](https://github.com/mariosakka/newsprinter/blob/main/examples/report.pdf) | sample documents to convert |
+| [examples/report.docx](https://github.com/mariosakka/newsprinter/blob/main/examples/report.docx), `report.pdf` (generated, not committed) | sample documents to convert |
 | [examples/web-component.html](https://github.com/mariosakka/newsprinter/blob/main/examples/web-component.html) | the `<np-edition>` element with no framework |
 
 ## Theming
