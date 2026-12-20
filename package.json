@@ -1,5 +1,5 @@
 {
-  "name": "broadsheet",
+  "name": "@mariosakka/broadsheet",
   "version": "0.1.0",
   "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF, with React, Vue and web-component wrappers.",
   "license": "MIT",
@@ -115,5 +115,9 @@
   "sideEffects": [
     "./src/element.js",
     "**/*.css"
-  ]
+  ],
+  "author": "Mario Sakka",
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../src/style.css">
+<script type="module">
+  import "../src/element.js";
+  const res = await fetch("./edition.json");
+  document.querySelector("bs-edition").edition = await res.json();
+</script>
+<!-- Serve this folder (e.g. `npx serve .`) and open examples/web-component.html -->
+<bs-edition></bs-edition>

@@ -17,3 +17,5 @@
 | MIT-compatible dependencies | | | review |
 
 Gitleaks exceptions go in `.gitleaks.toml` with owner, reason and expiry.
+
+Releases: see [docs/releasing.md](docs/releasing.md).

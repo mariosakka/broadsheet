@@ -16,7 +16,7 @@
 ## Install
 
 ```sh
-npm install broadsheet
+npm install @mariosakka/broadsheet
 # optional, for PDF output and JavaScript-rendered pages
 npm install playwright && npx playwright install chromium
 ```
@@ -27,15 +27,15 @@ Requires Node 20 or newer.
 
 ```sh
 # build from JSON
-npx broadsheet build examples/edition.json -o paper.html
+npx @mariosakka/broadsheet build examples/edition.json -o paper.html
 
 # convert existing content
-npx broadsheet convert https://example.com/some-article -o paper.html
-npx broadsheet convert report.docx -o paper.html
-npx broadsheet convert report.pdf -o paper.pdf
+npx @mariosakka/broadsheet convert https://example.com/some-article -o paper.html
+npx @mariosakka/broadsheet convert report.docx -o paper.html
+npx @mariosakka/broadsheet convert report.pdf -o paper.pdf
 
 # one front page from several sources
-npx broadsheet convert story1.html story2.pdf notes.docx --name "The Weekly" -o front.html
+npx @mariosakka/broadsheet convert story1.html story2.pdf notes.docx --name "The Weekly" -o front.html
 ```
 
 Useful flags: `--render` loads URLs in a browser first (single-page apps), `--fonts` adds Playfair Display, Source Serif 4 and Libre Franklin from Google Fonts (off by default so builds need no network).
@@ -43,10 +43,10 @@ Useful flags: `--render` loads URLs in a browser first (single-page apps), `--fo
 ## Use it in code
 
 ```js
-import { render } from "broadsheet";
-import { fromHtml, fromPdf } from "broadsheet/convert";
-import { fromDocx } from "broadsheet/docx";
-import { compose } from "broadsheet/compose";
+import { render } from "@mariosakka/broadsheet";
+import { fromHtml, fromPdf } from "@mariosakka/broadsheet/convert";
+import { fromDocx } from "@mariosakka/broadsheet/docx";
+import { compose } from "@mariosakka/broadsheet/compose";
 
 const html = render(edition); // pure function: edition in, HTML out
 ```
@@ -56,19 +56,56 @@ The data shape is documented in [docs/edition-model.md](docs/edition-model.md).
 ### Frameworks
 
 ```jsx
-import { Broadsheet } from "broadsheet/react"; // or "broadsheet/vue"
-import "broadsheet/style.css";
+import { Broadsheet } from "@mariosakka/broadsheet/react"; // or "@mariosakka/broadsheet/vue"
+import "@mariosakka/broadsheet/style.css";
 
 <Broadsheet edition={edition} />
 ```
 
 ```html
 <!-- any framework, including Angular and Svelte -->
-<script type="module">import "broadsheet/element";</script>
+<script type="module">import "@mariosakka/broadsheet/element";</script>
 <bs-edition id="paper"></bs-edition>
 ```
 
 More examples in [docs/frameworks.md](docs/frameworks.md).
+
+## Gallery
+
+| Before: a web page | After: `broadsheet convert` |
+|---|---|
+| ![A blog article with navigation and ads](docs/images/article-before.png) | ![The same article as a newspaper page](docs/images/article-after.png) |
+
+| Built from JSON | Mobile (one column) |
+|---|---|
+| ![An edition built from JSON](docs/images/build.png) | ![The same edition on a phone](docs/images/mobile.png) |
+
+| Word document | Several sources, one front page |
+|---|---|
+| ![A Word report as a newspaper page](docs/images/docx.png) | ![A front page combining a web page, a document and an edition](docs/images/front-page.png) |
+
+| Themed with CSS variables | A3 print layout | `<bs-edition>` element |
+|---|---|---|
+| ![A dark themed edition](docs/images/night.png) | ![The print layout](docs/images/print-a3.png) | ![The web component](docs/images/web-component.png) |
+
+Every image is generated from the runnable code in [examples/](examples) by `node examples/api.mjs && node scripts/make-screenshots.mjs`.
+
+### Examples
+
+| File | Shows |
+|---|---|
+| [examples/edition.json](examples/edition.json) | the edition data model, ready for `broadsheet build` |
+| [examples/api.mjs](examples/api.mjs) | build, convert a page, convert a `.docx`, compose a front page, theme it |
+| [examples/article.html](examples/article.html) | a sample web page to convert |
+| [examples/report.docx](examples/report.docx), [report.pdf](examples/report.pdf) | sample documents to convert |
+| [examples/web-component.html](examples/web-component.html) | the `<bs-edition>` element with no framework |
+
+Theming is variables only:
+
+```js
+const night = render(edition).replace("</head>",
+  "<style>:root{--bs-paper:#14171c;--bs-ink:#ece7da;--bs-rule:#ece7da}</style></head>");
+```
 
 ## Theming
 
