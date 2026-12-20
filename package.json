@@ -61,7 +61,7 @@
     "@mozilla/readability": "^0.6.0",
     "jsdom": "^26.0.0",
     "mammoth": "^1.13.1",
-    "pdfjs-dist": "^4.10.38"
+    "pdfjs-dist": "^6.5.438"
   },
   "peerDependencies": {
     "playwright": ">=1.40",
