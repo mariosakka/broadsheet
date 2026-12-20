@@ -9,5 +9,5 @@ const target = new URL("css.js", dir);
 if (process.argv.includes("--check")) {
   let cur = "";
   try { cur = readFileSync(target, "utf8"); } catch { /* missing */ }
-  if (cur !== out) { console.error("packages/core/src/css.js is stale: run node scripts/sync-css.mjs"); process.exit(1); }
+  if (cur.replace(/\r\n/g, "\n") !== out) { console.error("packages/core/src/css.js is stale: run node scripts/sync-css.mjs"); process.exit(1); }
 } else writeFileSync(target, out);
