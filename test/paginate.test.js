@@ -25,11 +25,16 @@ test("deterministic, with lighting that changes per page and no script", () => {
   assert.doesNotMatch(a, /<script/);
 });
 
-test("every listed transition renders and has its own keyframes", () => {
+test("every listed transition renders and has its own leave rule", () => {
   for (const t of transitions) {
     assert.match(renderPaged(ed, { transition: t }), new RegExp(`data-transition="${t}"`));
-    assert.match(pagedCss, new RegExp(`@keyframes np-${t === "turn" ? "turn" : t}\\b`), t);
+    assert.ok(pagedCss.includes(`[data-transition="${t}"] .np-sheet:not(:target)`), `no leave rule for ${t}`);
   }
+});
+
+test("realistic look is on by default and can be turned off", () => {
+  assert.match(renderPaged(ed), /<body class="np-page np-desk">/);
+  assert.match(renderPaged(ed, { realistic: false }), /<body class="np-page">/);
 });
 
 test("transition option is reflected; bad options throw", () => {

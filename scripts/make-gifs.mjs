@@ -25,7 +25,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
-const W = 720, H = 500, STEP = 80, HOLD = 1100; // ms
+const W = 600, H = 420, STEP = 100, HOLD = 900; // ms
 const spans = { turn: 1500, fade: 1000, fold: 1500, flip: 1500, slide: 1000, press: 1000 }; // ms, from the longest animation
 const jobs = Object.entries(spans).map(([t, span]) => [`paged-${t}`, t === "turn" ? "out/api-paged.html" : `out/api-paged-${t}.html`, span]);
 const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
@@ -36,7 +36,7 @@ for (const [name, path, span] of jobs) {
   const gif = GIFEncoder();
   const add = async (delay) => {
     const { data, width, height } = PNG.sync.read(await page.screenshot());
-    const palette = quantize(data, 64);
+    const palette = quantize(data, 32);
     gif.writeFrame(applyPalette(data, palette), width, height, { palette, delay });
   };
   const seek = (t) => page.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), t);
@@ -45,6 +45,7 @@ for (const [name, path, span] of jobs) {
   for (let n = 2; n <= totalPages + 1; n++) {
     await page.evaluate((h) => { location.hash = h; }, n <= totalPages ? `np-p${n}` : "np-p1");
     for (let t = 0; t <= span; t += STEP) { await seek(t); await add(STEP); }
+    await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
     await add(HOLD);
   }
   gif.finish();

@@ -13,7 +13,7 @@ for (const [name, type] of Object.entries(engines)) {
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(`${pathToFileURL(`${process.cwd()}/out/${file}`).href}#np-p2`);
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
-    const shown = await page.evaluate(() => [...document.querySelectorAll(".np-sheet")].filter((s) => getComputedStyle(s).display !== "none").map((s) => s.id));
+    const shown = await page.evaluate(() => [...document.querySelectorAll(".np-sheet")].filter((s) => getComputedStyle(s).visibility !== "hidden").map((s) => s.id));
     const ok = shown.length === 1 && shown[0] === "np-p2" && !errors.length;
     if (!ok) bad++;
     console.log(`${ok ? "ok  " : "FAIL"} ${name} ${file} shown=${shown} errors=${errors.length}`);
