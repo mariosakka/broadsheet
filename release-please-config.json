@@ -26,6 +26,11 @@
           "type": "json",
           "path": "packages/vue/package.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "packages/angular/package.json",
+          "jsonpath": "$.version"
         }
       ]
     }
