@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.5.0](https://github.com/mariosakka/newsprinter/compare/v0.4.1...v0.5.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* newsprinter/react, newsprinter/vue, newsprinter/element and newsprinter/style.css moved to the new packages.
+
+### Features
+
+* add fold, flip, slide and press page transitions ([#17](https://github.com/mariosakka/newsprinter/issues/17)) ([0487c63](https://github.com/mariosakka/newsprinter/commit/0487c630e2d698806bff3d5703a7258c04e76680))
+* split into core, cli, react and vue packages ([#15](https://github.com/mariosakka/newsprinter/issues/15)) ([2801a77](https://github.com/mariosakka/newsprinter/commit/2801a77c38506525f5fea9cf9d35e0551ae0fdb4))
+
 ## [0.4.1](https://github.com/mariosakka/newsprinter/compare/v0.4.0...v0.4.1) (2026-12-20)
 
 

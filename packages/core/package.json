@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter-core",
   "description": "Browser-safe core of newsprinter: deterministic newspaper-style HTML from structured data, paginated editions, and a web component. No dependencies.",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",
