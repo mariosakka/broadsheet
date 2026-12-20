@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+*.pdf
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.claude/
+.codex/
+.gemini/
+.cursor/
+.windsurf/
+.superpowers/
+docs/superpowers/

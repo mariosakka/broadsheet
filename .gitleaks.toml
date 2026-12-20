@@ -1,0 +1,6 @@
+title = "broadsheet"
+
+[extend]
+useDefault = true
+
+# Exceptions: add narrow [[allowlists]] entries with owner, reason and expiry comment.

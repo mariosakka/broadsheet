@@ -1,0 +1,21 @@
+{
+  "masthead": { "name": "The Daily Broadsheet", "tagline": "All the layout that's fit to print", "date": "Sunday, 20 December 2026", "edition": "Vol. I · No. 1" },
+  "lead": {
+    "headline": "Columns Return To The Web, Deterministically",
+    "deck": "A tiny toolkit turns structured data, web pages and PDFs into readable newspaper editions.",
+    "byline": "By The Staff", "dateline": "Lisbon",
+    "body": [
+      "For years the web has rendered long text in a single column that stretches across wide screens, leaving readers to hunt for the start of each line. The broadsheet format solved that problem centuries ago with narrow columns, firm rules and a clear hierarchy of type.",
+      "This edition is produced from a plain JSON file. Nothing in the pipeline reads the clock, the network or a random number generator, so the same input always yields byte-identical output that diffs cleanly in review.",
+      "Headlines, decks, bylines, drop caps, pull quotes and sidebars are small reusable blocks. Restyle the whole paper by overriding a handful of CSS variables; no JavaScript runs in the browser.",
+      "Print to PDF and the layout moves to an A3 sheet with the same columns, rules and type scale, ready for the press or the pinboard."
+    ],
+    "pullquote": "The same input always yields the same paper."
+  },
+  "articles": [
+    { "headline": "Convert Any Page", "byline": "Technology Desk", "body": ["Point the converter at a URL or saved page and it extracts the article, then sets it in columns with a masthead built from the site name."] },
+    { "headline": "Convert Any PDF", "byline": "Technology Desk", "body": ["Text is pulled from the PDF, joined into paragraphs, de-hyphenated and reflowed into the same edition model."] },
+    { "headline": "Build From Scratch", "byline": "Design Desk", "body": ["Write an edition as JSON, or call the block functions directly from any framework: React, Vue, Angular or plain HTML."] }
+  ],
+  "sidebar": { "title": "In This Edition", "items": ["Build from JSON", "Convert a web page", "Convert a PDF", "Print to A3 PDF"] }
+}

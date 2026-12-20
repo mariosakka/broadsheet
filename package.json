@@ -1,0 +1,43 @@
+{
+  "name": "broadsheet",
+  "version": "0.1.0",
+  "description": "Deterministic newspaper-style sites and PDFs: build editions from scratch or convert any web page or PDF.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "broadsheet": "bin/broadsheet.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/style.css",
+    "./convert": "./src/convert.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "verify": "npm test && python scripts/check_agent_instructions.py ."
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^26.0.0",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

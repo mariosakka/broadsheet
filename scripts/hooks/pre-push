@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs the full gate and scans outgoing commits for secrets.
+set -e
+npm run verify
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-push: gitleaks is required but not installed." >&2
+  echo "Install: https://github.com/gitleaks/gitleaks#installing (brew/winget/scoop install gitleaks)" >&2
+  exit 1
+fi
+zero=0000000000000000000000000000000000000000
+while read -r _ local_sha _ remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then range="$local_sha --not --remotes"; else range="$remote_sha..$local_sha"; fi
+  gitleaks git --config .gitleaks.toml --redact --log-opts="$range" .
+done
