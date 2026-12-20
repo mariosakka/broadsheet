@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.4.0](https://github.com/mariosakka/newsprinter/compare/v0.3.3...v0.4.0) (2026-12-20)
+
+
+### Features
+
+* paginated editions with page-turn and fade transitions and changing light ([c1d26b8](https://github.com/mariosakka/newsprinter/commit/c1d26b82d9474825f496e79904637064bec99562))
+
 ## [0.3.3](https://github.com/mariosakka/newsprinter/compare/v0.3.2...v0.3.3) (2026-12-20)
 
 
