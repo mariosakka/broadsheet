@@ -4,6 +4,7 @@ import { render } from "../src/index.js";
 import { fromHtml } from "../src/convert.js";
 import { fromDocx } from "../src/docx.js";
 import { compose } from "../src/compose.js";
+import { renderPaged } from "../src/paginate.js";
 
 mkdirSync("out", { recursive: true });
 
@@ -26,4 +27,7 @@ writeFileSync("out/api-front.html", render(front));
 // 5. Theme it: override CSS variables, no other changes
 const night = render(edition).replace("</head>", "<style>:root{--np-paper:#14171c;--np-ink:#ece7da;--np-muted:#a8a293;--np-rule:#ece7da}</style></head>");
 writeFileSync("out/api-night.html", night);
+// 6. Paginate: one sheet per page, page-turn or fade transitions with changing light, no JavaScript
+writeFileSync("out/api-paged.html", renderPaged(edition, { perPage: 1, transition: "turn" }));
+writeFileSync("out/api-paged-fade.html", renderPaged(edition, { perPage: 1, transition: "fade" }));
 console.log("wrote out/api-*.html");

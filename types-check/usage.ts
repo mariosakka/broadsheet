@@ -3,6 +3,7 @@ import { fromHtml, fromPdf } from "../src/convert.js";
 import { fromDocx } from "../src/docx.js";
 import { htmlToPdf } from "../src/pdf.js";
 import { compose } from "../src/compose.js";
+import { renderPaged, transitions } from "../src/paginate.js";
 import { Newsprinter, Article, Masthead, Sidebar } from "../src/react.js";
 import * as V from "../src/vue.js";
 import { defineNewsprinter, type NpEdition } from "../src/element.js";
@@ -24,3 +25,9 @@ void same;
 
 // @ts-expect-error missing lead
 render({ masthead: { name: "N" } });
+
+const paged: string = renderPaged(ed, { perPage: 2, transition: "fade" });
+const t: readonly ("turn" | "fade")[] = transitions;
+// @ts-expect-error unknown transition
+renderPaged(ed, { transition: "spin" });
+void paged; void t;

@@ -1,0 +1,55 @@
+// Records docs/images/*.gif of the page transitions. Frames are seeked with the Web Animations API,
+// so the output is the same on every run. Needs Playwright + a browser (+ gifenc, pngjs as dev deps).
+// Run: node examples/api.mjs && NEWSPRINTER_CHROME_CHANNEL=chrome node scripts/make-gifs.mjs
+import { createServer } from "node:http";
+import { readFile, writeFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { chromium } from "playwright";
+import gifenc from "gifenc";
+import pngjs from "pngjs";
+
+const { GIFEncoder, applyPalette, quantize } = gifenc;
+const { PNG } = pngjs;
+
+const root = process.cwd();
+const server = createServer(async (req, res) => {
+  try {
+    const path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
+    if (!path.startsWith(root)) throw new Error("outside root");
+    res.setHeader("content-type", extname(path) === ".html" ? "text/html" : "application/octet-stream");
+    res.end(await readFile(path));
+  } catch {
+    res.statusCode = 404;
+    res.end();
+  }
+}).listen(0);
+const base = `http://localhost:${server.address().port}`;
+
+const W = 720, H = 500, STEP = 80, HOLD = 1100; // ms
+const jobs = [["paged-turn", "out/api-paged.html", 1500], ["paged-fade", "out/api-paged-fade.html", 1000]];
+const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
+
+for (const [name, path, span] of jobs) {
+  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  await page.goto(`${base}/${path}`, { waitUntil: "networkidle" });
+  const gif = GIFEncoder();
+  const add = async (delay) => {
+    const { data, width, height } = PNG.sync.read(await page.screenshot());
+    const palette = quantize(data, 64);
+    gif.writeFrame(applyPalette(data, palette), width, height, { palette, delay });
+  };
+  const seek = (t) => page.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), t);
+  const totalPages = 3;
+  await add(HOLD); // page 1 at rest
+  for (let n = 2; n <= totalPages + 1; n++) {
+    await page.evaluate((h) => { location.hash = h; }, n <= totalPages ? `np-p${n}` : "np-p1");
+    for (let t = 0; t <= span; t += STEP) { await seek(t); await add(STEP); }
+    await add(HOLD);
+  }
+  gif.finish();
+  await writeFile(`docs/images/${name}.gif`, gif.bytes());
+  console.log(`docs/images/${name}.gif`);
+  await page.close();
+}
+await browser.close();
+server.close();

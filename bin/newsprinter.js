@@ -3,9 +3,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { extname } from "node:path";
 import { parseArgs } from "node:util";
 import { render } from "../src/index.js";
+import { renderPaged } from "../src/paginate.js";
 
-const USAGE = `newsprinter build <edition.json> -o <out.html|out.pdf> [--fonts]
-newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts]
+const USAGE = `newsprinter build <edition.json> -o <out.html|out.pdf> [--fonts] [--paginate <articles-per-page>] [--transition turn|fade]
+newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts] [--paginate <n>] [--transition turn|fade]
 
   several sources become one front page (first source leads); --render loads URLs in a browser first (JavaScript pages)`;
 
@@ -26,7 +27,7 @@ async function load(src, renderJs) {
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { o: { type: "string", short: "o" }, name: { type: "string" }, render: { type: "boolean" }, fonts: { type: "boolean" } },
+    options: { o: { type: "string", short: "o" }, name: { type: "string" }, render: { type: "boolean" }, fonts: { type: "boolean" }, paginate: { type: "string" }, transition: { type: "string" } },
   });
   const [cmd, ...srcs] = positionals;
   if (!["build", "convert"].includes(cmd) || !srcs.length || !values.o || (cmd === "build" && srcs.length > 1)) {
@@ -42,7 +43,9 @@ async function main() {
       ? editions[0]
       : (await import("../src/compose.js")).compose(editions, { ...editions[0].masthead, name: values.name ?? editions[0].masthead.name });
   }
-  const html = render(edition, { fonts: values.fonts });
+  const html = values.paginate || values.transition
+    ? renderPaged(edition, { fonts: values.fonts, perPage: values.paginate ? Number(values.paginate) : undefined, transition: values.transition })
+    : render(edition, { fonts: values.fonts });
   if (extname(values.o).toLowerCase() === ".pdf") await (await import("../src/pdf.js")).htmlToPdf(html, values.o);
   else writeFileSync(values.o, html);
   console.log(`wrote ${values.o}`);

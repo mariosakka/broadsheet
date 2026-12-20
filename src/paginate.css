@@ -1,0 +1,29 @@
+/* Paged editions: CSS-only navigation (:target), page-turn or fade transitions, and lighting. */
+.np-sheet { display: none; position: relative; flex-direction: column; min-height: calc(100vh - 4rem); transform-origin: 0 50%; animation: np-turn var(--np-turn, .9s) cubic-bezier(.22, .7, .2, 1) both; }
+.np-pages[data-transition="fade"] .np-sheet { animation-name: np-fade; }
+.np-sheet:first-child, .np-sheet:target { display: flex; }
+.np-pages:has(.np-sheet:target) > .np-sheet:first-child:not(:target) { display: none; }
+/* Lighting: a tint (--np-light, warm to cool across pages) that dims to a faint cast, plus a sweep of light. */
+.np-sheet::before, .np-sheet::after { content: ""; position: absolute; inset: -1.25rem; pointer-events: none; }
+.np-sheet::after { background: var(--np-light); mix-blend-mode: multiply; opacity: .08; animation: np-tint calc(var(--np-turn, .9s) * 1.6) ease-out both; }
+.np-sheet::before { background: linear-gradient(105deg, transparent 38%, rgb(255 244 214 / .85) 50%, transparent 62%) 0 0 / 260% 100%; mix-blend-mode: soft-light; opacity: 0; animation: np-sweep calc(var(--np-turn, .9s) * 1.6) ease-out both; }
+@keyframes np-turn {
+  from { opacity: 0; transform: perspective(1800px) translateX(1.5rem) rotateY(-16deg); filter: brightness(.7) sepia(.4); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes np-fade { from { opacity: 0; filter: brightness(.6) sepia(.3); } to { opacity: 1; filter: none; } }
+@keyframes np-tint { from { opacity: .55; } to { opacity: .08; } }
+@keyframes np-sweep { from { opacity: 1; background-position: 100% 0; } to { opacity: 0; background-position: 0 0; } }
+.np-runhead { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 3px double var(--np-rule); padding-bottom: .5rem; margin-bottom: 1.25rem; font: 600 .8rem var(--np-sans); text-transform: uppercase; letter-spacing: .08em; }
+.np-runhead span:first-child { font: 900 1.25rem var(--np-display); text-transform: none; letter-spacing: 0; }
+.np-sheet > :nth-last-child(2) { margin-bottom: 1.5rem; }
+.np-pager { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--np-rule); padding-top: .6rem; font: 600 .8rem var(--np-sans); text-transform: uppercase; letter-spacing: .08em; }
+.np-pager a { color: inherit; }
+.np-pager a:hover, .np-pager a:focus-visible { text-decoration: underline; }
+.np-pages-nums { display: flex; gap: 1rem; }
+@media (prefers-reduced-motion: reduce) { .np-sheet, .np-sheet::before, .np-sheet::after { animation: none; } }
+@media print {
+  .np-sheet { display: block !important; min-height: 0; animation: none; break-after: page; }
+  .np-sheet::before, .np-sheet::after, .np-pager { display: none; }
+}

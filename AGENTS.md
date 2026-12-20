@@ -13,7 +13,7 @@ edition from structured data, or convert a web page or PDF into one.
 
 ## Layout
 
-- `src/index.js` — public API; `src/blocks.js` — block renderers, `src/pdf.js` — HTML-to-PDF; `src/style.css` — stylesheet; `src/convert.js` — page/PDF conversion.
+- `src/index.js` — public API; `src/blocks.js` — block renderers, `src/pdf.js` — HTML-to-PDF; `src/style.css` — stylesheet; `src/convert.js` — page/PDF conversion; `src/paginate.js` + `paginate.css` — paged editions (CSS-only navigation and transitions).
 - `bin/newsprinter.js` — CLI.
 - `test/` — `node:test` suites.
 - `docs/edition-model.md` — the edition data model (see [edition model](docs/edition-model.md)).

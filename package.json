@@ -40,6 +40,10 @@
     "./compose": {
       "types": "./src/compose.d.ts",
       "default": "./src/compose.js"
+    },
+    "./paginate": {
+      "types": "./src/paginate.d.ts",
+      "default": "./src/paginate.js"
     }
   },
   "files": [
@@ -84,7 +88,9 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@vue/server-renderer": "^3.5.48",
+    "gifenc": "^1.0.3",
     "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
