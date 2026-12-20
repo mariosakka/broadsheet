@@ -26,7 +26,8 @@ const server = createServer(async (req, res) => {
 const base = `http://localhost:${server.address().port}`;
 
 const W = 720, H = 500, STEP = 80, HOLD = 1100; // ms
-const jobs = [["paged-turn", "out/api-paged.html", 1500], ["paged-fade", "out/api-paged-fade.html", 1000]];
+const spans = { turn: 1500, fade: 1000, fold: 1500, flip: 1500, slide: 1000, press: 1000 }; // ms, from the longest animation
+const jobs = Object.entries(spans).map(([t, span]) => [`paged-${t}`, t === "turn" ? "out/api-paged.html" : `out/api-paged-${t}.html`, span]);
 const browser = await chromium.launch({ channel: process.env.NEWSPRINTER_CHROME_CHANNEL || undefined });
 
 for (const [name, path, span] of jobs) {

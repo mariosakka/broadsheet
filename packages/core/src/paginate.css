@@ -1,6 +1,10 @@
 /* Paged editions: CSS-only navigation (:target), page-turn or fade transitions, and lighting. */
 .np-sheet { display: none; position: relative; flex-direction: column; min-height: calc(100vh - 4rem); transform-origin: 0 50%; animation: np-turn var(--np-turn, .9s) cubic-bezier(.22, .7, .2, 1) both; }
 .np-pages[data-transition="fade"] .np-sheet { animation-name: np-fade; }
+.np-pages[data-transition="fold"] .np-sheet { animation-name: np-fold; transform-origin: 50% 0; }
+.np-pages[data-transition="flip"] .np-sheet { animation-name: np-flip; transform-origin: 50% 50%; }
+.np-pages[data-transition="slide"] .np-sheet { animation-name: np-slide; }
+.np-pages[data-transition="press"] .np-sheet { animation-name: np-press; }
 .np-sheet:first-child, .np-sheet:target { display: flex; }
 .np-pages:has(.np-sheet:target) > .np-sheet:first-child:not(:target) { display: none; }
 /* Lighting: a tint (--np-light, warm to cool across pages) that dims to a faint cast, plus a sweep of light. */
@@ -10,6 +14,28 @@
 @keyframes np-turn {
   from { opacity: 0; transform: perspective(1800px) translateX(1.5rem) rotateY(-16deg); filter: brightness(.7) sepia(.4); }
   60% { opacity: 1; }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* fold: the sheet unfolds downward from a horizontal crease, like a broadsheet opened on a table. */
+@keyframes np-fold {
+  from { opacity: .4; transform: perspective(1600px) rotateX(-82deg); filter: brightness(.55) sepia(.4); }
+  55% { opacity: 1; filter: brightness(.85) sepia(.15); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* flip: the sheet turns over around its vertical centre line. */
+@keyframes np-flip {
+  from { opacity: 0; transform: perspective(1800px) rotateY(90deg) scale(.96); filter: brightness(.6) sepia(.4); }
+  50% { opacity: 1; }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* slide: the next sheet is pushed in from the right. */
+@keyframes np-slide {
+  from { opacity: 0; transform: translateX(4rem); filter: brightness(.8) sepia(.2); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* press: fresh off the press, slightly oversized and smudged, settling into sharp ink. */
+@keyframes np-press {
+  from { opacity: 0; transform: scale(1.04); filter: blur(3px) contrast(1.5) sepia(.5); }
   to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes np-fade { from { opacity: 0; filter: brightness(.6) sepia(.3); } to { opacity: 1; filter: none; } }

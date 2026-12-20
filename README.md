@@ -12,7 +12,7 @@
 - **Build** editions from JSON with reusable blocks: masthead, lead story, decks, bylines, drop caps, pull quotes, figures, sidebars.
 - **Deterministic:** the same input always produces byte-identical output. No clock, network or randomness in the renderer, so results diff cleanly and snapshot-test well.
 - **Readable by design:** CSS columns, hairline rules, a clear type hierarchy, responsive down to one column, A3 print layout.
-- **Paginated:** page-turn or fade transitions with changing light, no JavaScript.
+- **Paginated:** six page transitions (turn, fade, fold, flip, slide, press) with changing light, no JavaScript.
 - **Themeable:** override a handful of `--np-*` CSS variables. No JavaScript runs in the browser.
 - **Typed:** TypeScript declarations for every entry point.
 - **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
@@ -155,23 +155,27 @@ const night = render(edition).replace("</head>",
 
 <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/web-component.png" alt="The web component" width="720">
 
-### Paginate with page-turn transitions
+### Paginate with newspaper transitions
 
 ```js
 import { renderPaged } from "@mariosakka/newsprinter/paginate";
 
-writeFileSync("paged.html", renderPaged(edition, { perPage: 2, transition: "turn" })); // or "fade"
+writeFileSync("paged.html", renderPaged(edition, { perPage: 2, transition: "fold" })); // turn, fade, fold, flip, slide or press
 ```
 
 ```sh
-npx @mariosakka/newsprinter build edition.json -o paged.html --paginate 2 --transition fade
+npx @mariosakka/newsprinter build edition.json -o paged.html --paginate 2 --transition fold
 ```
 
 One sheet per page, linked with `#np-p1`, `#np-p2`, and so on. There is no JavaScript: navigation uses links and `:target`, so pages can be bookmarked. Each page change plays a CSS transition with a sweep of light, and the lighting drifts from warm morning light to cool evening light across the pages. It honors `prefers-reduced-motion`, and prints one sheet per page.
 
-| `turn`: the page swings in | `fade`: a slower dissolve |
-|---|---|
-| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-turn.gif" alt="Pages turning with a light sweep" width="420"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-fade.gif" alt="Pages fading with changing light" width="420"> |
+| `turn` | `fade` | `fold` |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-turn.gif" alt="turn transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-fade.gif" alt="fade transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-fold.gif" alt="fold transition" width="280"> |
+
+| `flip` | `slide` | `press` |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-flip.gif" alt="flip transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-slide.gif" alt="slide transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-press.gif" alt="press transition" width="280"> |
 
 Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-browser-shots.mjs`). Page 2 in each:
 

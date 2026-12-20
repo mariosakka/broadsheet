@@ -6,7 +6,7 @@ import { chromium, firefox, webkit } from "playwright";
 const engines = { chromium, firefox, webkit };
 let bad = 0;
 for (const [name, type] of Object.entries(engines)) {
-  for (const file of ["api-paged.html", "api-paged-fade.html"]) {
+  for (const file of ["api-paged.html", "api-paged-fade.html", "api-paged-fold.html", "api-paged-flip.html", "api-paged-slide.html", "api-paged-press.html"]) {
     const browser = await type.launch();
     const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
     const errors = [];

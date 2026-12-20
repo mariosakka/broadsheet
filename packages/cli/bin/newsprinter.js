@@ -5,8 +5,8 @@ import { parseArgs } from "node:util";
 import { render } from "../src/index.js";
 import { renderPaged } from "../src/paginate.js";
 
-const USAGE = `newsprinter build <edition.json> -o <out.html|out.pdf> [--fonts] [--paginate <articles-per-page>] [--transition turn|fade]
-newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts] [--paginate <n>] [--transition turn|fade]
+const USAGE = `newsprinter build <edition.json> -o <out.html|out.pdf> [--fonts] [--paginate <articles-per-page>] [--transition turn|fade|fold|flip|slide|press]
+newsprinter convert <url|page.html|doc.pdf|doc.docx>... -o <out.html|out.pdf> [--name "Paper name"] [--render] [--fonts] [--paginate <n>] [--transition turn|fade|fold|flip|slide|press]
 
   several sources become one front page (first source leads); --render loads URLs in a browser first (JavaScript pages)`;
 
