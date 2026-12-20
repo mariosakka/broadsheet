@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.3.3](https://github.com/mariosakka/newsprinter/compare/v0.3.2...v0.3.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **docs:** use absolute links in the README so they work on npm ([eb66ba3](https://github.com/mariosakka/newsprinter/commit/eb66ba392ae2430e8be9afde5113799503716d46))
+
 ## [0.3.2](https://github.com/mariosakka/newsprinter/compare/v0.3.1...v0.3.2) (2026-12-20)
 
 
