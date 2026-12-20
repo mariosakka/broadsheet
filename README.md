@@ -2,9 +2,11 @@
 
 [![npm](https://img.shields.io/npm/v/newsprinter.svg)](https://www.npmjs.com/package/newsprinter)
 [![CI](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml/badge.svg)](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/mariosakka/newsprinter/blob/main/LICENSE)
 
 **Newspaper-style layouts for the web and print.** Turn web pages, PDFs and Word documents into readable newspaper editions, or build one from scratch from plain JSON. Output is clean HTML and print-ready PDF, with first-class React, Vue and web-component wrappers.
+
+![A newspaper edition turning its pages with a sweep of light](https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-turn.gif)
 
 - **Convert** a URL, saved page, PDF or `.docx` into an edition, or combine several sources into one front page.
 - **Build** editions from JSON with reusable blocks: masthead, lead story, decks, bylines, drop caps, pull quotes, figures, sidebars.
