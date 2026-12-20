@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
 import { article, esc, masthead, sidebar } from "./blocks.js";
 import { css, fontsHref } from "./index.js";
+import { pagedCss } from "./css.js";
 
-export const pagedCss = readFileSync(new URL("./paginate.css", import.meta.url), "utf8");
+export { pagedCss };
 export const transitions = ["turn", "fade"];
 
 // Morning light (warm amber) drifts to evening light (cool blue) across the pages. Integer maths only, so output is stable.

@@ -3,7 +3,7 @@
 Install `newsprinter`, then import the stylesheet once:
 
 ```js
-import "newsprinter/style.css";
+import "@mariosakka/newsprinter-core/style.css";
 ```
 
 An `edition` is the object described in [edition-model.md](edition-model.md).
@@ -16,13 +16,13 @@ An `edition` is the object described in [edition-model.md](edition-model.md).
 <np-edition src="edition.json"></np-edition>
 ```
 
-A bare `import "newsprinter/element"` needs a bundler or import map; the script tag above does not. Or set the property: `document.querySelector("np-edition").edition = edition;`
+A bare `import "@mariosakka/newsprinter-core/element"` needs a bundler or import map; the script tag above does not. Or set the property: `document.querySelector("np-edition").edition = edition;`
 
 ## React
 
 ```jsx
-import { Newsprinter } from "newsprinter/react";
-import "newsprinter/style.css";
+import { Newsprinter } from "@mariosakka/newsprinter-react";
+import "@mariosakka/newsprinter-core/style.css";
 
 export default () => <Newsprinter edition={edition} />;
 ```
@@ -31,8 +31,8 @@ export default () => <Newsprinter edition={edition} />;
 
 ```vue
 <script setup>
-import { Newsprinter } from "newsprinter/vue";
-import "newsprinter/style.css";
+import { Newsprinter } from "@mariosakka/newsprinter-vue";
+import "@mariosakka/newsprinter-core/style.css";
 </script>
 <template><Newsprinter :edition="edition" /></template>
 ```
@@ -42,7 +42,7 @@ import "newsprinter/style.css";
 There is no native Angular package. Use the custom element.
 
 ```ts
-import "newsprinter/element";
+import "@mariosakka/newsprinter-core/element";
 import { CUSTOM_ELEMENTS_SCHEMA, Component } from "@angular/core";
 
 @Component({
@@ -57,14 +57,14 @@ The snippet above is for Angular 19 and later, where components are standalone b
 
 For Angular 17-18 add `standalone: true` to the `@Component` decorator. For module-based apps (any version) declare the component in an `NgModule` and put `CUSTOM_ELEMENTS_SCHEMA` in that module's `schemas` array instead.
 
-Add `"newsprinter/style.css"` to the `styles` array in `angular.json` (or `@import "newsprinter/style.css";` in `src/styles.css`). `"newsprinter/src/style.css"` fails to resolve.
+Add `"@mariosakka/newsprinter-core/style.css"` to the `styles` array in `angular.json` (or `@import "@mariosakka/newsprinter-core/style.css";` in `src/styles.css`). `"newsprinter/src/style.css"` fails to resolve.
 
 ## Svelte
 
 ```svelte
 <script>
-  import "newsprinter/element";
-  import "newsprinter/style.css";
+  import "@mariosakka/newsprinter-core/element";
+  import "@mariosakka/newsprinter-core/style.css";
   let { edition } = $props();
 </script>
 <np-edition {edition}></np-edition>

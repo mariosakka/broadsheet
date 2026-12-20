@@ -1,5 +1,6 @@
 import { createElement as h } from "react";
-import { article, masthead, sidebar } from "./blocks.js";
+import { blocks } from "@mariosakka/newsprinter-core";
+const { article, masthead, sidebar } = blocks;
 
 // Blocks are already-escaped HTML strings from blocks.js, so output matches render().
 export const Masthead = (props) => h("div", { dangerouslySetInnerHTML: { __html: masthead(props.masthead ?? props) } });

@@ -1,10 +1,10 @@
 // Run: node examples/api.mjs   (writes out/api-*.html)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { render } from "../src/index.js";
-import { fromHtml } from "../src/convert.js";
-import { fromDocx } from "../src/docx.js";
-import { compose } from "../src/compose.js";
-import { renderPaged } from "../src/paginate.js";
+import { render } from "../packages/core/src/index.js";
+import { fromHtml } from "../packages/cli/src/convert.js";
+import { fromDocx } from "../packages/cli/src/docx.js";
+import { compose } from "../packages/core/src/compose.js";
+import { renderPaged } from "../packages/core/src/paginate.js";
 
 mkdirSync("out", { recursive: true });
 

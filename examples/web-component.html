@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../src/style.css">
 <script type="module">
-  import "../src/element.js";
+  import "../packages/core/src/element.js";
   const res = await fetch("./edition.json");
   document.querySelector("np-edition").edition = await res.json();
 </script>

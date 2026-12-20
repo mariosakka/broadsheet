@@ -1,0 +1,88 @@
+{
+  "name": "newsprinter",
+  "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF. CLI and converters; the browser-safe core is @mariosakka/newsprinter-core.",
+  "version": "0.4.1",
+  "license": "MIT",
+  "type": "module",
+  "author": "Mario Sakka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariosakka/newsprinter.git"
+  },
+  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "bugs": {
+    "url": "https://github.com/mariosakka/newsprinter/issues"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "newsprinter": "bin/newsprinter.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./convert": {
+      "types": "./src/convert.d.ts",
+      "default": "./src/convert.js"
+    },
+    "./docx": {
+      "types": "./src/docx.d.ts",
+      "default": "./src/docx.js"
+    },
+    "./pdf": {
+      "types": "./src/pdf.d.ts",
+      "default": "./src/pdf.js"
+    },
+    "./compose": {
+      "types": "./src/compose.d.ts",
+      "default": "./src/compose.js"
+    },
+    "./paginate": {
+      "types": "./src/paginate.d.ts",
+      "default": "./src/paginate.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "bin",
+    "skills"
+  ],
+  "scripts": {
+    "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@mariosakka/newsprinter-core": "*",
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^31.3.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "newspaper",
+    "newsprinter",
+    "layout",
+    "pdf",
+    "css-columns",
+    "react",
+    "vue",
+    "web-component",
+    "reader",
+    "typography"
+  ]
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blocks, render } from "../src/index.js";
+import { blocks, render } from "../packages/core/src/index.js";
 
 const edition = {
   masthead: { name: "The <Daily> Test", tagline: "All the code fit to print", date: "1 Jan 2026" },

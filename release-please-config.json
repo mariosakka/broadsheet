@@ -3,6 +3,32 @@
   "release-type": "node",
   "include-component-in-tag": false,
   "include-v-in-tag": true,
-  "packages": { ".": { "package-name": "newsprinter" } },
+  "packages": {
+    ".": {
+      "package-name": "newsprinter",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "packages/core/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "packages/cli/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "packages/react/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "packages/vue/package.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  },
   "bump-minor-pre-major": true
 }

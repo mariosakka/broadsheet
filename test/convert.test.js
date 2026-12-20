@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fromHtml, fromPdf } from '../src/convert.js';
+import { fromHtml, fromPdf } from '../packages/cli/src/convert.js';
 
 const html = `<html><head><title>Big News</title><meta property="og:site_name" content="Gazette">
 <meta property="article:published_time" content="2024-05-01"><meta name="description" content="A short blurb"></head><body><article>

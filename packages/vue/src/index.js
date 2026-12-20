@@ -1,5 +1,6 @@
 import { defineComponent, h } from "vue";
-import { article, masthead, sidebar } from "./blocks.js";
+import { blocks } from "@mariosakka/newsprinter-core";
+const { article, masthead, sidebar } = blocks;
 
 const raw = (html) => h("div", { innerHTML: html });
 export const Masthead = defineComponent({ name: "Masthead", props: { masthead: Object }, setup: (p) => () => raw(masthead(p.masthead)) });

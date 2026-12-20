@@ -11,5 +11,5 @@ description: Turn a web page or PDF into a newspaper-style edition, or build a n
 3. PDF output needs `npm i playwright` and a browser (`npx playwright install chromium`,
    or set `NEWSPRINTER_CHROME_CHANNEL=chrome`).
 4. Paged HTML with page-turn or fade transitions and changing light: add `--paginate <articles-per-page>` and optionally `--transition turn|fade` to `build` or `convert`.
-5. Restyle by overriding `--np-*` CSS variables from `newsprinter/style.css`; never edit text into HTML by hand: all fields are plain text and escaped.
+5. Restyle by overriding `--np-*` CSS variables from `@mariosakka/newsprinter-core/style.css`; never edit text into HTML by hand: all fields are plain text and escaped.
 6. Source-specific guidance: `newsprinter-pdf`, `newsprinter-docx`, `newsprinter-website`, `newsprinter-app-ui`.

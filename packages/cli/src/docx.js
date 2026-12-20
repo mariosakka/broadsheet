@@ -1,6 +1,5 @@
 import mammoth from 'mammoth';
 import { JSDOM } from 'jsdom';
-// jszip is a transitive dependency of mammoth (not in package.json); it is hoisted by npm but not guaranteed.
 import JSZip from 'jszip';
 
 const clean = (s) => s.replace(/\s+/g, ' ').trim();

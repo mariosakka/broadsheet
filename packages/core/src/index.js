@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
+import { css } from "./css.js";
 import { article, esc, masthead, sidebar } from "./blocks.js";
 
 export * as blocks from "./blocks.js";
-export const css = readFileSync(new URL("./style.css", import.meta.url), "utf8");
+export { css };
 
 // Opt-in web fonts (OFL). Default is system fonts so rendering needs no network.
 export const fontsHref = "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Playfair+Display:ital,wght@0,800;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap";
