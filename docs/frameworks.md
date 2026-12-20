@@ -53,6 +53,10 @@ import { CUSTOM_ELEMENTS_SCHEMA, Component } from "@angular/core";
 export class App { edition = { /* ... */ }; }
 ```
 
+The snippet above is for Angular 19 and later, where components are standalone by default. Tested with Angular 22.3 only; older versions are untested.
+
+For Angular 17-18 add `standalone: true` to the `@Component` decorator. For module-based apps (any version) declare the component in an `NgModule` and put `CUSTOM_ELEMENTS_SCHEMA` in that module's `schemas` array instead.
+
 Add `"broadsheet/style.css"` to the `styles` array in `angular.json` (or `@import "broadsheet/style.css";` in `src/styles.css`). `"broadsheet/src/style.css"` fails to resolve.
 
 ## Svelte
