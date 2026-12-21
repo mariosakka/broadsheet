@@ -31,3 +31,36 @@ test("--wear bogus exits 1 and lists the allowed values", () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /none, light, heavy/);
 });
+
+const build = (...a: string[]) => {
+  const out = join(mkdtempSync(join(tmpdir(), "np-")), "o.html");
+  const r = run("build", ed, "-o", out, ...a);
+  assert.equal(r.status, 0, r.stderr);
+  return readFileSync(out, "utf8");
+};
+
+test("--art halftone sets data-np-art", () => {
+  assert.match(build("--art", "halftone"), /data-np-art="halftone"/);
+});
+
+test("--stain-color hex with --stains 2", () => {
+  const html = build("--stains", "2", "--stain-color", "#aa5500");
+  assert.ok(html.includes("--np-stain:170 85 0"));
+  assert.equal((html.match(/class="np-stain"/g) ?? []).length, 2);
+});
+
+test("--seed changes the output", () => {
+  assert.notEqual(build("--stains", "3", "--seed", "a"), build("--stains", "3", "--seed", "b"));
+});
+
+test("named --shape tabloid sets the page size", () => {
+  assert.match(build("--shape", "tabloid"), /@page\{size:280mm 430mm\}/);
+});
+
+test("convert applies --preset modern", () => {
+  const out = join(mkdtempSync(join(tmpdir(), "np-")), "c.html");
+  const src = new URL("../examples/article.html", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+  const r = run("convert", src, "-o", out, "--preset", "modern");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(readFileSync(out, "utf8"), /data-np-art="modern"/);
+});

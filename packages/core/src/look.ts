@@ -68,7 +68,7 @@ const ART: Record<Art, string> = {
   letterpress: "",
   sepia: "--np-paper:#efe3c8;--np-ink:#3b2a1a;--np-muted:#6b5a45;--np-rule:#3b2a1a;--np-img-filter:sepia(.95) contrast(1.05)",
   newsprint: "--np-paper:#e4e2dc;--np-ink:#222;--np-muted:#55534e;--np-rule:#222;--np-img-filter:grayscale(1) contrast(1.15)",
-  modern: "--np-paper:#fff;--np-ink:#111;--np-muted:#666;--np-rule:#cfcfcf;--np-display:var(--np-sans);--np-img-filter:none",
+  modern: "--np-paper:#fff;--np-ink:#111;--np-muted:#666;--np-rule:#cfcfcf;--np-display:var(--np-sans);--np-masthead-size:clamp(2rem,6vw,3.25rem);--np-img-filter:none",
   halftone: "--np-img-filter:grayscale(1) contrast(1.8)",
 };
 

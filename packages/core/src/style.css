@@ -14,7 +14,7 @@
 .np-page { background: var(--np-paper); color: var(--np-ink); font: 1.0625rem/1.55 var(--np-serif); margin: 0; padding: 2rem 1.25rem; }
 .np-paper { max-width: var(--np-measure); margin: 0 auto; }
 .np-masthead { text-align: center; border-bottom: 3px double var(--np-rule); padding-bottom: .75rem; margin-bottom: 1.25rem; }
-.np-masthead h1 { font: 900 clamp(2.5rem, 8vw, 5rem)/1 var(--np-display); margin: 0; letter-spacing: -.01em; }
+.np-masthead h1 { font: 900 var(--np-masthead-size, clamp(2.5rem, 8vw, 5rem))/1 var(--np-display); margin: 0; letter-spacing: -.01em; }
 .np-tagline { font: italic 1rem var(--np-serif); color: var(--np-muted); margin: .35rem 0 0; }
 .np-strip { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--np-rule); border-bottom: 1px solid var(--np-rule); margin-top: .75rem; padding: .25rem 0; font: 600 .75rem var(--np-sans); text-transform: uppercase; letter-spacing: .08em; }
 .np-article.np-lead { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--np-rule); padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
