@@ -7,14 +7,14 @@ Releases follow the same model as the author's other packages (Sprouts): convent
 2. release-please opens or updates a **release PR** (version bump + CHANGELOG). Review and merge it by hand.
 3. Merging creates the `vX.Y.Z` tag and GitHub release, then dispatches `publish.yml`.
 4. `publish.yml` runs `npm run verify`, checks the tag matches every package's version, and publishes each workspace package
-   (`core`, `react`, `vue`, then `cli`) with `--provenance`. It skips versions that already exist, so re-running is safe.
-   All four packages share one version: release-please bumps them together (`extra-files` in `release-please-config.json`).
+   (`core`, `react`, `vue`, `angular`, then `cli`) with `--provenance`. The sources are TypeScript: `npm run build` compiles every package to `dist/`, and for Angular the publish script builds with ng-packagr and publishes `packages/angular/dist`. It skips versions that already exist, so re-running is safe.
+   All five packages share one version: release-please bumps them together (`extra-files` in `release-please-config.json`).
 
 ## One-time npm setup (once per package)
 
 Packages: `@mariosakka/newsprinter` (CLI), `@mariosakka/newsprinter-core`, `@mariosakka/newsprinter-react`,
-`@mariosakka/newsprinter-vue`. Each needs the steps below. The scope is the author's own, so no npm organisation is needed.
-The unscoped `newsprinter` (0.3.0 to 0.4.1) is superseded: deprecate it with a pointer to `@mariosakka/newsprinter`.
+`@mariosakka/newsprinter-vue`, `@mariosakka/newsprinter-angular`. All five are published and each has its trusted publisher configured (pending validation until the first CI publish). A new package needs the steps below. The scope is the author's own, so no npm organisation is needed.
+The old unscoped `newsprinter` (0.3.0 to 0.4.1) was deleted from npm; use `@mariosakka/newsprinter`.
 
 - The CLI's bin is still called `newsprinter`, so `npx @mariosakka/newsprinter build ...` works.
 - A trusted publisher can only be attached to a package that already exists, so the first version is published by hand

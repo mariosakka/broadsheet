@@ -57,14 +57,15 @@ Throws `edition needs masthead.name and lead.headline` when those are missing.
 `Masthead`, `Article`, `Sidebar` render one part each, for layouts of your own. Wrap them in `np-page` and `np-paper` to get the paper look.
 
 ```tsx
+import type { Edition } from "@mariosakka/newsprinter-core";
 import { Masthead, Article, Sidebar } from "@mariosakka/newsprinter-react";
 
-export const Custom = ({ edition }) => (
+export const Custom = ({ edition }: { edition: Edition }) => (
   <div className="np-page">
     <div className="np-paper">
       <Masthead masthead={edition.masthead} />
       <Article article={edition.lead} lead />
-      <Sidebar sidebar={edition.sidebar} />
+      {edition.sidebar && <Sidebar sidebar={edition.sidebar} />}
     </div>
   </div>
 );
