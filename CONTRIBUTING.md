@@ -19,3 +19,5 @@
 Gitleaks exceptions go in `.gitleaks.toml` with owner, reason and expiry.
 
 Releases: see [docs/releasing.md](docs/releasing.md).
+
+The project site (GitHub Pages) is generated from `docs/site.json` by `python scripts/make_pages_site.py . --out site` after `npm run build` and `node examples/api.mjs`, and deployed by `.github/workflows/pages.yml`. Edit `docs/site.json`, not generated HTML.
