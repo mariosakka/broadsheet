@@ -1,6 +1,6 @@
 {
   "name": "@mariosakka/newsprinter-react",
-  "description": "React components for newsprinter editions.",
+  "description": "React components that render a newspaper-style front page from structured data. Server-render friendly.",
   "version": "0.7.0",
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,15 @@
   },
   "keywords": [
     "newspaper",
+    "newspaper-layout",
+    "newsprinter",
+    "typescript",
+    "typography",
+    "css-columns",
     "react",
-    "newsprinter"
+    "react-component",
+    "ssr",
+    "page-flip",
+    "front-page"
   ]
 }
