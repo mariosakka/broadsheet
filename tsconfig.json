@@ -8,9 +8,15 @@
     "skipLibCheck": true,
     "types": [
       "node"
+    ],
+    "erasableSyntaxOnly": true,
+    "lib": [
+      "es2023",
+      "dom"
     ]
   },
   "include": [
-    "types-check/**/*.ts"
+    "types-check/**/*.ts",
+    "test/**/*.ts"
   ]
 }

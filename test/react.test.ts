@@ -11,9 +11,9 @@ const edition = {
   articles: [{ headline: "Two", body: ["t"] }],
   sidebar: { title: "S", items: ["i"] },
 };
-const norm = (s) => s.replace(/\s+/g, "");
-const paper = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.lastIndexOf("</div>"));
-const paperOut = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.length - 12);
+const norm = (s: string) => s.replace(/\s+/g, "");
+const paper = (s: string) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.lastIndexOf("</div>"));
+const paperOut = (s: string) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.length - 12);
 
 test("react parity with render()", () => {
   const out = renderToStaticMarkup(h(Newsprinter, { edition }));

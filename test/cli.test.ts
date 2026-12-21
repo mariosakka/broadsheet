@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const bin = new URL("../packages/cli/dist/cli.js", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
-const run = (...a) => execFileSync(process.execPath, [bin, ...a], { encoding: "utf8" });
+const run = (...a: string[]) => execFileSync(process.execPath, [bin, ...a], { encoding: "utf8" });
 
 test("build writes HTML; --fonts adds the font link", () => {
   const dir = mkdtempSync(join(tmpdir(), "np-"));

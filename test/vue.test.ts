@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createSSRApp, h } from "vue";
+import { createSSRApp, h, type Component } from "vue";
 import { renderToString } from "@vue/server-renderer";
 import { render } from "@mariosakka/newsprinter-core";
 import { Newsprinter, Masthead, Article, Sidebar } from "@mariosakka/newsprinter-vue";
@@ -11,10 +11,10 @@ const edition = {
   articles: [{ headline: "Two", body: ["t"] }],
   sidebar: { title: "S", items: ["i"] },
 };
-const norm = (s) => s.replace(/\s+/g, "");
-const paper = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.lastIndexOf("</div>"));
-const paperOut = (s) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.length - 12);
-const ssr = (c, props) => renderToString(createSSRApp({ render: () => h(c, props) }));
+const norm = (s: string) => s.replace(/\s+/g, "");
+const paper = (s: string) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.lastIndexOf("</div>"));
+const paperOut = (s: string) => s.slice(s.indexOf(`<div class="np-paper">`) + 22, s.length - 12);
+const ssr = (c: Component, props?: Record<string, unknown>) => renderToString(createSSRApp({ render: () => h(c, props) }));
 
 test("vue parity with render()", async () => {
   const out = await ssr(Newsprinter, { edition });
