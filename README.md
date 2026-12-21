@@ -17,6 +17,8 @@
 - **Typed:** TypeScript declarations for every entry point.
 - **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
 
+**Live demo and gallery: https://mariosakka.github.io/newsprinter/**
+
 ## Install
 
 Pick the package for where your code runs:

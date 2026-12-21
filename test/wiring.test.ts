@@ -77,3 +77,13 @@ test("every package has a search-friendly description and enough keywords", () =
     assert.equal(new Set(pkg.keywords).size, pkg.keywords.length, `${p}: duplicate keywords`);
   }
 });
+
+test("the project site config builds and the pages workflow deploys it", () => {
+  const cwd = new URL("..", import.meta.url);
+  execFileSync(process.execPath, ["examples/api.mjs"], { cwd, stdio: "ignore" }); // writes the demo pages the site embeds
+  const out = execFileSync("python", ["scripts/make_pages_site.py", ".", "--check"], { cwd, encoding: "utf8" });
+  assert.match(out, /site config OK/);
+  const workflow = read(".github/workflows/pages.yml");
+  assert.match(workflow, /make_pages_site\.py/);
+  assert.match(workflow, /deploy-pages/);
+});

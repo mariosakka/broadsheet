@@ -1,0 +1,45 @@
+{
+  "title": "newsprinter",
+  "tagline": "Turn data, web pages, PDFs and Word files into newspaper-style pages, with page-turn transitions. Deterministic, safe and dependency-free in the browser.",
+  "install": "npm install @mariosakka/newsprinter-core",
+  "accent": "#7a1f1f",
+  "hero": { "src": "docs/images/front-page.png", "alt": "A newspaper front page built by newsprinter, with a masthead, a lead story, columns and a sidebar" },
+  "features": [
+    "Deterministic: the same edition always renders byte-identical HTML.",
+    "Safe: every text and attribute value is escaped; unsafe image URLs are dropped.",
+    "Six page transitions (turn, fade, fold, flip, slide, press) with no JavaScript, and a lighting shift from morning to evening.",
+    "Converts web pages, PDFs and Word documents into editions with the CLI.",
+    "Components for React, Vue and Angular, a web component for everything else, and TypeScript types throughout."
+  ],
+  "demos": [
+    { "title": "Try the fold transition", "src": "out/api-paged-fold.html", "height": 560 },
+    { "title": "Try the page turn", "src": "out/api-paged.html", "height": 560 }
+  ],
+  "sections": [
+    {
+      "title": "Render an edition",
+      "text": "An edition is plain data: a masthead, a lead story, articles and a sidebar. render() returns a complete HTML document.",
+      "lang": "ts",
+      "code": "import { render } from \"@mariosakka/newsprinter-core\";\n\nconst html = render({\n  masthead: { name: \"The Daily Sprout\" },\n  lead: { headline: \"Local library reopens\", body: [\"The doors opened at nine.\"] },\n});"
+    },
+    {
+      "title": "Convert what you already have",
+      "text": "The CLI turns a web page, a PDF or a Word document into the same kind of page.",
+      "lang": "sh",
+      "code": "npx @mariosakka/newsprinter convert https://example.com/article -o paper.html\nnpx @mariosakka/newsprinter convert report.docx -o paper.html"
+    }
+  ],
+  "gallery": [
+    { "src": "docs/images/paged-fold.gif", "alt": "A page folding away to reveal the next one", "caption": "fold" },
+    { "src": "docs/images/paged-flip.gif", "alt": "A page flipping over to the next", "caption": "flip" },
+    { "src": "docs/images/paged-press.gif", "alt": "A page pressed in from the side", "caption": "press" },
+    { "src": "docs/images/article-after.png", "alt": "A blog article converted into a newspaper page", "caption": "web page to newspaper" },
+    { "src": "docs/images/docx.png", "alt": "A Word report as a newspaper page", "caption": "Word to newspaper" },
+    { "src": "docs/images/night.png", "alt": "A dark themed edition", "caption": "theming with CSS variables" },
+    { "src": "docs/images/mobile.png", "alt": "The same edition as one column on a phone", "caption": "phone" }
+  ],
+  "links": [
+    { "label": "Documentation", "href": "https://github.com/mariosakka/newsprinter#readme" },
+    { "label": "Edition model", "href": "https://github.com/mariosakka/newsprinter/blob/main/docs/edition-model.md" }
+  ]
+}
