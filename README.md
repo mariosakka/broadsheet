@@ -178,7 +178,7 @@ One sheet per page, linked with `#np-p1`, `#np-p2`, and so on. There is no JavaS
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-flip.gif" alt="flip transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-slide.gif" alt="slide transition" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/paged-press.gif" alt="press transition" width="280"> |
 
-Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-browser-shots.mjs`). Page 2 in each:
+Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-browser-shots.ts`). Page 2 in each:
 
 | Chromium | Firefox | WebKit |
 |---|---|---|
@@ -194,7 +194,7 @@ The same edition adapts: one column on a phone, an A3 layout when printed.
 |---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/mobile.png" alt="The same edition on a phone" height="480"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/print-a3.png" alt="The print layout" height="480"> |
 
-Regenerate the pictures with `node examples/api.mjs && node scripts/make-screenshots.mjs`, and the GIFs with `node scripts/make-gifs.mjs`. The GIF frames are seeked, not timed, so they come out the same every run.
+Regenerate the pictures with `node examples/api.mjs && node scripts/make-screenshots.ts`, and the GIFs with `node scripts/make-gifs.ts`. The GIF frames are seeked, not timed, so they come out the same every run.
 
 ### Files
 

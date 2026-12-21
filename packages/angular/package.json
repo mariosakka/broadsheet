@@ -18,7 +18,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
-    "check:pack": "npm run build && cd dist && node ../../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
+    "check:pack": "npm run build && cd dist && node ../../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only"
   },
   "dependencies": {
     "@mariosakka/newsprinter-core": "*",

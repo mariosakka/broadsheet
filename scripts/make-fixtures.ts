@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import JSZip from "jszip";
 
-const p = (t, style) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}<w:r><w:t>${t}</w:t></w:r></w:p>`;
+const p = (t: string, style?: string) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}<w:r><w:t>${t}</w:t></w:r></w:p>`;
 const body = [
   p("Annual Water Quality Report", "Heading1"),
   p("The city delivered safe drinking water to every household in 2026. Testing found no violations of federal or state standards across more than four thousand samples taken from the treatment plant, the reservoirs and the distribution network."),

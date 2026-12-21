@@ -1,5 +1,5 @@
 // Captures page 2 of a paged edition in Chromium, Firefox and WebKit to docs/images/browser-<engine>.png and checks that only that sheet shows.
-// Run: node examples/api.mjs && node scripts/make-browser-shots.mjs   (needs: npx playwright install chromium firefox webkit)
+// Run: node examples/api.mjs && node scripts/make-browser-shots.ts   (needs: npx playwright install chromium firefox webkit)
 import { pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 

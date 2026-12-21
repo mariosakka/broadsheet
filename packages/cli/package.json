@@ -55,7 +55,7 @@
   ],
   "scripts": {
     "build": "tsc -p .",
-    "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
+    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only"
   },
   "dependencies": {
     "@mariosakka/newsprinter-core": "*",

@@ -14,7 +14,7 @@ test("pre-push hook runs verify and gitleaks, and the installer exists", () => {
   const hook = read("scripts/hooks/pre-push");
   assert.match(hook, /npm run verify/);
   assert.match(hook, /gitleaks/);
-  assert.ok(existsSync(new URL("../scripts/install-hooks.js", import.meta.url)));
+  assert.ok(existsSync(new URL("../scripts/install-hooks.ts", import.meta.url)));
 });
 
 const built = ["angular"]; // compiled by ng-packagr into dist/, so no source exports
@@ -39,7 +39,7 @@ test("core is browser-safe: no node: imports, no optional peers, no heavy depend
 });
 
 test("css.js is in step with style.css and paginate.css", () => {
-  execFileSync(process.execPath, ["scripts/sync-css.mjs", "--check"], { cwd: new URL("..", import.meta.url) });
+  execFileSync(process.execPath, ["scripts/sync-css.ts", "--check"], { cwd: new URL("..", import.meta.url) });
 });
 
 test("workspace packages share one version and release-please bumps them all", () => {

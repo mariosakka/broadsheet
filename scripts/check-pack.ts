@@ -3,11 +3,11 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const out = execSync("npm pack --dry-run --json", { encoding: "utf8" });
-const files = new Set(JSON.parse(out)[0].files.map((f) => f.path));
+const files = new Set<string>(JSON.parse(out)[0].files.map((f: { path: string }) => f.path));
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
-const wanted = [pkg.bin?.newsprinter, ...Object.values(pkg.exports).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v)))]
-  .filter(Boolean)
+const wanted = [pkg.bin?.newsprinter, ...Object.values<string | Record<string, string>>(pkg.exports).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v)))]
+  .filter((f): f is string => Boolean(f))
   .map((f) => f.replace(/^\.\//, ""));
 const missing = wanted.filter((f) => !files.has(f));
 const stray = [...files].filter((f) => /^(test|scripts|out|\.github)\//.test(f) || /\.test\./.test(f));

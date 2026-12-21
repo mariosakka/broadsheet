@@ -1,15 +1,16 @@
 // Regenerates docs/images/*.png at fixed viewport sizes (no full-page captures, so every image has a predictable size) from the runnable examples. Needs Playwright + a browser.
-// Run: node examples/api.mjs && NEWSPRINTER_CHROME_CHANNEL=chrome node scripts/make-screenshots.mjs
+// Run: node examples/api.mjs && NEWSPRINTER_CHROME_CHANNEL=chrome node scripts/make-screenshots.ts
 import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 
 const root = process.cwd();
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 const server = createServer(async (req, res) => {
   try {
-    const path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
+    const path = normalize(join(root, decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname)));
     if (!path.startsWith(root)) throw new Error("outside root");
     res.setHeader("content-type", types[extname(path)] ?? "application/octet-stream");
     res.end(await readFile(path));
@@ -18,9 +19,10 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 }).listen(0);
-const base = `http://localhost:${server.address().port}`;
+const base = `http://localhost:${(server.address() as AddressInfo).port}`;
 
-const shots = [
+type Shot = [name: string, path: string, view: { width: number; height: number; print?: boolean }];
+const shots: Shot[] = [
   ["article-before", "examples/article.html", { width: 1200, height: 900 }],
   ["article-after", "out/api-page.html", { width: 1200, height: 900 }],
   ["build", "out/api-build.html", { width: 1200, height: 900 }],
