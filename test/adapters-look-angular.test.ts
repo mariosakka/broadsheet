@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 
-// npm test builds core, cli, react and vue; Angular is built by ng-packagr, so build it here when it is missing (CI always).
+// npm test builds core, cli, react and vue; Angular is built by ng-packagr, so build it here when it is missing or older than its source (CI always).
 const dist = new URL("../packages/angular/dist/fesm2022/mariosakka-newsprinter-angular.mjs", import.meta.url);
-if (!existsSync(dist)) execSync("npm run build -w packages/angular", { stdio: "inherit" });
+const stale = !existsSync(dist) || statSync(dist).mtimeMs < statSync(new URL("../packages/angular/src/public-api.ts", import.meta.url)).mtimeMs;
+if (stale) execSync("npm run build -w packages/angular", { stdio: "inherit" });
 
 // Real render: JIT-compile the partial-Ivy dist and run it in TestBed under jsdom.
 const dom = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true });
