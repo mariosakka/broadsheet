@@ -59,3 +59,12 @@ test("package sources are TypeScript and each package builds a dist", () => {
     assert.ok(existsSync(new URL(`../packages/${p}/dist/`, import.meta.url)), `${p}: run npm run build`);
   }
 });
+
+test("every script path named in workflows, hooks and package scripts exists", () => {
+  const sources = [".github/workflows/ci.yml", ".github/workflows/publish.yml", "scripts/hooks/pre-push", "package.json", ...packages.map((p) => `packages/${p}/package.json`)];
+  for (const file of sources) {
+    for (const [, path] of read(file).matchAll(/(?:\.\.\/)*(scripts\/[\w.-]+\.(?:ts|py|mjs|js))/g)) {
+      assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `${file} names missing ${path}`);
+    }
+  }
+});
