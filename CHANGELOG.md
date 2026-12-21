@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.7.0](https://github.com/mariosakka/newsprinter/compare/v0.6.0...v0.7.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* port packages to TypeScript, build to dist ([#23](https://github.com/mariosakka/newsprinter/issues/23))
+
+### Code Refactoring
+
+* port packages to TypeScript, build to dist ([#23](https://github.com/mariosakka/newsprinter/issues/23)) ([d6fc1ef](https://github.com/mariosakka/newsprinter/commit/d6fc1efb5d533926ad2ae800dcf0d3d3e4610efc))
+
 ## [0.6.0](https://github.com/mariosakka/newsprinter/compare/v0.5.0...v0.6.0) (2026-12-20)
 
 

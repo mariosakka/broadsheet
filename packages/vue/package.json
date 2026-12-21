@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter-vue",
   "description": "Vue 3 components for newsprinter editions.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",
