@@ -4,27 +4,27 @@
 .np-pages { --np-t: .9s; display: grid; }
 .np-sheet { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-height: calc(100vh - 4rem); background: var(--np-paper); transform-origin: 0 50%; z-index: 2;
   visibility: hidden; opacity: 0; pointer-events: none; backface-visibility: hidden;
-  transition: transform var(--np-t) cubic-bezier(.5, 0, .75, .4), filter var(--np-t) ease-in, box-shadow var(--np-t) ease-in, opacity 0s linear var(--np-t), visibility 0s linear var(--np-t); }
+  transition: transform var(--np-t) cubic-bezier(.5, 0, .75, .4), filter var(--np-t) var(--np-ease-in, ease-in), box-shadow var(--np-t) var(--np-ease-in, ease-in), opacity 0s linear var(--np-t), visibility 0s linear var(--np-t); }
 /* "On" = the targeted sheet, or the first sheet while nothing is targeted. */
 .np-sheet:target, .np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { visibility: visible; opacity: 1; pointer-events: auto; transform: none; filter: none; z-index: 1; transition: none; }
 
 /* Leaving: where each transition sends the sheet you are leaving. */
 .np-pages[data-transition="turn"] .np-sheet:not(:target) { transform: perspective(2400px) rotateY(-112deg); filter: brightness(.55) sepia(.3); }
 .np-pages[data-transition="fold"] .np-sheet:not(:target) { transform-origin: 50% 0; transform: perspective(2000px) rotateX(-94deg); filter: brightness(.5) sepia(.3); }
-.np-pages[data-transition="flip"] .np-sheet:not(:target) { transform-origin: 50% 50%; transform: perspective(1800px) rotateY(90deg); filter: brightness(.6); transition: transform calc(var(--np-t) * .5) ease-in, filter calc(var(--np-t) * .5) ease-in, opacity 0s linear calc(var(--np-t) * .5), visibility 0s linear calc(var(--np-t) * .5); }
-.np-pages[data-transition="slide"] .np-sheet:not(:target) { transform: translateX(-4rem); opacity: 0; transition: transform var(--np-t) ease-in, opacity var(--np-t) ease-in, visibility 0s linear var(--np-t); }
+.np-pages[data-transition="flip"] .np-sheet:not(:target) { transform-origin: 50% 50%; transform: perspective(1800px) rotateY(90deg); filter: brightness(.6); transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), filter calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity 0s linear calc(var(--np-t) * .5), visibility 0s linear calc(var(--np-t) * .5); }
+.np-pages[data-transition="slide"] .np-sheet:not(:target) { transform: translateX(-4rem); opacity: 0; transition: transform var(--np-t) var(--np-ease-in, ease-in), opacity var(--np-t) var(--np-ease-in, ease-in), visibility 0s linear var(--np-t); }
 .np-pages[data-transition="fade"] .np-sheet:not(:target) { opacity: 0; transition: opacity var(--np-t) ease-in-out, visibility 0s linear var(--np-t); }
-.np-pages[data-transition="press"] .np-sheet:not(:target) { transform: scale(.985); opacity: 0; filter: blur(2px); transition: transform calc(var(--np-t) * .5) ease-in, opacity calc(var(--np-t) * .5) ease-in, filter calc(var(--np-t) * .5) ease-in, visibility 0s linear calc(var(--np-t) * .5); }
+.np-pages[data-transition="press"] .np-sheet:not(:target) { transform: scale(.985); opacity: 0; filter: blur(2px); transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity calc(var(--np-t) * .5) var(--np-ease-in, ease-in), filter calc(var(--np-t) * .5) var(--np-ease-in, ease-in), visibility 0s linear calc(var(--np-t) * .5); }
 /* The first sheet when nothing is targeted also counts as "on" (specificity above), so these only need :not(:target). */
 .np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { transform: none; filter: none; opacity: 1; }
 
 /* Arriving: the entrance of the sheet that just became :target. Only :target runs it, so the first load is still. */
-.np-sheet:target { animation: np-arrive var(--np-t) ease-out both; }
+.np-sheet:target { animation: np-arrive var(--np-t) var(--np-ease-out, ease-out) both; }
 .np-pages[data-transition="fold"] .np-sheet:target { animation-name: np-unfold; transform-origin: 50% 0; }
 .np-pages[data-transition="flip"] .np-sheet:target { animation: np-flip-in calc(var(--np-t) * .55) cubic-bezier(.2, .7, .2, 1) calc(var(--np-t) * .5) both; transform-origin: 50% 50%; }
 .np-pages[data-transition="slide"] .np-sheet:target { animation: np-slide-in var(--np-t) cubic-bezier(.2, .7, .2, 1) calc(var(--np-t) * .15) both; }
 .np-pages[data-transition="fade"] .np-sheet:target { animation: np-fade-in var(--np-t) ease-in-out both; }
-.np-pages[data-transition="press"] .np-sheet:target { animation: np-press-in var(--np-t) ease-out calc(var(--np-t) * .35) both; }
+.np-pages[data-transition="press"] .np-sheet:target { animation: np-press-in var(--np-t) var(--np-ease-out, ease-out) calc(var(--np-t) * .35) both; }
 @keyframes np-arrive { from { filter: brightness(.82) sepia(.15); } to { filter: none; } }
 @keyframes np-unfold { from { transform: perspective(1600px) rotateX(-38deg); filter: brightness(.7) sepia(.3); } to { transform: none; filter: none; } }
 @keyframes np-flip-in { from { transform: perspective(1800px) rotateY(-90deg); filter: brightness(.6); } to { transform: none; filter: none; } }
@@ -36,8 +36,8 @@
 .np-sheet::before, .np-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .np-sheet::after { background: var(--np-light); mix-blend-mode: multiply; opacity: .08; }
 .np-sheet::before { background: linear-gradient(105deg, transparent 38%, rgb(255 244 214 / .85) 50%, transparent 62%) 0 0 / 260% 100%; mix-blend-mode: soft-light; opacity: 0; }
-.np-sheet:target::after { animation: np-tint calc(var(--np-t) * 1.6) ease-out both; }
-.np-sheet:target::before { animation: np-sweep calc(var(--np-t) * 1.6) ease-out both; }
+.np-sheet:target::after { animation: np-tint calc(var(--np-t) * 1.6) var(--np-ease-out, ease-out) both; }
+.np-sheet:target::before { animation: np-sweep calc(var(--np-t) * 1.6) var(--np-ease-out, ease-out) both; }
 @keyframes np-tint { from { opacity: .55; } to { opacity: .08; } }
 @keyframes np-sweep { from { opacity: 1; background-position: 100% 0; } to { opacity: 0; background-position: 0 0; } }
 
@@ -68,3 +68,5 @@
   .np-sheet { visibility: visible !important; opacity: 1 !important; transform: none !important; filter: none !important; position: static; min-height: 0; animation: none !important; box-shadow: none !important; background-image: none !important; padding: 0; break-after: page; }
   .np-sheet::before, .np-sheet::after, .np-pager { display: none; }
 }
+[data-np-shaped] .np-sheet { aspect-ratio: var(--np-aspect); min-height: 0; }
+@media print { [data-np-shaped] .np-sheet { aspect-ratio: auto; } }
