@@ -67,7 +67,16 @@ test("every script path named in workflows, hooks and package scripts exists", (
       assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `${file} names missing ${path}`);
     }
   }
-});
+});
+
+test("every package has a search-friendly description and enough keywords", () => {
+  for (const p of [...packages, ...built]) {
+    const pkg = JSON.parse(read(`packages/${p}/package.json`));
+    assert.ok(pkg.description.length >= 60, `${p}: description is too short to explain the package`);
+    assert.ok(pkg.keywords.length >= 8, `${p}: add keywords (npm search matches on them)`);
+    assert.equal(new Set(pkg.keywords).size, pkg.keywords.length, `${p}: duplicate keywords`);
+  }
+});
 
 test("the project site config builds and the pages workflow deploys it", () => {
   const cwd = new URL("..", import.meta.url);

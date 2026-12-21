@@ -1,6 +1,6 @@
 {
   "name": "@mariosakka/newsprinter-core",
-  "description": "Browser-safe core of newsprinter: deterministic newspaper-style HTML from structured data, paginated editions, and a web component. No dependencies.",
+  "description": "Render newspaper-style pages from structured data: deterministic HTML, page-turn transitions and a web component. Browser-safe, zero dependencies.",
   "version": "0.7.0",
   "license": "MIT",
   "type": "module",
@@ -54,10 +54,18 @@
   },
   "keywords": [
     "newspaper",
-    "layout",
-    "css-columns",
-    "web-component",
+    "newspaper-layout",
+    "newsprinter",
+    "typescript",
     "typography",
-    "pagination"
+    "css-columns",
+    "page-flip",
+    "page-turn",
+    "pagination",
+    "web-component",
+    "custom-element",
+    "ssr",
+    "zero-dependencies",
+    "esm"
   ]
 }
