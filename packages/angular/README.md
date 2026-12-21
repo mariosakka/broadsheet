@@ -69,6 +69,7 @@ Throws `edition needs masthead.name and lead.headline` when those are missing.
 
 ```ts
 import { Component, Input } from "@angular/core";
+import type { Edition } from "@mariosakka/newsprinter-core";
 import { NpMasthead, NpArticle, NpSidebar } from "@mariosakka/newsprinter-angular";
 
 @Component({
@@ -79,12 +80,14 @@ import { NpMasthead, NpArticle, NpSidebar } from "@mariosakka/newsprinter-angula
       <div class="np-paper">
         <np-masthead [masthead]="edition.masthead" />
         <np-article [article]="edition.lead" [lead]="true" />
-        <np-sidebar [sidebar]="edition.sidebar" />
+        @if (edition.sidebar) {
+          <np-sidebar [sidebar]="edition.sidebar" />
+        }
       </div>
     </div>`,
 })
 export class Custom {
-  @Input() edition: any;
+  @Input() edition!: Edition;
 }
 ```
 

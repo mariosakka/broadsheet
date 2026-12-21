@@ -1,0 +1,19 @@
+name: Bug report
+description: Something renders or converts wrongly
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: Package and version, placeholder: "@mariosakka/newsprinter 0.6.0" }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Steps to reproduce, description: "The smallest edition JSON, URL or file that shows it." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected and actual result }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "Node 24, Chrome 140, Windows 11" }

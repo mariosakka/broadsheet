@@ -1,7 +1,7 @@
 # Contributing
 
 1. `npm ci`, then `node scripts/install-hooks.js` (needs [gitleaks](https://github.com/gitleaks/gitleaks#installing)).
-2. Make a small change with tests; run `npm run verify`.
+2. Make a small change with tests; run `npm run verify`. Sources are TypeScript in each package's `src/`; `npm run build` compiles them to `dist/`, which the tests and the CLI use.
 3. Open a PR. CI is authoritative; local hooks can be bypassed.
 
 ## Enforcement matrix

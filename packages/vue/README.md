@@ -71,7 +71,7 @@ defineProps({ edition: Object });
     <div class="np-paper">
       <Masthead :masthead="edition.masthead" />
       <Article :article="edition.lead" lead />
-      <Sidebar :sidebar="edition.sidebar" />
+      <Sidebar v-if="edition.sidebar" :sidebar="edition.sidebar" />
     </div>
   </div>
 </template>

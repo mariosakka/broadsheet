@@ -47,7 +47,7 @@ import { Newsprinter } from "@mariosakka/newsprinter-angular";
 export class App { edition = { /* ... */ }; }
 ```
 
-`@mariosakka/newsprinter-angular` (standalone components `Newsprinter`, `NpMasthead`, `NpArticle`, `NpSidebar`, Angular 17+) is built with ng-packagr and has only been compiled, not run in an Angular app. The custom element also works without it:
+`@mariosakka/newsprinter-angular` (standalone components `Newsprinter`, `NpMasthead`, `NpArticle`, `NpSidebar`, Angular 17+) is built with ng-packagr (partial Ivy). Its README snippets compile under `strictTemplates` against the built package with Angular 22.3; they have not been run in an Angular app. The custom element also works without it:
 
 ```ts
 import "@mariosakka/newsprinter-core/element";
@@ -82,7 +82,7 @@ Svelte sets `edition` as a property on custom elements when one exists. Svelte 4
 
 ## Verified
 
-Production builds loaded in headless Chrome, masthead text found in the DOM: Angular 22.3 (`ng build`, esbuild), Svelte 5.62 + Vite 8.4 (both `$props()` and `export let`), React 18.3.1 and 19.3.1 (`newsprinter/react`, Vite 8.4), plain HTML. Vue was not retested here.
+Production builds loaded in headless Chrome, masthead text found in the DOM: Angular 22.3 (`ng build`, esbuild), Svelte 5.62 + Vite 8.4 (both `$props()` and `export let`), React 18.3.1 and 19.3.1 (Vite 8.4), plain HTML. After the TypeScript port the packed `@mariosakka/newsprinter-core`, `-react` and `-vue` 0.6.0 tarballs were installed in a scratch Vite app: the React and Vue quick starts from their READMEs built and rendered in Chromium with no console errors. Angular: the README components compile with `ngc` and `strictTemplates`, compile-only.
 
 ## Notes
 
