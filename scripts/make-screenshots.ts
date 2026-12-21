@@ -31,6 +31,7 @@ const shots: Shot[] = [
   ["night", "out/api-night.html", { width: 1200, height: 900 }],
   ["mobile", "out/api-build.html", { width: 390, height: 844 }],
   ["web-component", "examples/web-component.html", { width: 1200, height: 900 }],
+  ...["vintage", "tabloid", "modern", "sepia", "halftone", "heavy"].map((n): Shot => [`look-${n}`, `out/api-look-${n}.html`, { width: 900, height: 700 }]),
   ["print-a3", "out/api-build.html", { width: 1123, height: 1588, print: true }],
 ];
 

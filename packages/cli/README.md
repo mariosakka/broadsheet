@@ -186,6 +186,54 @@ Paged editions are checked in Chromium, Firefox and WebKit (`node scripts/make-b
 
 Sheets look like real paper by default: newsprint grain, a soft edge, a shadow that deepens as a sheet lifts, and the horizontal crease of a folded broadsheet, laid on a desk. The sheet you leave stays on screen while it turns, folds or slides away, and the next one waits underneath. Pass `realistic: false` (CLI: `--flat`) for the plain look.
 
+### Customize the look
+
+No options means the classic look. Pass `look` to `render()` or `renderPaged()` (every field is optional):
+
+```js
+import { render } from "@mariosakka/newsprinter-core";
+
+writeFileSync("vintage.html", render(edition, { look: { preset: "vintage", stains: 3 } }));
+writeFileSync("a4.html", render(edition, { look: { shape: "a4", art: "modern" } })); // single options work without a preset
+```
+
+```sh
+npx @mariosakka/newsprinter build edition.json -o vintage.html --preset vintage --stains 3 --seed morning
+npx @mariosakka/newsprinter build edition.json -o a4.html --shape a4 --art modern
+```
+
+Presets are starting points; any other option overrides them. The output stays deterministic: stains come from a seeded generator, so the same options give the same bytes.
+
+| Preset | Shape | Art | Wear | Stains |
+|---|---|---|---|---|
+| `classic` (default) | broadsheet | letterpress | none | none |
+| `broadsheet` | broadsheet | letterpress | light | none |
+| `tabloid` | tabloid | newsprint | light | none |
+| `vintage` | broadsheet | sepia | heavy | 2 |
+| `modern` | a4 | modern | none | none |
+
+| Option | Values | CLI flag |
+|---|---|---|
+| `preset` | `classic`, `broadsheet`, `tabloid`, `vintage`, `modern` | `--preset` |
+| `shape` | `broadsheet`, `tabloid`, `berliner`, `a4`, or `{ width, height }` in mm (100 to 1000) | `--shape` (a name or `200x300mm`) |
+| `art` | `letterpress`, `sepia`, `newsprint`, `modern`, `halftone` | `--art` |
+| `wear` | `none`, `light`, `heavy` | `--wear` |
+| `stains` | `true` (one), a count (1 to 8), or `{ count, seed, color }`; color is `coffee`, `tea`, `wine`, `ink` or `#rrggbb` | `--stains <count>`, `--stain-color`, `--seed` |
+| `duration` (`renderPaged` only) | page transition length in ms, 200 to 4000 (default 900) | `--duration` (with `--paginate`) |
+| `easing` (`renderPaged` only) | `natural`, `linear`, `snappy`, `soft` | `--easing` (with `--paginate`) |
+
+The shape sets the page width, the number of columns and the print page size. Art sets the paper and ink colors, the headline face and how pictures are printed (sepia, grayscale or high-contrast grayscale). Unknown values throw an error that lists the allowed ones. More in [docs/look.md](docs/look.md).
+
+| Vintage, coffee stains | Tabloid | Modern, A4 |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-vintage.png" alt="Vintage preset with coffee stains" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-tabloid.png" alt="Tabloid preset" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-modern.png" alt="Modern preset on A4" width="280"> |
+
+| Sepia | Halftone | Heavy wear |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-sepia.png" alt="Sepia art" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-halftone.png" alt="Halftone art" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-heavy.png" alt="Heavy wear" width="280"> |
+
+Regenerate the pictures with `node examples/api.mjs && node scripts/make-screenshots.ts`.
+
 ### Phone and print
 
 The same edition adapts: one column on a phone, an A3 layout when printed.
