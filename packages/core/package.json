@@ -21,33 +21,35 @@
   },
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "default": "./src/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./paginate": {
-      "types": "./src/paginate.d.ts",
-      "default": "./src/paginate.js"
+      "types": "./dist/paginate.d.ts",
+      "default": "./dist/paginate.js"
     },
     "./compose": {
-      "types": "./src/compose.d.ts",
-      "default": "./src/compose.js"
+      "types": "./dist/compose.d.ts",
+      "default": "./dist/compose.js"
     },
     "./element": {
-      "types": "./src/element.d.ts",
-      "default": "./src/element.js"
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
     },
     "./style.css": "./src/style.css",
     "./paginate.css": "./src/paginate.css"
   },
-  "types": "./src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
-    "src"
+    "dist",
+    "src/*.css"
   ],
   "sideEffects": [
-    "./src/element.js",
+    "./dist/element.js",
     "**/*.css"
   ],
   "scripts": {
+    "build": "tsc -p .",
     "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css"
   },
   "keywords": [

@@ -1,12 +1,12 @@
-import { render, css, blocks, type Edition } from "../packages/core/src/index.js";
-import { fromHtml, fromPdf } from "../packages/cli/src/convert.js";
-import { fromDocx } from "../packages/cli/src/docx.js";
-import { htmlToPdf } from "../packages/cli/src/pdf.js";
-import { compose } from "../packages/core/src/compose.js";
-import { renderPaged, transitions } from "../packages/core/src/paginate.js";
-import { Newsprinter, Article, Masthead, Sidebar } from "../packages/react/src/index.js";
-import * as V from "../packages/vue/src/index.js";
-import { defineNewsprinter, type NpEdition } from "../packages/core/src/element.js";
+import { render, css, blocks, type Edition } from "@mariosakka/newsprinter-core";
+import { fromHtml, fromPdf } from "@mariosakka/newsprinter/convert";
+import { fromDocx } from "@mariosakka/newsprinter/docx";
+import { htmlToPdf } from "@mariosakka/newsprinter/pdf";
+import { compose } from "@mariosakka/newsprinter-core/compose";
+import { renderPaged, transitions } from "@mariosakka/newsprinter-core/paginate";
+import { Newsprinter, Article, Masthead, Sidebar } from "@mariosakka/newsprinter-react";
+import * as V from "@mariosakka/newsprinter-vue";
+import { defineNewsprinter, type NpEdition } from "@mariosakka/newsprinter-core/element";
 
 const ed: Edition = { masthead: { name: "N" }, lead: { headline: "H", body: ["p"] }, sidebar: { title: "t", items: [] } };
 const html: string = render(ed, { inlineCss: false }) + css + blocks.esc(1) + blocks.masthead(ed.masthead)

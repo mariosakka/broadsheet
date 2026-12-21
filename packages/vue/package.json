@@ -21,16 +21,17 @@
   },
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "default": "./src/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
-  "types": "./src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
-    "src"
+    "dist"
   ],
   "sideEffects": false,
   "scripts": {
+    "build": "tsc -p .",
     "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
   },
   "dependencies": {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { pagedCss, renderPaged, transitions } from "../packages/core/src/paginate.js";
+import { pagedCss, renderPaged, transitions } from "@mariosakka/newsprinter-core/paginate";
 
 const ed = JSON.parse(readFileSync(new URL("../examples/edition.json", import.meta.url), "utf8"));
 const count = (s, re) => (s.match(re) ?? []).length;
