@@ -1,6 +1,6 @@
 {
   "name": "@mariosakka/newsprinter-vue",
-  "description": "Vue 3 components for newsprinter editions.",
+  "description": "Vue 3 components that render a newspaper-style front page from structured data. Server-render friendly.",
   "version": "0.7.0",
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,16 @@
   },
   "keywords": [
     "newspaper",
+    "newspaper-layout",
+    "newsprinter",
+    "typescript",
+    "typography",
+    "css-columns",
     "vue",
-    "newsprinter"
+    "vue3",
+    "vue-component",
+    "ssr",
+    "page-flip",
+    "front-page"
   ]
 }

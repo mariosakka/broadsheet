@@ -1,6 +1,6 @@
 {
   "name": "@mariosakka/newsprinter",
-  "description": "Turn web pages, PDFs and Word documents into newspaper-style editions, or build them from scratch. Deterministic HTML and PDF. CLI and converters; the browser-safe core is @mariosakka/newsprinter-core.",
+  "description": "Turn web pages, PDFs and Word documents into newspaper-style pages, or build them from JSON. CLI and converters for HTML and PDF output.",
   "version": "0.7.0",
   "license": "MIT",
   "type": "module",
@@ -75,14 +75,20 @@
   },
   "keywords": [
     "newspaper",
+    "newspaper-layout",
     "newsprinter",
-    "layout",
-    "pdf",
+    "typescript",
+    "typography",
     "css-columns",
-    "react",
-    "vue",
-    "web-component",
-    "reader",
-    "typography"
+    "pdf",
+    "docx",
+    "html-to-pdf",
+    "pdf-to-html",
+    "word",
+    "converter",
+    "cli",
+    "readability",
+    "playwright",
+    "web-page"
   ]
 }
