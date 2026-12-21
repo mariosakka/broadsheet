@@ -10,7 +10,7 @@ edition from structured data, or convert a web page or PDF into one.
 - `npm run verify` — full gate: tests, typecheck, package checks and the agent-instruction check. Run before every push.
 - `npm run build` — compile every package from `src/*.ts` to `dist/` (tests and the CLI run the built output).
 - `node packages/cli/dist/cli.js` — CLI entrypoint.
-- `node scripts/install-hooks.js` — install the pre-push hook (needs `gitleaks`).
+- `node scripts/install-hooks.ts` — install the pre-push hook (needs `gitleaks`).
 
 ## Layout
 

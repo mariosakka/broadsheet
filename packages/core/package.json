@@ -50,7 +50,7 @@
   ],
   "scripts": {
     "build": "tsc -p .",
-    "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css"
+    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css"
   },
   "keywords": [
     "newspaper",
