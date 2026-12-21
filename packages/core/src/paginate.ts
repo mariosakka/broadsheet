@@ -1,13 +1,15 @@
 import { article, esc, masthead, sidebar } from "./blocks.js";
 import { css, fontsHref } from "./index.js";
 import { pagedCss } from "./css.js";
+import type { Edition } from "./types.js";
 
 export { pagedCss };
-export const transitions = ["turn", "fade", "fold", "flip", "slide", "press"];
+export const transitions = ["turn", "fade", "fold", "flip", "slide", "press"] as const;
+export type Transition = (typeof transitions)[number];
 
 // Morning light (warm amber) drifts to evening light (cool blue) across the pages. Integer maths only, so output is stable.
 const WARM = [255, 214, 140], COOL = [150, 185, 235];
-const tone = (i, n) => {
+const tone = (i: number, n: number): string => {
   const t = n > 1 ? i / (n - 1) : 0;
   return `rgb(${WARM.map((w, k) => Math.round(w + (COOL[k] - w) * t)).join(" ")})`;
 };
@@ -17,7 +19,10 @@ const tone = (i, n) => {
  * links and :target (no JavaScript). Each page change plays a CSS transition with a light sweep
  * and a per-page lighting tint. Honors prefers-reduced-motion; prints as one page per sheet.
  */
-export function renderPaged(edition, { perPage = 3, transition = "turn", fonts = false, realistic = true } = {}) {
+export function renderPaged(
+  edition: Edition,
+  { perPage = 3, transition = "turn", fonts = false, realistic = true }: { perPage?: number; transition?: Transition; fonts?: boolean; realistic?: boolean } = {},
+): string {
   const { masthead: m, lead, articles = [], sidebar: side } = edition;
   if (!m?.name || !lead?.headline) throw new Error("edition needs masthead.name and lead.headline");
   if (!Number.isInteger(perPage) || perPage < 1) throw new Error("perPage must be a positive integer");
@@ -26,10 +31,10 @@ export function renderPaged(edition, { perPage = 3, transition = "turn", fonts =
   const chunks = [articles.slice(0, perPage)];
   for (let i = perPage; i < articles.length; i += perPage) chunks.push(articles.slice(i, i + perPage));
   const total = chunks.length;
-  const id = (n) => `np-p${n}`;
-  const pager = (n) => {
+  const id = (n: number) => `np-p${n}`;
+  const pager = (n: number): string => {
     if (total === 1) return "";
-    const link = (to, label) => `<a href="#${id(to)}">${label}</a>`;
+    const link = (to: number, label: string | number) => `<a href="#${id(to)}">${label}</a>`;
     const nums = chunks.map((_, i) => (i + 1 === n ? `<b aria-current="page">${n}</b>` : link(i + 1, i + 1))).join("");
     return `<nav class="np-pager" aria-label="Pages">${n > 1 ? link(n - 1, "&larr; Previous") : "<span></span>"}<span class="np-pages-nums">${nums}</span>${n < total ? link(n + 1, "Next &rarr;") : "<span></span>"}</nav>`;
   };

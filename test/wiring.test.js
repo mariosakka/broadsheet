@@ -31,7 +31,7 @@ test("every package export points to an existing file", () => {
 
 test("core is browser-safe: no node: imports, no optional peers, no heavy dependencies", () => {
   const dir = new URL("../packages/core/src/", import.meta.url);
-  for (const f of readdirSync(dir).filter((n) => n.endsWith(".js"))) {
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".ts"))) {
     const src = readFileSync(new URL(f, dir), "utf8");
     assert.doesNotMatch(src, /from ["'](node:|react|vue|playwright|jsdom|mammoth|pdfjs-dist)/, f);
   }
@@ -49,5 +49,13 @@ test("workspace packages share one version and release-please bumps them all", (
   for (const p of [...packages, ...built]) {
     assert.equal(JSON.parse(read(`packages/${p}/package.json`)).version, root, p);
     assert.ok(bumped.includes(`packages/${p}/package.json`), `release-please misses ${p}`);
+  }
+});
+
+test("package sources are TypeScript and each package builds a dist", () => {
+  for (const p of packages) {
+    const src = readdirSync(new URL(`../packages/${p}/src/`, import.meta.url));
+    assert.deepEqual(src.filter((n) => /\.(js|mjs)$/.test(n)), [], `${p}: hand-written JavaScript in src`);
+    assert.ok(existsSync(new URL(`../packages/${p}/dist/`, import.meta.url)), `${p}: run npm run build`);
   }
 });

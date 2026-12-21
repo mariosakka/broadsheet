@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compose } from '../packages/core/src/compose.js';
+import { compose } from '@mariosakka/newsprinter-core/compose';
 
 const a = (h) => ({ headline: h, body: ['x'] });
 const mast = { name: 'Combined' };

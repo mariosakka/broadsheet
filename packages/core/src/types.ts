@@ -17,17 +17,3 @@ export interface Edition {
   articles?: Article[];
   sidebar?: Sidebar;
 }
-
-/** Throws if masthead.name or lead.headline is missing. */
-export function render(edition: Edition, opts?: { inlineCss?: boolean; fonts?: boolean }): string;
-export const css: string;
-export const fontsHref: string;
-
-export namespace blocks {
-  function esc(s: unknown): string;
-  function masthead(m: Masthead): string;
-  function figure(img: ArticleImage): string;
-  function pullquote(q: string): string;
-  function article(a: Article, opts?: { lead?: boolean }): string;
-  function sidebar(s: Sidebar): string;
-}

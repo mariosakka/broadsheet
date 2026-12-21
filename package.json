@@ -10,14 +10,16 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "npm run build && node --test",
     "verify": "npm run sync-css -- --check && npm test && npm run typecheck && npm run check:pack && python scripts/check_agent_instructions.py .",
     "sync-css": "node scripts/sync-css.mjs",
-    "typecheck": "tsc -p tsconfig.json",
-    "check:pack": "npm run check:pack --workspaces"
+    "typecheck": "npm run build && tsc -p tsconfig.json",
+    "check:pack": "npm run check:pack --workspaces",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@vue/server-renderer": "^3.5.48",

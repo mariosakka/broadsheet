@@ -1,14 +1,16 @@
 import { css } from "./css.js";
 import { article, esc, masthead, sidebar } from "./blocks.js";
+import type { Edition } from "./types.js";
 
 export * as blocks from "./blocks.js";
+export type { Article, ArticleImage, Edition, Masthead, Sidebar } from "./types.js";
 export { css };
 
 // Opt-in web fonts (OFL). Default is system fonts so rendering needs no network.
 export const fontsHref = "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Playfair+Display:ital,wght@0,800;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap";
 
-/** Pure, deterministic: same edition in, same HTML out. See docs/edition-model.md. */
-export function render(edition, { inlineCss = true, fonts = false } = {}) {
+/** Pure, deterministic: same edition in, same HTML out. See docs/edition-model.md. Throws if masthead.name or lead.headline is missing. */
+export function render(edition: Edition, { inlineCss = true, fonts = false }: { inlineCss?: boolean; fonts?: boolean } = {}): string {
   const { masthead: m, lead, articles = [], sidebar: side } = edition;
   if (!m?.name || !lead?.headline) throw new Error("edition needs masthead.name and lead.headline");
   const font = fonts ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="${fontsHref}">` : "";

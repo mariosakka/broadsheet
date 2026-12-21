@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 
 const { window } = new JSDOM("<!doctype html><body></body>");
 Object.assign(globalThis, { window, document: window.document, customElements: window.customElements, HTMLElement: window.HTMLElement, CustomEvent: window.CustomEvent });
-const { defineNewsprinter } = await import("../packages/core/src/element.js");
+const { defineNewsprinter } = await import("@mariosakka/newsprinter-core/element");
 
 const ed = (h) => ({ masthead: { name: "The Daily" }, lead: { headline: h, body: ["x"] } });
 

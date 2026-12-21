@@ -1,10 +1,10 @@
 // Run: node examples/api.mjs   (writes out/api-*.html)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { render } from "../packages/core/src/index.js";
-import { fromHtml } from "../packages/cli/src/convert.js";
-import { fromDocx } from "../packages/cli/src/docx.js";
-import { compose } from "../packages/core/src/compose.js";
-import { renderPaged, transitions } from "../packages/core/src/paginate.js";
+import { render } from "@mariosakka/newsprinter-core";
+import { fromHtml } from "@mariosakka/newsprinter/convert";
+import { fromDocx } from "@mariosakka/newsprinter/docx";
+import { compose } from "@mariosakka/newsprinter-core/compose";
+import { renderPaged, transitions } from "@mariosakka/newsprinter-core/paginate";
 
 mkdirSync("out", { recursive: true });
 

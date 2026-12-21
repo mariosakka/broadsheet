@@ -20,41 +20,41 @@
     "access": "public"
   },
   "bin": {
-    "newsprinter": "bin/newsprinter.js"
+    "newsprinter": "dist/cli.js"
   },
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "default": "./src/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./convert": {
-      "types": "./src/convert.d.ts",
-      "default": "./src/convert.js"
+      "types": "./dist/convert.d.ts",
+      "default": "./dist/convert.js"
     },
     "./docx": {
-      "types": "./src/docx.d.ts",
-      "default": "./src/docx.js"
+      "types": "./dist/docx.d.ts",
+      "default": "./dist/docx.js"
     },
     "./pdf": {
-      "types": "./src/pdf.d.ts",
-      "default": "./src/pdf.js"
+      "types": "./dist/pdf.d.ts",
+      "default": "./dist/pdf.js"
     },
     "./compose": {
-      "types": "./src/compose.d.ts",
-      "default": "./src/compose.js"
+      "types": "./dist/compose.d.ts",
+      "default": "./dist/compose.js"
     },
     "./paginate": {
-      "types": "./src/paginate.d.ts",
-      "default": "./src/paginate.js"
+      "types": "./dist/paginate.d.ts",
+      "default": "./dist/paginate.js"
     }
   },
-  "types": "./src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
-    "src",
-    "bin",
+    "dist",
     "skills"
   ],
   "scripts": {
+    "build": "tsc -p .",
     "check:pack": "node ../../scripts/check-pack.js && publint --strict && attw --pack . --profile esm-only"
   },
   "dependencies": {
