@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { pagedCss, renderPaged, transitions } from "@mariosakka/newsprinter-core/paginate";
 
 const ed = JSON.parse(readFileSync(new URL("../examples/edition.json", import.meta.url), "utf8"));
-const count = (s, re) => (s.match(re) ?? []).length;
+const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 
 test("one sheet per page, linked in order, sidebar on the last page", () => {
   const html = renderPaged(ed, { perPage: 1 });
@@ -39,9 +39,9 @@ test("realistic look is on by default and can be turned off", () => {
 
 test("transition option is reflected; bad options throw", () => {
   assert.match(renderPaged(ed, { transition: "fade" }), /data-transition="fade"/);
-  assert.throws(() => renderPaged(ed, { transition: "spin" }), /transition/);
+  assert.throws(() => renderPaged(ed, { transition: "spin" as never }), /transition/);
   assert.throws(() => renderPaged(ed, { perPage: 0 }), /perPage/);
-  assert.throws(() => renderPaged({ masthead: { name: "x" } }), /lead/);
+  assert.throws(() => renderPaged({ masthead: { name: "x" } } as never), /lead/);
 });
 
 test("a single page has no pager; text is escaped", () => {

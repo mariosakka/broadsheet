@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("CI runs the verify gate and gitleaks", () => {
   assert.match(read(".github/workflows/ci.yml"), /npm run verify/);
@@ -24,7 +24,7 @@ test("every package export points to an existing file", () => {
   for (const p of packages) {
     const { exports: ex } = JSON.parse(read(`packages/${p}/package.json`));
     for (const v of Object.values(ex)) {
-      for (const f of typeof v === "string" ? [v] : Object.values(v)) assert.ok(existsSync(new URL(`../packages/${p}/${f}`, import.meta.url)), `${p}: ${f}`);
+      for (const f of typeof v === "string" ? [v] : Object.values(v as Record<string, string>)) assert.ok(existsSync(new URL(`../packages/${p}/${f}`, import.meta.url)), `${p}: ${f}`);
     }
   }
 });
@@ -45,7 +45,7 @@ test("css.js is in step with style.css and paginate.css", () => {
 test("workspace packages share one version and release-please bumps them all", () => {
   const root = JSON.parse(read("package.json")).version;
   const cfg = JSON.parse(read("release-please-config.json"));
-  const bumped = cfg.packages["."]["extra-files"].map((e) => e.path);
+  const bumped = cfg.packages["."]["extra-files"].map((e: { path: string }) => e.path);
   for (const p of [...packages, ...built]) {
     assert.equal(JSON.parse(read(`packages/${p}/package.json`)).version, root, p);
     assert.ok(bumped.includes(`packages/${p}/package.json`), `release-please misses ${p}`);

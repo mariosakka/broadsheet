@@ -29,7 +29,7 @@ test("structure: masthead, lead, drop-cap body, pullquote, sidebar", () => {
   for (const c of ["np-masthead", "np-lead", "np-body", "np-pullquote", "np-sidebar", "np-dateline"]) assert.match(html, new RegExp(c));
 });
 
-test("requires masthead and lead", () => assert.throws(() => render({}), /masthead/));
+test("requires masthead and lead", () => assert.throws(() => render({} as never), /masthead/));
 
 test("safe image sources pass, unsafe dropped", () => {
   assert.match(blocks.figure({ src: "https://x.test/a.png", alt: "a" }), /<img/);

@@ -5,13 +5,13 @@ import { fromDocx } from '@mariosakka/newsprinter/docx';
 
 const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-const p = (t, style) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}<w:r><w:t>${t}</w:t></w:r></w:p>`;
+const p = (t: string, style?: string) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}<w:r><w:t>${t}</w:t></w:r></w:p>`;
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
-const img = (alt) => `<w:p><w:r><w:drawing><wp:inline><wp:docPr id="1" name="i" descr="${alt}"/><a:graphic><a:graphicData><pic:pic><pic:blipFill><a:blip r:embed="rIdImg"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-const cell = (t) => `<w:tc>${p(t)}</w:tc>`;
-const row = (...c) => `<w:tr>${c.map(cell).join('')}</w:tr>`;
+const img = (alt: string) => `<w:p><w:r><w:drawing><wp:inline><wp:docPr id="1" name="i" descr="${alt}"/><a:graphic><a:graphicData><pic:pic><pic:blipFill><a:blip r:embed="rIdImg"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+const cell = (t: string) => `<w:tc>${p(t)}</w:tc>`;
+const row = (...c: string[]) => `<w:tr>${c.map(cell).join('')}</w:tr>`;
 
-async function docx(paras, { files = {}, ct = '', rels = '' } = {}) {
+async function docx(paras: string[], { files = {}, ct = '', rels = '' }: { files?: Record<string, string | Buffer>; ct?: string; rels?: string } = {}) {
   const z = new JSZip();
   for (const [k, v] of Object.entries(files)) z.file(k, v);
   z.file('[Content_Types].xml', `<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>${ct}</Types>`);
@@ -66,10 +66,10 @@ test('images: first is lead.image, later ones attach to their article', async ()
     [p('Story', 'Heading1'), img('A dot'), p('Deck.'), p('Second', 'Heading1'), img('Other'), p('Text.')],
     imgOpts,
   ));
-  assert.equal(e.lead.image.src, `data:image/png;base64,${PNG}`);
-  assert.equal(e.lead.image.alt, 'A dot');
-  assert.equal(e.articles[0].image.alt, 'Other');
-  assert.deepEqual(e.articles[0].body, ['Text.']);
+  assert.equal(e.lead.image!.src, `data:image/png;base64,${PNG}`);
+  assert.equal(e.lead.image!.alt, 'A dot');
+  assert.equal(e.articles![0].image!.alt, 'Other');
+  assert.deepEqual(e.articles![0].body, ['Text.']);
 });
 
 test('masthead comes from core.xml, with deterministic UTC date', async () => {

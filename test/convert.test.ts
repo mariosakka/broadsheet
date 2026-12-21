@@ -16,21 +16,21 @@ test('fromHtml builds an edition', () => {
   assert.equal(e.masthead.date, '2024-05-01');
   assert.equal(e.masthead.tagline, 'A short blurb');
   assert.equal(e.lead.dateline, undefined);
-  assert.equal(e.lead.image.src, 'https://example.com/pic.jpg');
+  assert.equal(e.lead.image!.src, 'https://example.com/pic.jpg');
   assert.ok(e.lead.body.length >= 3);
   assert.deepEqual(e, fromHtml(html, 'https://example.com/a'));
 });
 
 test('fromHtml truncates long description to 120 chars', () => {
   const long = html.replace('A short blurb', 'w'.repeat(200));
-  assert.equal(fromHtml(long).masthead.tagline.length, 120);
+  assert.equal(fromHtml(long).masthead.tagline!.length, 120);
 });
 
 test('fromHtml throws without an article', () => {
   assert.throws(() => fromHtml('<html><body></body></html>'), /No article/);
 });
 
-function makePdf(lines) { // lines: [size, y, text, x = 50]
+function makePdf(lines: [number, number, string, number?][]) { // lines: [size, y, text, x = 50]
   const content = lines.map(([s, y, t, x = 50]) => `BT /F1 ${s} Tf ${x} ${y} Td (${t}) Tj ET`).join('\n');
   const objs = [
     '<< /Type /Catalog /Pages 2 0 R >>',
@@ -61,7 +61,7 @@ test('fromPdf splits headline, paragraphs, de-hyphenates', async () => {
   assert.equal(e.lead.body[0], 'Para one line a continues here. More one. Even more.');
   assert.equal(e.lead.body[1], 'Para two example text. x y');
   assert.equal(e.lead.body.length, 3);
-  assert.equal(e.articles.length, 1);
+  assert.equal(e.articles!.length, 1);
   assert.deepEqual(e, await fromPdf(pdf));
 });
 
@@ -88,7 +88,7 @@ test('fromPdf breaks paragraphs on indent and bullets', async () => {
   ]);
   const e = await fromPdf(pdf);
   assert.deepEqual(e.lead.body, ['First para starts and continues.', 'Second para starts here too.', '- item one']);
-  assert.deepEqual(e.articles[0].body, ['- item two', '1. numbered']);
+  assert.deepEqual(e.articles![0].body, ['- item two', '1. numbered']);
 });
 
 test('fromPdf uses heading-sized lines as headlines', async () => {
@@ -100,6 +100,6 @@ test('fromPdf uses heading-sized lines as headlines', async () => {
   const e = await fromPdf(pdf);
   assert.equal(e.lead.headline, 'Lead Head');
   assert.deepEqual(e.lead.body, ['Lead body one. more.']);
-  assert.deepEqual(e.articles.map((a) => a.headline), ['Second Story', 'Third Story']);
-  assert.deepEqual(e.articles[1].body, ['Third body.']);
+  assert.deepEqual(e.articles!.map((a) => a.headline), ['Second Story', 'Third Story']);
+  assert.deepEqual(e.articles![1].body, ['Third body.']);
 });
