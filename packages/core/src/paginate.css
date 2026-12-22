@@ -2,40 +2,52 @@
    sheet you leave is still on screen while it folds or swings away (a CSS transition into the "off" state) and the
    sheet you arrive at plays its entrance (an animation that starts when it becomes :target). No JavaScript. */
 .np-pages { --np-t: .9s; display: grid; }
+/* Smoothness: only transform and opacity ever animate (compositor-only; no filter, box-shadow or blend-mode animation).
+   Darkening and deepening shadows are pre-painted overlays (::before/::after) whose opacity fades. Each transition names
+   its resting transform (--np-rest) with the same function list as its "off" state, so the browser interpolates
+   function by function instead of decomposing a matrix. */
 .np-sheet { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-height: calc(100vh - 4rem); background: var(--np-paper); transform-origin: 0 50%; z-index: 2;
   visibility: hidden; opacity: 0; pointer-events: none; backface-visibility: hidden;
-  transition: transform var(--np-t) cubic-bezier(.5, 0, .75, .4), filter var(--np-t) var(--np-ease-in, ease-in), box-shadow var(--np-t) var(--np-ease-in, ease-in), opacity 0s linear var(--np-t), visibility 0s linear var(--np-t); }
+  transition: transform var(--np-t) cubic-bezier(.5, 0, .75, .4), opacity 0s linear var(--np-t), visibility 0s linear var(--np-t); }
 /* "On" = the targeted sheet, or the first sheet while nothing is targeted. */
-.np-sheet:target, .np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { visibility: visible; opacity: 1; pointer-events: auto; transform: none; filter: none; z-index: 1; transition: none; }
+.np-sheet:target, .np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { visibility: visible; opacity: 1; pointer-events: auto; transform: var(--np-rest, none); z-index: 1; transition: none; }
+.np-sheet:target { will-change: transform, opacity; }
 
 /* Leaving: where each transition sends the sheet you are leaving. */
-.np-pages[data-transition="turn"] .np-sheet:not(:target) { transform: perspective(2400px) rotateY(-112deg); filter: brightness(.55) sepia(.3); }
-.np-pages[data-transition="fold"] .np-sheet:not(:target) { transform-origin: 50% 0; transform: perspective(2000px) rotateX(-94deg); filter: brightness(.5) sepia(.3); }
-.np-pages[data-transition="flip"] .np-sheet:not(:target) { transform-origin: 50% 50%; transform: perspective(1800px) rotateY(90deg); filter: brightness(.6); transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), filter calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity 0s linear calc(var(--np-t) * .5), visibility 0s linear calc(var(--np-t) * .5); }
+.np-pages[data-transition="turn"] { --np-rest: perspective(2400px) rotateY(0deg); }
+.np-pages[data-transition="fold"] { --np-rest: perspective(2000px) rotateX(0deg); }
+.np-pages[data-transition="flip"] { --np-rest: perspective(1800px) rotateY(0deg); }
+.np-pages[data-transition="slide"] { --np-rest: translateX(0); }
+.np-pages[data-transition="press"] { --np-rest: scale(1); }
+.np-pages[data-transition="turn"] .np-sheet:not(:target) { transform: perspective(2400px) rotateY(-112deg); }
+.np-pages[data-transition="fold"] .np-sheet:not(:target) { transform-origin: 50% 0; transform: perspective(2000px) rotateX(-94deg); }
+.np-pages[data-transition="flip"] .np-sheet:not(:target) { transform-origin: 50% 50%; transform: perspective(1800px) rotateY(90deg); transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity 0s linear calc(var(--np-t) * .5), visibility 0s linear calc(var(--np-t) * .5); }
 .np-pages[data-transition="slide"] .np-sheet:not(:target) { transform: translateX(-4rem); opacity: 0; transition: transform var(--np-t) var(--np-ease-in, ease-in), opacity var(--np-t) var(--np-ease-in, ease-in), visibility 0s linear var(--np-t); }
 .np-pages[data-transition="fade"] .np-sheet:not(:target) { opacity: 0; transition: opacity var(--np-t) ease-in-out, visibility 0s linear var(--np-t); }
-.np-pages[data-transition="press"] .np-sheet:not(:target) { transform: scale(.985); opacity: 0; filter: blur(2px); transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity calc(var(--np-t) * .5) var(--np-ease-in, ease-in), filter calc(var(--np-t) * .5) var(--np-ease-in, ease-in), visibility 0s linear calc(var(--np-t) * .5); }
-/* The first sheet when nothing is targeted also counts as "on" (specificity above), so these only need :not(:target). */
-.np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { transform: none; filter: none; opacity: 1; }
+.np-pages[data-transition="press"] .np-sheet:not(:target) { transform: scale(.985); opacity: 0; transition: transform calc(var(--np-t) * .5) var(--np-ease-in, ease-in), opacity calc(var(--np-t) * .5) var(--np-ease-in, ease-in), visibility 0s linear calc(var(--np-t) * .5); }
 
-/* Arriving: the entrance of the sheet that just became :target. Only :target runs it, so the first load is still. */
-.np-sheet:target { animation: np-arrive var(--np-t) var(--np-ease-out, ease-out) both; }
-.np-pages[data-transition="fold"] .np-sheet:target { animation-name: np-unfold; transform-origin: 50% 0; }
+/* Arriving: the entrance of the sheet that just became :target. Only :target runs it, so the first load is still.
+   The warm-to-dim brightening is the tint overlay below, so no keyframe touches filter. */
+.np-pages[data-transition="turn"] .np-sheet:target { animation: np-arrive var(--np-t) var(--np-ease-out, ease-out) both; }
+.np-pages[data-transition="fold"] .np-sheet:target { animation: np-unfold var(--np-t) var(--np-ease-out, ease-out) both; transform-origin: 50% 0; }
 .np-pages[data-transition="flip"] .np-sheet:target { animation: np-flip-in calc(var(--np-t) * .55) cubic-bezier(.2, .7, .2, 1) calc(var(--np-t) * .5) both; transform-origin: 50% 50%; }
 .np-pages[data-transition="slide"] .np-sheet:target { animation: np-slide-in var(--np-t) cubic-bezier(.2, .7, .2, 1) calc(var(--np-t) * .15) both; }
 .np-pages[data-transition="fade"] .np-sheet:target { animation: np-fade-in var(--np-t) ease-in-out both; }
 .np-pages[data-transition="press"] .np-sheet:target { animation: np-press-in var(--np-t) var(--np-ease-out, ease-out) calc(var(--np-t) * .35) both; }
-@keyframes np-arrive { from { filter: brightness(.82) sepia(.15); } to { filter: none; } }
-@keyframes np-unfold { from { transform: perspective(1600px) rotateX(-38deg); filter: brightness(.7) sepia(.3); } to { transform: none; filter: none; } }
-@keyframes np-flip-in { from { transform: perspective(1800px) rotateY(-90deg); filter: brightness(.6); } to { transform: none; filter: none; } }
-@keyframes np-slide-in { from { opacity: 0; transform: translateX(4rem); } to { opacity: 1; transform: none; } }
+@keyframes np-arrive { from { transform: perspective(2400px) rotateY(0deg) scale(.998); } to { transform: perspective(2400px) rotateY(0deg) scale(1); } }
+@keyframes np-unfold { from { transform: perspective(2000px) rotateX(-38deg); } to { transform: perspective(2000px) rotateX(0deg); } }
+@keyframes np-flip-in { from { transform: perspective(1800px) rotateY(-90deg); } to { transform: perspective(1800px) rotateY(0deg); } }
+@keyframes np-slide-in { from { opacity: 0; transform: translateX(4rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes np-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes np-press-in { from { opacity: 0; transform: scale(1.03); filter: blur(3px) contrast(1.5) sepia(.5); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes np-press-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
 
-/* Lighting: a tint (--np-light, warm to cool across pages) that settles to a faint cast, plus a sweep of light. */
-.np-sheet::before, .np-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.np-sheet::after { background: var(--np-light); mix-blend-mode: multiply; opacity: .08; }
-.np-sheet::before { background: linear-gradient(105deg, transparent 38%, rgb(255 244 214 / .85) 50%, transparent 62%) 0 0 / 260% 100%; mix-blend-mode: soft-light; opacity: 0; }
+/* Lighting: ::after is a tint (--np-light, warm to cool across pages) that settles to a faint cast and darkens a
+   leaving sheet; ::before is a sweep of light and, on a leaving sheet, the deeper drop shadow of a lifted page. */
+.np-sheet::before, .np-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity var(--np-t) var(--np-ease-in, ease-in); }
+.np-pages[data-transition="flip"] .np-sheet::before, .np-pages[data-transition="flip"] .np-sheet::after, .np-pages[data-transition="press"] .np-sheet::before, .np-pages[data-transition="press"] .np-sheet::after { transition-duration: calc(var(--np-t) * .5); }
+.np-sheet::after { background: var(--np-light); background: color-mix(in srgb, var(--np-light) 65%, black); opacity: .08; } /* no mix-blend-mode: blending forces a re-rasterised group every frame */
+.np-sheet::before { background: linear-gradient(105deg, transparent 38%, rgb(255 244 214 / .3) 50%, transparent 62%) 0 0 / 260% 100%; opacity: 0; }
+.np-pages:has(.np-sheet:target) > .np-sheet:not(:target)::after { opacity: .6; }
 .np-sheet:target::after { animation: np-tint calc(var(--np-t) * 1.6) var(--np-ease-out, ease-out) both; }
 .np-sheet:target::before { animation: np-sweep calc(var(--np-t) * 1.6) var(--np-ease-out, ease-out) both; }
 @keyframes np-tint { from { opacity: .55; } to { opacity: .08; } }
@@ -51,8 +63,9 @@
     linear-gradient(to bottom, transparent 46%, rgb(0 0 0 / .025) 50%, transparent 54%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.4'/></svg>");
   box-shadow: inset 0 0 3.5rem rgb(120 90 40 / .13), 0 1px 2px rgb(0 0 0 / .3), 0 14px 32px -12px rgb(0 0 0 / .45); }
-.np-desk .np-sheet:not(:target) { box-shadow: inset 0 0 3.5rem rgb(120 90 40 / .13), 0 2px 4px rgb(0 0 0 / .4), 0 30px 60px -10px rgb(0 0 0 / .6); }
-.np-desk .np-pages:not(:has(.np-sheet:target)) > .np-sheet:first-child { box-shadow: inset 0 0 3.5rem rgb(120 90 40 / .13), 0 1px 2px rgb(0 0 0 / .3), 0 14px 32px -12px rgb(0 0 0 / .45); }
+/* The lifted shadow is painted once, on the leaving sheet's ::before, and only its opacity fades in. */
+.np-desk .np-sheet::before { box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 30px 60px -10px rgb(0 0 0 / .6); }
+.np-pages:has(.np-sheet:target) > .np-sheet:not(:target)::before { opacity: 1; }
 
 .np-runhead { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 3px double var(--np-rule); padding-bottom: .5rem; margin-bottom: 1.25rem; font: 600 .8rem var(--np-sans); text-transform: uppercase; letter-spacing: .08em; }
 .np-runhead span:first-child { font: 900 1.25rem var(--np-display); text-transform: none; letter-spacing: 0; }
@@ -65,8 +78,8 @@
 @media print {
   .np-desk { background: none; }
   .np-pages { display: block; }
-  .np-sheet { visibility: visible !important; opacity: 1 !important; transform: none !important; filter: none !important; position: static; min-height: 0; animation: none !important; box-shadow: none !important; background-image: none !important; padding: 0; break-after: page; }
+  .np-sheet { visibility: visible !important; opacity: 1 !important; transform: none !important; position: static; min-height: 0; animation: none !important; box-shadow: none !important; background-image: none !important; padding: 0; break-after: page; }
   .np-sheet::before, .np-sheet::after, .np-pager { display: none; }
 }
-[data-np-shaped] .np-sheet { aspect-ratio: var(--np-aspect); min-height: 0; }
+[data-np-shaped] .np-sheet { aspect-ratio: var(--np-aspect); min-height: auto; } /* a floor, not a cap: longer pages grow instead of overflowing */
 @media print { [data-np-shaped] .np-sheet { aspect-ratio: auto; } }
