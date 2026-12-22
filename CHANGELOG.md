@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.8.1](https://github.com/mariosakka/newsprinter/compare/v0.8.0...v0.8.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* ship the newsprinter skills as the plugin, not the site generator ([#33](https://github.com/mariosakka/newsprinter/issues/33)) ([f2749d3](https://github.com/mariosakka/newsprinter/commit/f2749d3fdc1c46cfdb438305d135ce8bdf228bfa))
+
 ## [0.8.0](https://github.com/mariosakka/newsprinter/compare/v0.7.0...v0.8.0) (2026-12-22)
 
 
