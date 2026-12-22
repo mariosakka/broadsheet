@@ -4,7 +4,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [docs/**, examples/**, packages/**, scripts/make_pages_site.py, .github/workflows/pages.yml]
+    paths: [docs/**, examples/**, packages/**, plugins/project-site/**, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node examples/api.mjs # writes the demo pages named in docs/site.json
-      - run: python scripts/make_pages_site.py . --out site
+      - run: python plugins/project-site/skills/project-site/scripts/make_pages_site.py . --out site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

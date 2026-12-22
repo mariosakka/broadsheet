@@ -20,6 +20,7 @@ edition from structured data, or convert a web page or PDF into one.
 - `test/` — `node:test` suites written in TypeScript (run natively by Node 22.18+, type-checked by `npm run typecheck`).
 - `docs/edition-model.md` — the edition data model (see [edition model](docs/edition-model.md)).
 - `packages/cli/skills/newsprinter/SKILL.md` — agent skills shipped with the `newsprinter` package.
+- `plugins/project-site` — a Claude Code plugin (marketplace: `.claude-plugin/marketplace.json`) with the skill and script that generate the GitHub Pages site from `docs/site.json`.
 - `scripts/` — repo tooling and git hooks. `out/` is generated and git-ignored.
 
 ## Rules
