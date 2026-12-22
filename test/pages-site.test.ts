@@ -89,5 +89,5 @@ test("the plugin manifest, marketplace entry and skill agree", () => {
   assert.equal(market.plugins[0].name, plugin.name);
   assert.equal(market.plugins[0].source, "./plugins/project-site");
   const skill = readFileSync(new URL("../plugins/project-site/skills/project-site/SKILL.md", import.meta.url), "utf8");
-  assert.match(skill, /^---\nname: project-site\ndescription: Use when /);
+  assert.match(skill, /^---\r?\nname: project-site\r?\ndescription: Use when /);
 });
