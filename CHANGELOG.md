@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.8.0](https://github.com/mariosakka/newsprinter/compare/v0.7.0...v0.8.0) (2026-12-22)
+
+
+### Features
+
+* look options (shape, art, wear, stains) and motion ([#30](https://github.com/mariosakka/newsprinter/issues/30)) ([5c09f44](https://github.com/mariosakka/newsprinter/commit/5c09f443abf420c9715860905d42b88fb5911d2a))
+* project-site plugin ([#32](https://github.com/mariosakka/newsprinter/issues/32)) ([e536510](https://github.com/mariosakka/newsprinter/commit/e53651099603ca2efd2cc074d70b0af3826b7ad1))
+
 ## [0.7.0](https://github.com/mariosakka/newsprinter/compare/v0.6.0...v0.7.0) (2026-12-21)
 
 

@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter-core",
   "description": "Render newspaper-style pages from structured data: deterministic HTML, page-turn transitions and a web component. Browser-safe, zero dependencies.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",
