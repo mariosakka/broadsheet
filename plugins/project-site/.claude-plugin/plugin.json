@@ -1,0 +1,7 @@
+{
+  "name": "project-site",
+  "version": "0.1.0",
+  "description": "Generate a one-page GitHub Pages project site for an npm package or workspace from package.json and docs/site.json, with a pinned deploy workflow and checks",
+  "license": "MIT",
+  "author": { "name": "mariosakka" }
+}
