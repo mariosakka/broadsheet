@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [0.8.2](https://github.com/mariosakka/newsprinter/compare/v0.8.1...v0.8.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* smoother transitions, realistic stains, no quadrant creases or overflow, demos open full page ([#36](https://github.com/mariosakka/newsprinter/issues/36)) ([398c504](https://github.com/mariosakka/newsprinter/commit/398c504945511f166eacbcf89f545aa7f24e5687))
+
 ## [0.8.1](https://github.com/mariosakka/newsprinter/compare/v0.8.0...v0.8.1) (2026-12-22)
 
 
