@@ -81,9 +81,20 @@ test("every package has a search-friendly description and enough keywords", () =
 test("the project site config builds and the pages workflow deploys it", () => {
   const cwd = new URL("..", import.meta.url);
   execFileSync(process.execPath, ["examples/api.mjs"], { cwd, stdio: "ignore" }); // writes the demo pages the site embeds
-  const out = execFileSync("python", ["plugins/project-site/skills/project-site/scripts/make_pages_site.py", ".", "--check"], { cwd, encoding: "utf8" });
+  const out = execFileSync("python", ["scripts/make_pages_site.py", ".", "--check"], { cwd, encoding: "utf8" });
   assert.match(out, /site config OK/);
   const workflow = read(".github/workflows/pages.yml");
   assert.match(workflow, /make_pages_site\.py/);
   assert.match(workflow, /deploy-pages/);
+});
+
+test("the marketplace plugin points at the shipped skills, and every skill has matching frontmatter", () => {
+  const market = JSON.parse(read(".claude-plugin/marketplace.json"));
+  const entry = market.plugins[0];
+  const root = entry.source.replace(/^\.\//, "");
+  const plugin = JSON.parse(read(`${root}/.claude-plugin/plugin.json`));
+  assert.equal(plugin.name, entry.name);
+  const skills = readdirSync(new URL(`../${root}/skills/`, import.meta.url));
+  assert.ok(skills.length >= 5);
+  for (const name of skills) assert.match(read(`${root}/skills/${name}/SKILL.md`), new RegExp(`^---\\r?\\nname: ${name}\\r?\\n`), `${name}: frontmatter name must match its folder`);
 });
