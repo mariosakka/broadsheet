@@ -1,12 +1,12 @@
 {
   "name": "newsprinter",
-  "description": "Plugins that come with newsprinter",
+  "description": "Agent skills that ship with newsprinter",
   "owner": { "name": "mariosakka" },
   "plugins": [
     {
-      "name": "project-site",
-      "source": "./plugins/project-site",
-      "description": "Generate a one-page GitHub Pages project site for an npm package or workspace from package.json and docs/site.json"
+      "name": "newsprinter",
+      "source": "./packages/cli",
+      "description": "Skills for building newspaper-style pages and PDFs with newsprinter: from structured data, web pages, PDFs, Word documents and app interfaces"
     }
   ]
 }

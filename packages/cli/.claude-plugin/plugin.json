@@ -1,0 +1,6 @@
+{
+  "name": "newsprinter",
+  "description": "Skills for building newspaper-style pages and PDFs with newsprinter: from structured data, web pages, PDFs, Word documents and app interfaces",
+  "license": "MIT",
+  "author": { "name": "mariosakka" }
+}

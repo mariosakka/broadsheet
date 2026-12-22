@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Generate a static GitHub Pages site for an npm package or workspace from package.json and docs/site.json.
+"""Generate a static GitHub Pages site for a software project from its manifest and docs/site.json.
 
 Usage:
   make_pages_site.py <repo> --init            write a starter docs/site.json inferred from the repo
   make_pages_site.py <repo> [--out DIR]       build the site into DIR (default <repo>/site)
   make_pages_site.py <repo> --check           validate docs/site.json and its files, write nothing
+
+Manifests understood: package.json (plus packages/*/package.json workspaces), pyproject.toml ([project]) and
+Cargo.toml ([package]); the first found names the project. Works for any language that publishes to
+npm, PyPI or crates.io, and for others by giving title, tagline and install in docs/site.json.
 
 The site is one index.html with inline CSS (no JavaScript, no external requests), the
 images and demo pages that docs/site.json names (copied under their repo-relative
@@ -22,27 +26,52 @@ import json
 import re
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 from urllib.parse import urlparse
 
 CONFIG = Path("docs/site.json")
+LABEL = {"www.npmjs.com": "npm", "pypi.org": "PyPI", "crates.io": "crates.io"}
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
 
 
+def _license(value):
+    return value.get("text") or value.get("file", "") if isinstance(value, dict) else (value or "")
+
+
 def load_packages(repo):
-    root = json.loads((repo / "package.json").read_text(encoding="utf-8"))
-    found = [] if root.get("private") else [root]
-    for manifest in sorted(repo.glob("packages/*/package.json")):
-        pkg = json.loads(manifest.read_text(encoding="utf-8"))
-        if not pkg.get("private") and pkg.get("name"):
-            found.append(pkg)
+    """Normalised public packages: name, version, description, license, repository (URL), registry (URL), install (command)."""
+    found = []
+    if (repo / "package.json").is_file():
+        root = json.loads((repo / "package.json").read_text(encoding="utf-8"))
+        manifests = [] if root.get("private") else [root]
+        for manifest in sorted(repo.glob("packages/*/package.json")):
+            manifests.append(json.loads(manifest.read_text(encoding="utf-8")))
+        for pkg in manifests:
+            if pkg.get("private") or not pkg.get("name"):
+                continue
+            url = pkg.get("repository")
+            found.append({"name": pkg["name"], "version": pkg.get("version", ""), "description": pkg.get("description", ""), "license": pkg.get("license", ""),
+                          "repository": url.get("url", "") if isinstance(url, dict) else (url or ""),
+                          "registry": f"https://www.npmjs.com/package/{pkg['name']}", "install": f"npm install {pkg['name']}"})
+    if (repo / "pyproject.toml").is_file():
+        p = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8")).get("project", {})
+        urls = {k.lower(): v for k, v in p.get("urls", {}).items()}
+        if p.get("name"):
+            found.append({"name": p["name"], "version": p.get("version", ""), "description": p.get("description", ""), "license": _license(p.get("license")),
+                          "repository": urls.get("repository") or urls.get("source") or urls.get("homepage", ""),
+                          "registry": f"https://pypi.org/project/{p['name']}/", "install": f"pip install {p['name']}"})
+    if (repo / "Cargo.toml").is_file():
+        c = tomllib.loads((repo / "Cargo.toml").read_text(encoding="utf-8")).get("package", {})
+        if c.get("name"):
+            found.append({"name": c["name"], "version": c.get("version", ""), "description": c.get("description", ""), "license": c.get("license", ""),
+                          "repository": c.get("repository", ""), "registry": f"https://crates.io/crates/{c['name']}", "install": f"cargo add {c['name']}"})
     return found
 
 
 def repo_slug(pkgs):
     for pkg in pkgs:
-        repo = pkg.get("repository")
-        url = repo.get("url", "") if isinstance(repo, dict) else (repo or "")
+        url = pkg.get("repository", "")
         m = re.search(r"github\.com[/:]([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/|$)", url)
         if m:
             return m.group(1), m.group(2)
@@ -56,7 +85,7 @@ def init_config(repo, pkgs):
     return {
         "title": main["name"].split("/")[-1],
         "tagline": main.get("description", ""),
-        "install": f"npm install {main['name']}",
+        "install": main["install"],
         "accent": "#1f6f4a",
         "hero": {"src": hero.relative_to(repo).as_posix(), "alt": "TODO: describe the picture"} if hero else None,
         "features": ["TODO: three to five short, concrete benefits"],
@@ -138,7 +167,7 @@ footer{{margin-top:4rem;color:var(--muted);font-size:.9rem}}
     btns = []
     if gh:
         btns.append(f'<a class="primary" href="{e(gh)}">GitHub</a>')
-    btns.append(f'<a href="https://www.npmjs.com/package/{e(main["name"])}">npm</a>')
+    btns.append(f'<a href="{e(main["registry"])}">{e(LABEL.get(urlparse(main["registry"]).hostname, "registry"))}</a>')
     for link in cfg.get("links", []):
         btns.append(f'<a href="{e(safe_url(link["href"], errors, "links"))}">{e(link["label"])}</a>')
     out.append(f'<p class="btns">{"".join(btns)}</p></header>')
@@ -169,7 +198,7 @@ footer{{margin-top:4rem;color:var(--muted);font-size:.9rem}}
     if len(pkgs) > 1:
         out.append("<h2>Packages</h2><table><tr><th>Package</th><th>What it is</th></tr>")
         for p in pkgs:
-            out.append(f'<tr><td><a href="https://www.npmjs.com/package/{e(p["name"])}"><code>{e(p["name"])}</code></a></td><td>{e(p.get("description", ""))}</td></tr>')
+            out.append(f'<tr><td><a href="{e(p["registry"])}"><code>{e(p["name"])}</code></a></td><td>{e(p.get("description", ""))}</td></tr>')
         out.append("</table>")
     lic = main.get("license", "")
     out.append(f'<footer><p>{e(lic)} licensed. Version {e(main.get("version", ""))}.{f" Source on <a href={chr(34)}{e(gh)}{chr(34)}>GitHub</a>." if gh else ""}</p></footer></main></body></html>')
@@ -184,12 +213,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     repo = Path(a.repo).resolve()
-    if not (repo / "package.json").is_file():
-        print("package.json missing")
-        return 1
     pkgs = load_packages(repo)
     if not pkgs:
-        print("no public package found")
+        print("no public package found: need a non-private package.json, pyproject.toml [project] or Cargo.toml [package]")
         return 1
     cfg_path = repo / CONFIG
     if a.init:
