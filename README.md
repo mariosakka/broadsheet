@@ -3,6 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@mariosakka/newsprinter.svg)](https://www.npmjs.com/package/@mariosakka/newsprinter)
 [![CI](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml/badge.svg)](https://github.com/mariosakka/newsprinter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/mariosakka/newsprinter/blob/main/LICENSE)
+[![Website](https://img.shields.io/badge/website-live%20demo-7a1f1f.svg)](https://mariosakka.github.io/newsprinter/)
 
 **Newspaper-style layouts for the web and print.** Turn web pages, PDFs and Word documents into readable newspaper editions, or build one from scratch from plain JSON. Output is clean HTML and print-ready PDF, with first-class React, Vue and web-component wrappers.
 
@@ -17,7 +18,7 @@
 - **Typed:** TypeScript declarations for every entry point.
 - **Agent-friendly:** ships [skills](https://github.com/mariosakka/newsprinter/tree/main/packages/cli/skills) so AI agents can drive the tools.
 
-**Live demo and gallery: https://mariosakka.github.io/newsprinter/**
+**[Live demo and gallery](https://mariosakka.github.io/newsprinter/)**: try the page transitions and the vintage look in your browser.
 
 ## Install
 
