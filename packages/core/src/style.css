@@ -49,15 +49,11 @@
 /* Look options (render({ look })): shape, art, wear and stains. All hooks are data attributes set on <body>. */
 [data-np-shaped] .np-paper { position: relative; }
 [data-np-art="halftone"] .np-figure img { -webkit-mask: radial-gradient(circle, #000 44%, transparent 52%) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 44%, transparent 52%) 0 0 / 3px 3px; }
-.np-wear { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: multiply; }
-.np-wear[data-level="light"] { background:
-  radial-gradient(ellipse at center, transparent 58%, rgb(150 110 40 / .13) 100%),
-  linear-gradient(to bottom, transparent calc(50% - 1px), rgb(0 0 0 / .07) 50%, transparent calc(50% + 1px)); }
+.np-wear { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.np-wear[data-level="light"] { background: radial-gradient(ellipse at center, transparent 58%, rgb(150 110 40 / .13) 100%); }
 .np-wear[data-level="heavy"] { background:
   radial-gradient(ellipse at center, transparent 38%, rgb(140 95 30 / .3) 100%),
-  linear-gradient(to bottom, transparent calc(50% - 1px), rgb(0 0 0 / .14) 50%, transparent calc(50% + 1px)),
-  linear-gradient(to right, transparent calc(50% - 1px), rgb(0 0 0 / .09) 50%, transparent calc(50% + 1px)); }
-.np-stain { position: absolute; aspect-ratio: 1; border-radius: 50%; opacity: var(--np-o, 1); transform: rotate(var(--np-a, 0deg)) scale(1, var(--np-sq, .92)); background:
-  radial-gradient(circle, transparent 0 56%, rgb(var(--np-stain) / .3) 61%, rgb(var(--np-stain) / .46) 66%, rgb(var(--np-stain) / .12) 73%, transparent 77%),
-  radial-gradient(circle, rgb(var(--np-stain) / .1) 0 55%, transparent 57%); }
+  radial-gradient(ellipse at 8% 6%, rgb(120 80 30 / .14), transparent 30%),
+  radial-gradient(ellipse at 94% 96%, rgb(120 80 30 / .16), transparent 34%); }
+.np-stain { position: absolute; aspect-ratio: 1; height: auto; overflow: visible; opacity: var(--np-o, 1); transform: rotate(var(--np-a, 0deg)) scale(1, var(--np-sq, .9)); }
 @media print { .np-wear { display: none; } }

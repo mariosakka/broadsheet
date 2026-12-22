@@ -17,17 +17,17 @@
   ],
   "demos": [
     {
-      "title": "A vintage edition with coffee stains",
+      "title": "Vintage look: click Next",
       "src": "out/api-look-paged.html",
       "height": 560
     },
     {
-      "title": "Try the fold transition",
+      "title": "Fold transition: click Next",
       "src": "out/api-paged-fold.html",
       "height": 560
     },
     {
-      "title": "Try the page turn",
+      "title": "Page turn: click Next",
       "src": "out/api-paged.html",
       "height": 560
     }

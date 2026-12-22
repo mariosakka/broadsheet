@@ -113,6 +113,37 @@ function stainOptions(v: Look["stains"]): StainOptions | false {
   return v;
 }
 
+
+const r1 = (n: number): number => Math.round(n * 10) / 10;
+
+/**
+ * One stain, drawn like a real spill: an irregular outline (smooth closed curve through jittered radii),
+ * a pale wash inside, a faint ring, a darker arc where the liquid pooled and dried (always on one side),
+ * and a few splatter drops. A turbulence filter roughens the edge and mottles the density so no part is flat.
+ */
+function stainShapes(rand: () => number, id: string): string {
+  const n = 12;
+  const pts = Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2, r = 54 + rand() * 24;
+    return [r * Math.cos(a), r * Math.sin(a)];
+  });
+  let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+  for (let k = 0; k < n; k++) {
+    const p0 = pts[(k + n - 1) % n], p1 = pts[k], p2 = pts[(k + 1) % n], p3 = pts[(k + 2) % n];
+    d += `C${r1(p1[0] + (p2[0] - p0[0]) / 6)} ${r1(p1[1] + (p2[1] - p0[1]) / 6)} ${r1(p2[0] - (p3[0] - p1[0]) / 6)} ${r1(p2[1] - (p3[1] - p1[1]) / 6)} ${r1(p2[0])} ${r1(p2[1])}`;
+  }
+  d += "Z";
+  const arc = 38 + Math.round(rand() * 34), start = Math.round(rand() * 100); // darker pooled edge, as % of the outline
+  const drops = Array.from({ length: 2 + Math.floor(rand() * 3) }, () => {
+    const a = rand() * Math.PI * 2, dist = 80 + rand() * 12;
+    return `<circle cx="${r1(dist * Math.cos(a))}" cy="${r1(dist * Math.sin(a))}" r="${r1(1.5 + rand() * 3.5)}" style="fill:rgb(var(--np-stain) / ${r1(0.25 + rand() * 0.25)})"/>`;
+  }).join("");
+  const seedA = 1 + Math.floor(rand() * 90), seedB = 1 + Math.floor(rand() * 90);
+  return `<defs><filter id="${id}" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="${r1(0.02 + rand() * 0.03) || 0.03}" numOctaves="3" seed="${seedA}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${12 + Math.floor(rand() * 10)}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="${seedB}" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.1" result="ma"/><feComposite in="d" in2="ma" operator="in"/></filter></defs>`
+    + `<g filter="url(#${id})"><path d="${d}" style="fill:rgb(var(--np-stain) / .13)"/><path d="${d}" fill="none" style="stroke:rgb(var(--np-stain) / .2);stroke-width:5"/>`
+    + `<path d="${d}" fill="none" pathLength="100" stroke-dasharray="${arc} ${100 - arc}" stroke-dashoffset="${-start}" stroke-linecap="round" style="stroke:rgb(var(--np-stain) / .6);stroke-width:${r1(5 + rand() * 4)}"/>${drops}</g>`;
+}
+
 export interface ResolvedLook {
   /** Attributes for <body>: data-np-* markers and the CSS variables that carry the look. */
   bodyAttrs: string;
@@ -153,14 +184,14 @@ export function resolveLook(look: Look | undefined): ResolvedLook {
   const overlay = (page: number): string => {
     if (wear === "none" && !count) return "";
     const rand = rng(`${seed}:${page}`);
-    const spots = Array.from({ length: count }, () => {
-      const size = 4 + Math.round(rand() * 50) / 10; // rem
+    const spots = Array.from({ length: count }, (_, i) => {
       const left = 4 + Math.round(rand() * 760) / 10; // % of the page
       const top = 6 + Math.round(rand() * 760) / 10;
+      const size = 4.5 + Math.round(rand() * 75) / 10; // rem
       const angle = Math.round(rand() * 360);
-      const squash = 0.86 + Math.round(rand() * 10) / 100;
-      const o = 0.7 + Math.round(rand() * 30) / 100;
-      return `<i class="np-stain" style="left:${left}%;top:${top}%;width:${size}rem;--np-a:${angle}deg;--np-sq:${squash};--np-o:${o}"></i>`;
+      const squash = 0.72 + Math.round(rand() * 28) / 100; // some stains are oval
+      const o = 0.65 + Math.round(rand() * 35) / 100;
+      return `<svg class="np-stain" viewBox="-100 -100 200 200" style="left:${left}%;top:${top}%;width:${size}rem;--np-a:${angle}deg;--np-sq:${squash};--np-o:${o}">${stainShapes(rand, `np-f${page}-${i}`)}</svg>`;
     }).join("");
     return `<div class="np-wear" data-level="${wear}" style="--np-stain:${rgb || STAIN_RGB.coffee}" aria-hidden="true">${spots}</div>`;
   };

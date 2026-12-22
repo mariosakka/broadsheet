@@ -38,7 +38,7 @@ test("stains 1..8 give that many np-stain elements per page, different on each p
     const pages = paged.split('<section class="np-sheet"').slice(1);
     assert.equal(pages.length, 3);
     for (const p of pages) assert.equal(count(p, /class="np-stain"/g), n);
-    const spots = pages.map((p) => [...p.matchAll(/<i class="np-stain"[^>]*>/g)].join());
+    const spots = pages.map((p) => [...p.matchAll(/<svg class="np-stain"[^>]*>/g)].join());
     assert.equal(new Set(spots).size, 3);
   }
   assert.equal(count(render(ed, { look: { stains: true } }), /class="np-stain"/g), 1);
@@ -91,4 +91,14 @@ test("print @page size follows the shape", () => {
   assert.match(render(ed, { look: { shape: "a4" } }), /@page\{size:210mm 297mm\}/);
   assert.match(renderPaged(ed, { look: { shape: { width: 200, height: 300 } } }), /@page\{size:200mm 300mm\}/);
   assert.match(render(ed, { look: { preset: "tabloid" } }), /@page\{size:280mm 430mm\}/);
+});
+
+test("stains are irregular: every stain has its own outline, filter and splatter, and ids are unique", () => {
+  const html = render({ masthead: { name: "N" }, lead: { headline: "H", body: ["x"] } }, { look: { stains: { count: 4, seed: "x" } } });
+  const outlines = [...html.matchAll(/<path d="(M[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(outlines).size, 4, "each stain has a different outline");
+  const ids = [...html.matchAll(/<filter id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, 4);
+  assert.match(html, /feDisplacementMap/); // rough edge
+  assert.match(html, /stroke-dasharray/); // darker pooled edge on one side only
 });
