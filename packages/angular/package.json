@@ -3,6 +3,7 @@
   "description": "Angular standalone components that render a newspaper-style front page from structured data.",
   "version": "0.8.2",
   "license": "MIT",
+  "type": "module",
   "author": "Mario Sakka",
   "repository": {
     "type": "git",
@@ -51,5 +52,11 @@
     "standalone-components",
     "page-flip",
     "front-page"
-  ]
+  ],
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "main": "./fesm2022/mariosakka-newsprinter-angular.mjs",
+  "module": "./fesm2022/mariosakka-newsprinter-angular.mjs",
+  "types": "./types/mariosakka-newsprinter-angular.d.ts"
 }

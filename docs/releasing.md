@@ -25,3 +25,11 @@ The old unscoped `newsprinter` (0.3.0 to 0.4.1) was deleted from npm; use `@mari
 - The connection shows "Pending validation" until the first publish from `publish.yml` succeeds. Merge the next release PR
   to validate it.
 - After that no token is needed. Do not add an `NPM_TOKEN` secret.
+
+## Releases only move forward
+
+- `scripts/publish.ts` reads each package's `dist-tags.latest` from the registry and refuses to publish a lower version (equal means already published and is skipped; a 404 means first publish). Prereleases rank below their release.
+- CI runs `scripts/check-docs-sync.ts` on every pull request: it fails if the root `package.json` version goes down against the base commit, or if package source or manifests change without a README, CHANGELOG or `docs/` change. Dependabot PRs are exempt from the docs half.
+- `test/release-contract.test.ts` pins `.release-please-manifest.json` to the package versions, the `main`/`module`/`types`/`type`/`homepage` fields, `engine-strict=true`, the MIT text and absolute links in package READMEs.
+- Never `npm unpublish`, never move `latest` back, never `release-as` a lower version. A bad release is fixed forward with a higher version, and the broken one gets `npm deprecate`.
+- Verify a release against the registry, not the workflow tick: `npm view <pkg> dist-tags.latest --prefer-online` (cached packuments lag a few minutes) and the Publish log must show `+ <pkg>@<version>`.

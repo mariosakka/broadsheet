@@ -225,7 +225,7 @@ Presets are starting points; any other option overrides them. The output stays d
 | `duration` (`renderPaged` only) | page transition length in ms, 200 to 4000 (default 900) | `--duration` (with `--paginate`) |
 | `easing` (`renderPaged` only) | `natural`, `linear`, `snappy`, `soft` | `--easing` (with `--paginate`) |
 
-The shape sets the page width, the number of columns and the print page size. Art sets the paper and ink colors, the headline face and how pictures are printed (sepia, grayscale or high-contrast grayscale). Unknown values throw an error that lists the allowed ones. More in [docs/look.md](docs/look.md).
+The shape sets the page width, the number of columns and the print page size. Art sets the paper and ink colors, the headline face and how pictures are printed (sepia, grayscale or high-contrast grayscale). Unknown values throw an error that lists the allowed ones. More in [docs/look.md](https://github.com/mariosakka/newsprinter/blob/main/docs/look.md).
 
 | Vintage, coffee stains | Tabloid | Modern, A4 |
 |---|---|---|
