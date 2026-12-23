@@ -64,3 +64,14 @@ test("convert applies --preset modern", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(readFileSync(out, "utf8"), /data-np-art="modern"/);
 });
+
+test("build applies --texture and --tear with --seed", () => {
+  const out = join(mkdtempSync(join(tmpdir(), "np-tear-")), "o.html");
+  const r = run("build", ed, "-o", out, "--art", "blueprint", "--texture", "linen", "--tear", "ripped", "--seed", "x");
+  assert.equal(r.status, 0, r.stderr);
+  const html = readFileSync(out, "utf8");
+  assert.match(html, /data-np-art="blueprint"/);
+  assert.match(html, /data-t="linen"/);
+  assert.match(html, /data-tear=/);
+  assert.notEqual(run("build", ed, "-o", out, "--tear", "shredded").status, 0);
+});

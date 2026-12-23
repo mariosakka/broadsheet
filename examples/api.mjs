@@ -40,6 +40,9 @@ const looks = {
   sepia: { art: "sepia" },
   halftone: { art: "halftone" },
   heavy: { wear: "heavy" },
+  archive: { preset: "archive", seed: "found-in-an-attic" },
+  blueprint: { art: "blueprint", texture: "linen" },
+  riso: { art: "riso", texture: "fibre" },
 };
 for (const [name, look] of Object.entries(looks)) writeFileSync(`out/api-look-${name}.html`, render(lookEdition, { look }));
 writeFileSync("out/api-look-paged.html", renderPaged(lookEdition, { perPage: 1, transition: "fade", look: looks.vintage, duration: 1500, easing: "soft" }));

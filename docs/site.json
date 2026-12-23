@@ -11,7 +11,7 @@
     "Deterministic: the same edition always renders byte-identical HTML.",
     "Safe: every text and attribute value is escaped; unsafe image URLs are dropped.",
     "Six page transitions (turn, fade, fold, flip, slide, press) with no JavaScript, and a lighting shift from morning to evening.",
-    "Customizable looks: paper shape, art style, worn edges and coffee stains, with sensible presets and a few options. Transition length and easing are adjustable too.",
+    "Customizable looks: paper shape, art styles, textures, worn edges, coffee stains and torn pages with missing pieces, with sensible presets and a few options. Transition length and easing are adjustable too.",
     "Converts web pages, PDFs and Word documents into editions with the CLI.",
     "Components for React, Vue and Angular, a web component for everything else, and TypeScript types throughout."
   ],
@@ -72,6 +72,21 @@
       "src": "docs/images/look-halftone.png",
       "alt": "A skyline picture printed as a halftone dot screen",
       "caption": "halftone pictures"
+    },
+    {
+      "src": "docs/images/look-archive.png",
+      "alt": "A sepia front page torn at the corner and edge, with a hole where a piece is missing",
+      "caption": "archive: ripped, with a missing piece"
+    },
+    {
+      "src": "docs/images/look-blueprint.png",
+      "alt": "White ink on cyanotype blue paper with a linen weave",
+      "caption": "blueprint with linen texture"
+    },
+    {
+      "src": "docs/images/look-riso.png",
+      "alt": "One blue ink on cream paper with fibre texture",
+      "caption": "riso with fibre texture"
     },
     {
       "src": "docs/images/paged-fold.gif",
