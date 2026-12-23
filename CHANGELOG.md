@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [1.0.0](https://github.com/mariosakka/newsprinter/compare/v0.8.2...v1.0.0) (2026-12-23)
+
+
+### Features
+
+* paper textures, three new art styles, torn and ripped pages ([#40](https://github.com/mariosakka/newsprinter/issues/40)) ([45c455f](https://github.com/mariosakka/newsprinter/commit/45c455f4f3f49669ef64a4b7b72b0602aced61eb))
+
+
+### Documentation
+
+* stable API from 1.0.0 ([ddf51b6](https://github.com/mariosakka/newsprinter/commit/ddf51b69edf7fa0a592818b800b961e9d66700a5))
+
 ## [0.8.2](https://github.com/mariosakka/newsprinter/compare/v0.8.1...v0.8.2) (2026-12-22)
 
 

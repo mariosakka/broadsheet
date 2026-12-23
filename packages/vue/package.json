@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter-vue",
   "description": "Vue 3 components that render a newspaper-style front page from structured data. Server-render friendly.",
-  "version": "0.8.2",
+  "version": "1.0.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",

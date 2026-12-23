@@ -1,7 +1,7 @@
 {
   "name": "@mariosakka/newsprinter",
   "description": "Turn web pages, PDFs and Word documents into newspaper-style pages, or build them from JSON. CLI and converters for HTML and PDF output.",
-  "version": "0.8.2",
+  "version": "1.0.0",
   "license": "MIT",
   "type": "module",
   "author": "Mario Sakka",
