@@ -42,6 +42,8 @@ test("registries get main, module, types, type and homepage; ESM-only packages p
     for (const f of ["main", "module", "types", "homepage"]) assert.ok(p[f], `${d}: ${f}`);
     assert.equal(p.main, p.module, d);
     assert.match(p.types, /\.d\.ts$/, d);
+    assert.equal(p.homepage, "https://mariosakka.github.io/newsprinter/", d);
+    assert.match(p.scripts?.test ?? "", /node --test/, `${d}: scripts.test runs the tests`);
     assert.ok(p.engines?.node, `${d}: engines.node`);
     if (d !== "angular") {
       assert.equal(p.main, "./dist/index.js", d);
@@ -49,6 +51,10 @@ test("registries get main, module, types, type and homepage; ESM-only packages p
       assert.deepEqual(p.files.includes("dist"), true, d);
     }
   }
+});
+
+test("the Angular build keeps scripts.test in the published manifest", () => {
+  assert.match(json("packages/angular/package.json").scripts.build, /copy-test-script\.ts/);
 });
 
 test("engines are enforced on install", () => {

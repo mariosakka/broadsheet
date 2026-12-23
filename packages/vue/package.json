@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/mariosakka/newsprinter.git"
   },
-  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "homepage": "https://mariosakka.github.io/newsprinter/",
   "bugs": {
     "url": "https://github.com/mariosakka/newsprinter/issues"
   },
@@ -34,7 +34,8 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p .",
-    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only"
+    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only",
+    "test": "npm run build --prefix ../.. && node --test ../../test/vue.test.ts ../../test/adapters-look.test.ts"
   },
   "dependencies": {
     "@mariosakka/newsprinter-core": "*"

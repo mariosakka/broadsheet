@@ -13,6 +13,8 @@ const missing = wanted.filter((f) => !files.has(f));
 const stray = [...files].filter((f) => /^(test|scripts|out|\.github)\//.test(f) || /\.test\./.test(f));
 for (const f of ["LICENSE", "README.md", "package.json"]) if (!files.has(f)) missing.push(f);
 
+if (!pkg.scripts?.test) missing.push("scripts.test in package.json");
+
 if (missing.length || stray.length) {
   console.error("missing from tarball:", missing, "\nunexpected in tarball:", stray);
   process.exit(1);
