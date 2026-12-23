@@ -19,6 +19,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -39,7 +42,6 @@
     "./style.css": "./src/style.css",
     "./paginate.css": "./src/paginate.css"
   },
-  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "src/*.css"
