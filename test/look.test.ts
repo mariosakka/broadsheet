@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { render, presets, type Look } from "@mariosakka/newsprinter-core";
+import { render, presets, arts, textures, tears, type Look } from "@mariosakka/newsprinter-core";
 import { renderPaged } from "@mariosakka/newsprinter-core/paginate";
 
 const ed = JSON.parse(readFileSync(new URL("../examples/edition.json", import.meta.url), "utf8"));
 const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
+const bodyOf = (html: string) => html.slice(html.indexOf("<body class=")); // the stylesheet names every class, so check the markup only
 
 test("deterministic; a different stain seed changes the output", () => {
   const look: Look = { preset: "vintage", stains: { count: 3, seed: "a" } };
@@ -101,4 +102,50 @@ test("stains are irregular: every stain has its own outline, filter and splatter
   assert.equal(new Set(ids).size, 4);
   assert.match(html, /feDisplacementMap/); // rough edge
   assert.match(html, /stroke-dasharray/); // darker pooled edge on one side only
+});
+
+test("every art style and texture renders and is marked on the page", () => {
+  for (const art of arts) assert.match(render(ed, { look: { art } }), new RegExp(`data-np-art="${art}"`));
+  for (const texture of textures.filter((t) => t !== "none")) assert.equal(count(render(ed, { look: { texture } }), new RegExp(`class="np-tex" data-t="${texture}"`, "g")), 1);
+  assert.doesNotMatch(bodyOf(render(ed, { look: { texture: "none" } })), /np-tex/);
+});
+
+test("tears: each kind masks the page, ripped also has a hole, none leaves it whole", () => {
+  const html = (tear: Look["tear"]) => bodyOf(render(ed, { look: { tear, seed: "s" } }));
+  assert.doesNotMatch(html("none"), /data-tear|mask:/);
+  for (const tear of tears.filter((t) => t !== "none")) {
+    const h = html(tear);
+    assert.match(h, /data-tear="[a-z0-9]+"/);
+    assert.match(h, /mask:url\(/);
+    assert.match(h, /class="np-rim"/);
+  }
+  const subpaths = (h: string) => count(decodeURIComponent(/d='([^']+)'/.exec(decodeURIComponent(/url\("data:image\/svg\+xml,([^"]+)"/.exec(h)![1]))![1]), /M/g);
+  assert.equal(subpaths(html("edge")), 1);
+  assert.equal(subpaths(html("corner")), 1);
+  assert.equal(subpaths(html("ripped")), 2, "outline plus the missing piece");
+});
+
+test("tears are seeded: same seed same bytes, another seed or page tears differently, ids do not collide", () => {
+  const look: Look = { tear: "ripped", seed: "one" };
+  assert.equal(renderPaged(ed, { look, perPage: 1 }), renderPaged(ed, { look, perPage: 1 }));
+  assert.notEqual(render(ed, { look }), render(ed, { look: { ...look, seed: "two" } }));
+  const ids = [...renderPaged(ed, { look, perPage: 1 }).matchAll(/class="np-wear"[^>]*data-tear="([a-z0-9]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length > 1);
+  assert.equal(new Set(ids).size, ids.length, "every page gets its own tear");
+});
+
+test("tear and texture inputs are validated and cannot inject", () => {
+  assert.throws(() => render(ed, { look: { tear: "shredded" as never } }), /tear must be one of: none, edge, corner, ripped/);
+  assert.throws(() => render(ed, { look: { texture: "felt" as never } }), /texture must be one of/);
+  assert.throws(() => render(ed, { look: { seed: Number.NaN } }), /seed must be/);
+  const h = render(ed, { look: { tear: "ripped", seed: `"><script>alert(1)</script>` } });
+  assert.doesNotMatch(h, /<script>alert/);
+});
+
+test("the archive preset is the ripped, stained, fibrous sepia page", () => {
+  const h = bodyOf(render(ed, { look: { preset: "archive" } }));
+  assert.match(h, /data-np-art="sepia"/);
+  assert.match(h, /data-t="fibre"/);
+  assert.match(h, /data-tear=/);
+  assert.equal(count(h, /class="np-stain"/g), 3);
 });

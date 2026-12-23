@@ -6,10 +6,11 @@ import { createSSRApp, h as vh } from "vue";
 import { renderToString } from "@vue/server-renderer";
 import { Newsprinter as R } from "@mariosakka/newsprinter-react";
 import { Newsprinter as V } from "@mariosakka/newsprinter-vue";
+import type { Look } from "@mariosakka/newsprinter-core";
 
 const edition = { masthead: { name: "Daily", date: "Today" }, lead: { headline: "Hi", body: ["a"] } };
 const look = { preset: "vintage", shape: "tabloid" } as const;
-const vue = (props: { edition: typeof edition; look?: typeof look }) => renderToString(createSSRApp({ render: () => vh(V, props) }));
+const vue = (props: { edition: typeof edition; look?: Look }) => renderToString(createSSRApp({ render: () => vh(V, props) }));
 
 test("react: look sets attrs, variables and overlay; no look is unchanged", () => {
   const out = renderToStaticMarkup(h(R, { edition, look }));
@@ -23,4 +24,14 @@ test("vue: look sets attrs, variables and overlay; no look is unchanged", async 
   assert.match(out, /^<div class="np-page" style="--np-measure:52rem;[^"]*" data-np-art="sepia" data-np-wear="heavy" data-np-shaped>/);
   assert.match(out, /<div class="np-paper"><div class="np-wear"/);
   assert.doesNotMatch(await vue({ edition }), /data-np|np-wear/);
+});
+
+test("react and vue carry the torn page: overlay, rim and the per-page mask style", async () => {
+  const torn = { preset: "vintage", shape: "tabloid", tear: "ripped", texture: "grain", seed: "s" } as const;
+  for (const out of [renderToStaticMarkup(h(R, { edition, look: torn })), await vue({ edition, look: torn })]) {
+    assert.match(out, /data-tear="[a-z0-9]+"/);
+    assert.match(out, /class="np-tex" data-t="grain"/);
+    assert.match(out, /class="np-rim"/);
+    assert.match(out, /<style>@media screen\{\.np-paper:has\(&gt;|<style>@media screen\{\.np-paper:has\(>/);
+  }
 });

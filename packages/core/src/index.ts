@@ -6,8 +6,8 @@ import type { Edition } from "./types.js";
 export * as blocks from "./blocks.js";
 export type { Article, ArticleImage, Edition, Masthead, Sidebar } from "./types.js";
 export { css };
-export { arts, easings, presets, resolveLook, shapes, stainColors, wears } from "./look.js";
-export type { Art, Easing, Look, Motion, Preset, Shape, StainColor, StainOptions, Wear } from "./look.js";
+export { arts, easings, presets, resolveLook, shapes, stainColors, tears, textures, wears } from "./look.js";
+export type { Art, Easing, Look, Motion, Preset, Shape, StainColor, StainOptions, Tear, Texture, Wear } from "./look.js";
 
 // Opt-in web fonts (OFL). Default is system fonts so rendering needs no network.
 export const fontsHref = "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Playfair+Display:ital,wght@0,800;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap";

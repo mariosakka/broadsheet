@@ -207,20 +207,23 @@ npx @mariosakka/newsprinter build edition.json -o a4.html --shape a4 --art moder
 
 Presets are starting points; any other option overrides them. The output stays deterministic: stains come from a seeded generator, so the same options give the same bytes.
 
-| Preset | Shape | Art | Wear | Stains |
-|---|---|---|---|---|
-| `classic` (default) | broadsheet | letterpress | none | none |
-| `broadsheet` | broadsheet | letterpress | light | none |
-| `tabloid` | tabloid | newsprint | light | none |
-| `vintage` | broadsheet | sepia | heavy | 2 |
-| `modern` | a4 | modern | none | none |
+| Preset | Shape | Art | Wear | Stains | Texture | Tear |
+|---|---|---|---|---|---|---|
+| `classic` (default) | broadsheet | letterpress | none | none | none | none |
+| `broadsheet` | broadsheet | letterpress | light | none | none | none |
+| `tabloid` | tabloid | newsprint | light | none | fibre | none |
+| `vintage` | broadsheet | sepia | heavy | 2 | grain | none |
+| `modern` | a4 | modern | none | none | none | none |
+| `archive` | broadsheet | sepia | heavy | 3 | fibre | ripped |
 
 | Option | Values | CLI flag |
 |---|---|---|
-| `preset` | `classic`, `broadsheet`, `tabloid`, `vintage`, `modern` | `--preset` |
+| `preset` | `classic`, `broadsheet`, `tabloid`, `vintage`, `modern`, `archive` | `--preset` |
 | `shape` | `broadsheet`, `tabloid`, `berliner`, `a4`, or `{ width, height }` in mm (100 to 1000) | `--shape` (a name or `200x300mm`) |
-| `art` | `letterpress`, `sepia`, `newsprint`, `modern`, `halftone` | `--art` |
+| `art` | `letterpress`, `sepia`, `newsprint`, `modern`, `halftone`, `blueprint`, `midnight`, `riso` | `--art` |
 | `wear` | `none`, `light`, `heavy` | `--wear` |
+| `texture` | `none`, `grain`, `fibre`, `linen`, `crumpled` | `--texture` |
+| `tear` | `none`, `edge` (ragged edge), `corner` (corner ripped off), `ripped` (edge, corner and a hole where a piece is missing); seeded by `seed` | `--tear`, `--seed` |
 | `stains` | `true` (one), a count (1 to 8), or `{ count, seed, color }`; color is `coffee`, `tea`, `wine`, `ink` or `#rrggbb` | `--stains <count>`, `--stain-color`, `--seed` |
 | `duration` (`renderPaged` only) | page transition length in ms, 200 to 4000 (default 900) | `--duration` (with `--paginate`) |
 | `easing` (`renderPaged` only) | `natural`, `linear`, `snappy`, `soft` | `--easing` (with `--paginate`) |
@@ -230,6 +233,10 @@ The shape sets the page width, the number of columns and the print page size. Ar
 | Vintage, coffee stains | Tabloid | Modern, A4 |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-vintage.png" alt="Vintage preset with coffee stains" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-tabloid.png" alt="Tabloid preset" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-modern.png" alt="Modern preset on A4" width="280"> |
+
+| Archive, ripped | Blueprint | Riso |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-archive.png" alt="Archive preset: ripped page with a missing piece" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-blueprint.png" alt="Blueprint art with linen texture" width="280"> | <img src="https://raw.githubusercontent.com/mariosakka/newsprinter/main/docs/images/look-riso.png" alt="Riso art with fibre texture" width="280"> |
 
 | Sepia | Halftone | Heavy wear |
 |---|---|---|
