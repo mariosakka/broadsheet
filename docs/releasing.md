@@ -34,3 +34,7 @@ The old unscoped `newsprinter` (0.3.0 to 0.4.1) was deleted from npm; use `@mari
 - Never `npm unpublish`, never move `latest` back, never `release-as` a lower version. A bad release is fixed forward with a higher version, and the broken one gets `npm deprecate`.
 - Verify a release against the registry, not the workflow tick: `npm view <pkg> dist-tags.latest --prefer-online` (cached packuments lag a few minutes) and the Publish log must show `+ <pkg>@<version>`.
 - Every published `package.json` has `scripts.test` (registries score it), and `homepage` is the project site. The Angular build copies `scripts.test` back into `dist/package.json` because ng-packagr drops `scripts`; `check:pack` fails if it is missing. The scripts run from a repository checkout (they use `../../test`).
+
+## Stability
+
+From 1.0.0 the public API is stable: `render`, `renderPaged`, the `look` and motion options, the CLI flags, the edition model and the React, Vue and Angular components follow semantic versioning. Breaking changes bump the major version; new options and values are minor.
