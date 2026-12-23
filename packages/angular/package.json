@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/mariosakka/newsprinter.git"
   },
-  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "homepage": "https://mariosakka.github.io/newsprinter/",
   "bugs": {
     "url": "https://github.com/mariosakka/newsprinter/issues"
   },
@@ -18,8 +18,9 @@
   },
   "sideEffects": false,
   "scripts": {
-    "build": "ng-packagr -p ng-package.json",
-    "check:pack": "npm run build && cd dist && node ../../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only"
+    "build": "ng-packagr -p ng-package.json && node ../../scripts/copy-test-script.ts",
+    "check:pack": "npm run build && cd dist && node ../../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only",
+    "test": "npm run build --prefix ../.. && node --test ../../test/adapters-look-angular.test.ts"
   },
   "dependencies": {
     "@mariosakka/newsprinter-core": "*",

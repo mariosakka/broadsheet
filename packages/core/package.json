@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/mariosakka/newsprinter.git"
   },
-  "homepage": "https://github.com/mariosakka/newsprinter#readme",
+  "homepage": "https://mariosakka.github.io/newsprinter/",
   "bugs": {
     "url": "https://github.com/mariosakka/newsprinter/issues"
   },
@@ -52,7 +52,8 @@
   ],
   "scripts": {
     "build": "tsc -p .",
-    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css"
+    "check:pack": "node ../../scripts/check-pack.ts && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./paginate.css",
+    "test": "npm run build --prefix ../.. && node --test ../../test/render.test.ts ../../test/paginate.test.ts ../../test/compose.test.ts ../../test/element.test.ts ../../test/look.test.ts ../../test/paginate-smooth.test.ts"
   },
   "keywords": [
     "newspaper",
